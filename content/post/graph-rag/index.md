@@ -158,7 +158,7 @@ graph = nx.read_graphml('output/20240708-161630/artifacts/summarized_graph.graph
 python visualize-graphml.py
 ```
 
-![image-20240822161232083](imgs/RAG/image-20240822161232083.png)
+![](image-20240822161232083.png)
 
 # Tips
 
@@ -235,38 +235,22 @@ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/S.pem
 
 - Run pipeline error
 
-![image-20240822143027275](imgs/RAG/image-20240822143027275.png)
+![](image-20240822143027275.png)
 
 # References
-
 - [docker镜像加速源配置](https://blog.csdn.net/llc580231/article/details/139979603)
-
 - https://ollama.com/download
-
 - [How to Install Python 3.10 on Ubuntu 24.04, 22.04 or 20.04](https://linuxcapable.com/how-to-install-python-3-10-on-ubuntu-linux/)
-
 - [Anaconda 镜像使用帮助-源](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/)
-
 - https://docs.useanything.com/installation/desktop/linux#install-using-the-installer-script
-
 - https://console.groq.com/login
-
 - [Ollama模型下载路径替换！靠谱！（Linux版本）](https://blog.csdn.net/yyh2508298730/article/details/138288553)
-
 - [Ollama 中文文档](https://ollama.qianniu.city/index.html)
-
 - https://hf-mirror.com/
-
 - 如何在Python中使用certifi（附实例）[尼耳多](https://juejin.cn/user/3051900006047581/posts)
-
 - Python certifi：如何在Python中使用SSL证书[尼耳多](https://juejin.cn/user/3051900006047581/posts)
-
 - https://github.com/Ikaros-521/GraphRAG-Ollama-UI
-
 - https://github.com/TheAiSingularity/graphrag-local-ollama
-
 - https://github.com/open-webui/open-webui
-
 - https://github.com/HelgeSverre/ollama-gui
-
 - [Anything LLM](https://anythingllm.com/)

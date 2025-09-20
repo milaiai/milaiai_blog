@@ -9,7 +9,7 @@ tags = [
 categories = [
     "LangChain",
 ]
-image = "https://github.com/langchain-ai/langchain/raw/master/docs/static/img/logo-dark.svg"
+image = "img/cover.jpg"
 +++
 
 

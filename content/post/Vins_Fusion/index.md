@@ -36,6 +36,24 @@ cd ROS_PROJECT_DIR
 catkin_make
 ```
 
+## Loop Closure
+
+- pose_buf: /vins_estimator/keyframe_pose KF位姿
+- point_buf: KF对应地图点
+
+## OKVIS vs VINS
+
+**系统级别上：**
+
+VINS 具有自动初始化，在线外参标定，重定位，闭环检测，以及全局位姿图优化功能。OKVIS 不支持重定位，也没有闭环检测或校正方案。 VINS 相比 OKVIS 有更加完善和鲁棒的初始化以及闭环检测过程。
+
+**CPU 使用率：**
+
+在 OKVIS 和 VINS-MONO 之间，OKVIS 拥有更多的 CPU 使用率，主要是因为它使用 Harris 角点检测和 BRISK 特征点检测进行时间和立体匹配。
+
+VINS 相较 OKVIS 方案搭建很快，CPU 占用率低，更适合朋友们快速上手。
+
+
 ## Problems
 ### 编译错误
 修改这些变量，之前使用的是C语言版本的API，并没有包含相应的头文件，所以报措。理论上加入相应的C版本的头文件是可以通过的，但是这是API已经不再使用，建议直接改成新的。

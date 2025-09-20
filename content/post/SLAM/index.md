@@ -11,6 +11,11 @@ draft = false
 image = "https://www.macnica.co.jp/business/maas/columns/localization-and-mapping.jpg"
 +++
 
+
+按照 Davide Scaramuzza 的分类方法，首先分成 filter-based（基于滤波）和 optimization-based（基于优化）的两个大类，这也和一般 SLAM 系统的分类方法类似。
+按照是否把图像特征信息加入状态向量来进行分类，可以分为松耦合 (loosely-coupled) 和紧耦合 (tightly-coupled) 。
+
+
 # 研究机构
 
  美国卡耐基梅陇大学机器人研究所

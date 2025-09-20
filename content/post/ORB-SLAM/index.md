@@ -48,3 +48,37 @@ roslaunch realsense2_camera rs_rgbd.launch
 roslaunch orb_slam3 realsense.launch 
 ```
 
+## Run Datasets
+
+```sh
+#!/bin/bash
+
+DATASET_PATH="/mnt/dataset/Modified_VECtor"
+ORB_SLAM_WS="/mnt/data/Project/ORB_SLAM/ORB_SLAM3-org"
+
+EXE="${ORB_SLAM_WS}/Examples/Stereo-Inertial/stereo_inertial_euroc"
+RESULT_PATH="/mnt/share/vector-orbslam-result/result"
+
+CURENT_DIR=`pwd`
+
+rm $RESULT_PATH -rf
+if [ ! -d ${RESULT_PATH} ]; then
+    mkdir -p ${RESULT_PATH}
+fi
+
+cd $RESULT_PATH
+
+for SCENE in  'corridors_walk1.synced.merged_euroc'  'robot_fast1.synced.merged_euroc' 'board_slow1.synced.merged_euroc' 'hdr_normal1.synced.merged_euroc' 'sofa_normal1.synced.merged_euroc' 'desk_fast1.synced.merged_euroc' 'robot_normal1.synced.merged_euroc' 'mountain_fast1.synced.merged_euroc' 'desk_normal1.synced.merged_euroc'  'school_dolly1.synced.merged_euroc'   'units_scooter1.synced.merged_euroc' 'corner_slow1.synced.merged_euroc'  'mountain_normal1.synced.merged_euroc'  'school_scooter1.synced.merged_euroc' 'corridors_dolly1.synced.merged_euroc' 'hdr_fast1.synced.merged_euroc'  'sofa_fast1.synced.merged_euroc'
+do
+    echo "=============================$SCENE ======================================"
+    echo "${EXE} "${ORB_SLAM_WS}/Vocabulary/ORBvoc.txt" "${ORB_SLAM_WS}/Examples/Stereo-Inertial/VECtor.yaml"  ${DATASET_PATH}/${SCENE}  "${DATASET_PATH}/${SCENE}/timeStamp.txt" ${SCENE}"
+
+    ${EXE} "${ORB_SLAM_WS}/Vocabulary/ORBvoc.txt" "${ORB_SLAM_WS}/Examples/Stereo-Inertial/VECtor.yaml"  ${DATASET_PATH}/${SCENE}  "${DATASET_PATH}/${SCENE}/timeStamp.txt" ${SCENE}
+
+    sleep 10
+done
+
+
+echo "Result: ${RESULT_PATH}"
+cd $CURENT_DIR
+```

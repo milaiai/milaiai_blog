@@ -11,32 +11,25 @@ archives = ["2024/01"]
 draft = false
 +++
 
-# daemon
-
-You may meet such error:
-
-```sh
-ERROR: Service 'web' failed to build: Get https://registry-1.docker.io/v2/library/python/manifests/2.7: net/http: TLS handshake timeout
-```
-
-xxxxxxxxxx set(CMAKE_BUILD_TYPE Debug)​rosrun --prefix 'gdb -ex run --args' [package_name] [node_name]sh
-
-```sh
-{
-  “registry-mirrors”:[“https://docker.mirrors.ustc.edu.cn”]
-}
-```
 
 # commands
 
-*   systemctl daemon-reload
-*   systemctl restart docker
-*   remove all images and containers
+- How to restart docker
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+```
+
+-  remove all images and containers
 
 ```sh
 docker rm $(docker ps -a -q)
 docker rmi $(docker images -q)
 ```
+
+- Nvidia docker:
+https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
 
 # Docker Proxy
 
@@ -45,12 +38,10 @@ However, I found I cannot let docker access the proxy depoloyed on my host machi
 
 Usually the proxy on the host can be used when the container is up (docker-compose up).
 
-## Successful Configuration for "docker-compose build"
-
 *   Check the IP address on your host. Use the IP like "192.168.1.7", rather than "127.0.0.1". Because "127.\*" is inside the docker container. A temperary docker container is used when you build the docker image.
 *   Let the proxy server listen the IP and port, "192.168.1.7"  that you set in the previous step. By default, the proxy server only can listen "127.0.0.1". **Note: this is the reason why I failed in the past.**
 
-## docker-compose example
+- docker-compose example
 
 ```sh
 version: '2.3'
@@ -82,14 +73,14 @@ services:
         - ~/.Xauthority:/root/.Xauthority
 ```
 
-## env example
+- env example ``.env``
 
 ```sh
 http_proxy=http://192.168.1.7:41091
 https_proxy=http://192.168.1.7:41091
 ```
 
-## Dockerfile example
+- Dockerfile example
 
 ```sh
 FROM golang:1.12
@@ -97,17 +88,10 @@ FROM golang:1.12
 RUN curl www.google.com --max-time 3
 ```
 
-## How to test proxy
+- How to test proxy
 
 ```sh
 curl www.google.com --max-time 3
-```
-
-## How to restart docker
-
-```sh
-sudo systemctl daemon-reload
-sudo systemctl restart docker
 ```
 
 ## Global config
@@ -145,6 +129,20 @@ ENV https_proxy "http://192.168.1.7:1087"
 RUN curl www.google.com --max-time 3
 ```
 
+## http-proxy.conf
+
+```sh
+sudo vim /etc/systemd/system/docker.service.d/http-proxy.conf 
+
+[Service] 
+Environment="HTTP_PROXY=http://192.168.18.61:2080" 
+Environment="HTTPS_PROXY=http://192.168.18.61:2080"
+
+sudo systemctl daemon-reload 
+sudo systemctl restart docker 
+sudo systemctl show --property=Environment docker
+```
+
 ## Use build-arg
 
 ```sh
@@ -174,3 +172,42 @@ mkdir /etc/systemd/system/docker.service.d
 
 *   [使用代理构建 Docker 镜像](https://blog.anguiao.com/archives/use-proxy-when-building-docker-image.html)
 *   [docker build时怎么用http proxy代理?](https://segmentfault.com/q/1010000004613949)
+
+# Problems
+
+- Network problem
+Q:
+
+```sh
+docker run hello-world
+Unable to find image 'hello-world:latest' locally
+docker: Error response from daemon: Get "https://registry-1.docker.io/v2/": context deadline exceeded (Client.Timeout exceeded while awaiting headers).
+See 'docker run --help'.
+```
+
+A: 
+set proxy, Check proxy configure
+
+```sh
+>docker info
+...
+HTTP Proxy: http://192.168.18.61:2080
+HTTPS Proxy: http://192.168.18.61:2080
+...
+ ```
+ - Nvidia docker
+
+ ```sh
+ ERROR: for ubuntu24  Cannot start service ubuntu24-cuda12: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running prestart hook #0: exit status 1, stdout: , stderr: Auto-detected mode as 'legacy'
+nvidia-container-cli: requirement error: unsatisfied condition: cuda>=12.9, please update your driver to a newer version, or use an earlier cuda container: unknown
+```
+A:
+check CUDA version
+```sh
+>nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2021 NVIDIA Corporation
+Built on Thu_Nov_18_09:45:30_PST_2021
+Cuda compilation tools, release 11.5, V11.5.119
+Build cuda_11.5.r11.5/compiler.30672275_0
+```

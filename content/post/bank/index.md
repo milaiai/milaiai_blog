@@ -5,9 +5,9 @@ image: "img/cover.jpg"
 draft: true
 date: 2024-05-08
 description: "香港银行卡开户"
-tags: ["bank"]
+tags: ["bank",]
 archives: ["2024/05"]
-draft: false
+draft: true
 ---
 
 # 香港银行卡开户

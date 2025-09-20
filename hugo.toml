@@ -76,7 +76,7 @@ darkmode = "light"
     display = true
 
     # Order of widgets to display
-    widgets = [ "tags", "category",  "archive", "recent", "search"]
+    widgets = [ "tags", "category",  "recent", "search"]
 
 # If you're using Yandex.Metrica, you can enable this feature.
 #[params.analytics.yandexmetrica]

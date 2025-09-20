@@ -149,3 +149,10 @@ href='{{ "/categories/" | relLangURL }}{{ $key | urlize  }}'>{{ $key | humanize 
   gtag('config', 'G-RTVEDN0E3G');
 </script>
 ```
+
+## Google Ads
+
+```sh
+static
+├── ads.txt
+```
