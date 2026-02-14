@@ -1,18 +1,19 @@
 +++
 author = "Yubao"
 title = "多模态"
-date = "2025-07-06"
+date = "2026-01-01"
 description = "多模态"
 tags = [
-    "多模态",
-    "机器人",
+    "Ai",
+    "Robotics",
 ]
 categories = [
-    "机器人",
+    "Robotics",
 ]
 series = ["series_robotics"]
 aliases = ["aliases_robotics"]
 image = "https://picx.zhimg.com/70/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.avis?source=172ae18b&biz_tag=Post"
+archives = ["2026/01"]
 +++
 
 ## CLIP

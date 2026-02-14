@@ -1,4 +1,3 @@
-
 +++
 author = "Yubao"
 title = "Dataset"
@@ -16,9 +15,7 @@ draft = false
 
 Refer: https://blog.csdn.net/qq_36170626/article/details/94902166
 
-- TUM
 
-链接：https://pan.baidu.com/s/1nwXtGqH 密码：lsgr
 
 - KITTI
 
@@ -42,6 +39,9 @@ Refer: https://blog.csdn.net/qq_36170626/article/details/94902166
 
 KITTI raw data:https://pan.baidu.com/s/1TyXbifoTHubu3zt4jZ90Wg 提取码: n9ys
 
+# Kitti
+
+http://datasets.lids.mit.edu/sparse-to-dense/data/kitti.tar.gz
 
 # EuRoC
 
@@ -76,8 +76,8 @@ http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/calibration_dataset
 ```
 
 # Loop closure
-- New College and City Centre https://www.robots.ox.ac.uk/~mobile/IJRR_2008_Dataset/data.html
 
+- New College and City Centre https://www.robots.ox.ac.uk/~mobile/IJRR_2008_Dataset/data.html
 
 # Papers
 
@@ -87,15 +87,11 @@ http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/calibration_dataset
 
 ![](image-20240830144340168.png)
 
-
-
 ## Universal Manipulation Interface
 
 [1] C. Chi *et al.*,  Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots,  Mar. 05, 2024, *arXiv*: arXiv:2402.10329. 
 
 ![](image-20240830144235703.png)
-
-
 
 ## **HIRO Hand**
 

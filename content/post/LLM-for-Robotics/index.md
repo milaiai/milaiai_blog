@@ -1,7 +1,7 @@
 +++
 author = "Yubao"
 title = "LLM for Robotics"
-date = "2025-08-31"
+date = "2026-01-02"
 description = "LLM for Robotics"
 tags = [
     "LLM",
@@ -12,10 +12,11 @@ categories = [
     "Robotics",
 ]
 image = "https://pica.zhimg.com/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg"
+archives = ["2026/01"]
 +++
 
 # Introduction
-
+随着大型语言模型（LLM）在自然语言处理领域的成功，研究人员开始探索将LLM应用于机器人领域，以提升机器人的智能水平和适应能力。LLM可以通过学习大量的文本数据，理解和生成自然语言，从而使机器人能够更好地与人类进行交流和协作。
 ![](image-11.png)
 
 # LLM for Robotics

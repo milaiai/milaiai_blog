@@ -3,7 +3,7 @@ author = "Yubao"
 title = "graphrag"
 date = "2025-07-10"
 description = "graphrag"
-image="https://microsoft.github.io/graphrag/img/GraphRag-Figure1.jpg"
+image="https://dist.neo4j.com/wp-content/uploads/20241204071517/graph-data-visualization-query-tool.png"
 tags = [
     "RAG",
 ]

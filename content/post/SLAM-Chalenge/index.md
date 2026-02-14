@@ -1,12 +1,12 @@
 +++
 author = "Yubao"
 title = "第五届CSIG图像图形技术挑战赛-视觉惯性SLAM竞赛"
-date = "2025-07-15"
+date = "2026-01-01"
 description = "ChinaSLAM 2024-VI SLAM"
 tags = [
     "SLAM",
 ]
-archives = ["2025/07"]
+archives = ["2026/01"]
 draft = false
 image = "img/slam_chalenge_cover.png"
 +++

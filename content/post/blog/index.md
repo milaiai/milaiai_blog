@@ -1,28 +1,58 @@
 ---
 author: "Yubao"
-title: "Blog Building"
+title: "Blog博客配置"
 image: "img/cover.jpg"
-draft: true
-date: 2025-01-28
+draft: false
+date: 2025-02-14
 description: "Hugo"
 tags: ["hugo"]
-archives: ["2025/01"]
+archives: ["2025/02"]
 ---
+
+# 数据公式 
+
+- Goldmark转义设置
+要对markdown中的数学公式禁用转义，需要在hugo.toml中添加如下配置：
+```
+  [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+```
+测试代码：
+
+$$
+\begin{equation}
+\Biggl\{\begin{aligned}
+x_t     &= f(x_{t-1}, u_t) + w_t  \\
+z_{t,j} &= h(y_j, x_t) + v_{t,j}
+\end{aligned}
+\end{equation}
+$$
+
+$a=a-3$
+
 
 # Hugo
 
 ## Requirements
 
 - Get NVM
-```sh
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
-```
+  
+  ```sh
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+  ```
+
 - Install node.js
-```sh
-nvm install v22.16.0
-```
+  
+  ```sh
+  nvm install v22.16.0
+  ```
+
 - [Hugo Extend](https://github.com/gohugoio/hugo/releases/tag/v0.147.9)
-Must install extended version
+  Must install extended version
+
 - npm
 
 ```sh
@@ -33,10 +63,18 @@ npm install fuse.js
 npm install postcss postcss-cli autoprefixer --save-dev
 ```
 
+- buid
+
+```shell
+hugo server --buildDrafts
+hugo server -D
+hugo server
+hugo
+```
+
 ## 添加搜索
 
 - [A simple and realtime local search of hugo 实现简单且实时的本地搜索](https://discourse.gohugo.io/t/a-simple-and-realtime-local-search-of-hugo/39215/1)
-
 
 ## Hugo SLACK theme
 
@@ -62,7 +100,7 @@ npm install postcss postcss-cli autoprefixer --save-dev
     </script>
 ```
 
-##  systemd 服务
+## systemd 服务
 
 - vim /etc/systemd/system/hugo.service
 
@@ -88,11 +126,12 @@ WantedBy=multi-user.target
 ```
 
 - 重新加载并重启服务
-```sh
-sudo systemctl daemon-reload
-sudo systemctl restart hugo
-sudo systemctl status hugo
-```
+  
+  ```sh
+  sudo systemctl daemon-reload
+  sudo systemctl restart hugo
+  sudo systemctl status hugo
+  ```
 
 - Check Status
 
@@ -113,6 +152,7 @@ Jul 13 09:42:46 instance-cloud systemd[1]: Started hugo.service - Hugo Web Serve
 ## 将Site.BaseURL改为相对地址
 
 例1，将
+
 ```
 href="{{ $.Site.BaseURL }}/categories/{{ $key | urlize  }}">{{ $key | humanize }}</a>
 ```
@@ -128,10 +168,13 @@ href='{{ "/categories/" | relLangURL }}{{ $key | urlize  }}'>{{ $key | humanize 
 统一替换为 relURL 或 relLangURL 函数
 
 例2：
+
 ```
 <a href='{{ "/" | relLangURL }}'>
 ```
+
 ->
+
 ```
 <a href='{{ "/" | relLangURL }}'>
 ```

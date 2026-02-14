@@ -5,7 +5,7 @@ date = "2025-07-01"
 description = "Kalibr"
 draft = false
 tags = [
-    "Kalibr", "SLAM", 
+    "SLAM", 
 ]
 categories = [
     "SLAM",

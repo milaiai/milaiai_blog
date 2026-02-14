@@ -9,7 +9,7 @@ tags = [
 categories = [
     "LangChain",
 ]
-image = "img/cover.jpg"
+image = "https://miro.medium.com/v2/resize:fit:720/format:webp/1*1L5F1Vd-lEeUQItztlbkhw.png"
 +++
 
 

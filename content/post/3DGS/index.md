@@ -1,7 +1,7 @@
 +++
 author = "Yubao"
 title = "3DGS: Gaussian Splatting"
-date = "2025-01-01"
+date = "2026-01-01"
 description = "3DGS,  Gaussian Splatting"
 tags = [
     "3DGS",
@@ -11,6 +11,7 @@ categories = [
 ]
 image = "https://pica.zhimg.com/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg"
 draft = false
+archives = ["2026/01"]
 +++
 
 # Introduction
@@ -19,15 +20,7 @@ draft = false
 
 而3D Gaussian Splatting更进一步，将点云变成3d空间中的椭球体，每个椭球体都拥有位置\大小和选择都经过优化颜色和不透明度。当混合在一起时，可以产生从任何角度渲染的完整模型的可视化效果。 
 
-![](image-20240112113825037.png)
 
-```sh
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.6/lib64
-export PATH=$PATH:/usr/local/cuda-11.6/bin:/usr/bin
-export CUDA_HOME=/usr/local/cuda-11.6
-```
-
-输入一系列图像，使用COLMAP从中构建点云，然后为点云中的每个点去初始化一个3D gaussian。每个3D gaussian都包含一组可学习的参数，包括中心点位置`self._xyz`（3D gaussian的均值）、球谐系数`self._features_dc`和`self._features_rest`（用来表示颜色）、尺度`self._scaling`、旋转参数`self._rotation`、不透明度`self._opacity`。给定一个相机视角，可以根据这些参数将这些3D gaussians投影到该视角下并进行渲染，得到一幅2D图像。在渲染所得的2D图像和真实的2D图像之间进行loss的计算，从而可以优化每个3D gaussian对应的可学习参数。
 
 为了应对欠重建和过重建，在训练期间还会每隔一定间隔，对那些均值`self._xyz`的梯度超过一定阈值且尺度`self._scaling`小于一定阈值的3D gaussian进行克隆操作，对于那些均值`self._xyz`的梯度超过一定阈值且尺度`self._scaling`大于一定阈值的3D gaussian进行分割操作，并将opacity小于一定阈值的3D gaussians进行删除。
 
@@ -36,6 +29,14 @@ export CUDA_HOME=/usr/local/cuda-11.6
 # Guassian Splatting
 
 ## Install
+
+```shell
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.6/lib64
+export PATH=$PATH:/usr/local/cuda-11.6/bin:/usr/bin
+export CUDA_HOME=/usr/local/cuda-11.6
+```
+
+
 
 ```sh
 conda create --name gaussian_splatting python=3.8
@@ -58,8 +59,6 @@ pip install plyfile
 pip install tqdm
 ```
 
-
-
 https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/binaries/viewers.zip
 
 ## Implementation
@@ -73,24 +72,22 @@ https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/binaries/viewers.zip
 python train.py -s <path to COLMAP or NeRF Synthetic dataset>
 ```
 
-
-
 ## Details
 
 - 計算出投影出來的半徑，原本是橢圓，這裏近似成圓 （preprocessCUDA）
 
 - 計算它覆蓋了哪些像素 （getRect）
-
+  
   - 把一個圖片分割成很多個小格了(16*16, tile)，計算圓與哪些格子有交集
 
 - 計算每個高斯的前後順序
 
 - 計算每個像素的着色 (renderCUDA)
-
+  
   a-compositing
-
+  
   block = tile
-
+  
   thread = pixel
 
 ```sh
@@ -123,15 +120,10 @@ dL/dgp, dL/dgrgb, ...
 
 $$C = C_0 * a_0 + C_1* a_1 (1-a_0) + ... $$
 
-
 $$
 \frac{dL}{d_g{rgb}} = \frac{dL}{d_C} * \frac{dC}{d_g{rgb}} \\
 \frac{dL}{d_go} = \frac{dL}{d_C} * \frac{dC}{d_go}
 $$
-
-
-
-
 
 ## Data Structures
 
@@ -147,12 +139,12 @@ class CameraInfo(NamedTuple):
     image_name: str
     width: int
     height: int
-    
+
 class BasicPointCloud(NamedTuple):
     points : np.array
     colors : np.array
     normals : np.array
-    
+
 def fetchPly(path):
     plydata = PlyData.read(path)
     vertices = plydata['vertex']
@@ -209,10 +201,7 @@ class Camera(nn.Module):
         self.projection_matrix = getProjectionMatrix(znear=self.znear, zfar=self.zfar, fovX=self.FoVx, fovY=self.FoVy).transpose(0,1).cuda()
         self.full_proj_transform = (self.world_view_transform.unsqueeze(0).bmm(self.projection_matrix.unsqueeze(0))).squeeze(0)
         self.camera_center = self.world_view_transform.inverse()[3, :3]
-
 ```
-
-
 
 # SplatTAm
 
@@ -228,7 +217,6 @@ dep:
 sudo apt install xcb
 
 pip install -i https://mirrors.aliyun.com/pypi/simple/ opencv-python
-
 ```
 
 ## Run & Results
@@ -239,13 +227,9 @@ pip install -i https://mirrors.aliyun.com/pypi/simple/ opencv-python
  python viz_scripts/online_recon.py configs/tum/splatam.py 
 ```
 
-
-
 ## Implementation
 
 - [Grad SLAM](https://github.com/gradslam/gradslam/tree/main)
-
-
 
 ## Code Explaination
 
@@ -257,13 +241,9 @@ pip install -i https://mirrors.aliyun.com/pypi/simple/ opencv-python
 - 保存关键帧信息和参数。
 - 最后，评估最终的SLAM参数。
 
-
-
-
-
 ## Issues
 
-### Could not load the Qt platform plugin "xcb" 
+### Could not load the Qt platform plugin "xcb"
 
 - Problem
 
@@ -277,15 +257,9 @@ qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "/mnt/data/Softwar
 export QT_QPA_PLATFORM=offscreen 
 ```
 
-
-
 # gaussian-splatting-cuda
 
-
-
 https://github.com/MrNeRF/gaussian-splatting-cuda/tree/master
-
-
 
 # Questions
 
@@ -376,17 +350,18 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64:/usr/local/cuda/ex
 export PATH=$PATH:$CUDA_HOME/bin
 ```
 
-
 # Resources
 
 - https://gsplat.tech/
+
 - https://github.com/graphdeco-inria/gaussian-splatting.git
+
 - https://github.com/aras-p/UnityGaussianSplatting
+
 - [3D Gaussian Spaltting代码复现全流程与代码结构解读](https://blog.csdn.net/weixin_71780622/article/details/135484407)
 
 - [3D Gaussian Splatting 代码解读](https://zhuanlan.zhihu.com/p/673703478)
 
 - [3D Gaussian Splatting笔记](https://zhuanlan.zhihu.com/p/655325345)
 
-- [Awesome 3D Gaussian Splatting Resources](https://github.com/MrNeRF/awesome-3D-gaussian-splatting)
-
+- #### [Awesome 3D Gaussian Splatting Resources](https://github.com/MrNeRF/awesome-3D-gaussian-splatting)

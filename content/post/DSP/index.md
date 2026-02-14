@@ -6,12 +6,13 @@ date = "2025-07-01"
 description = "cDSP Development"
 draft = false
 tags = [
-    "cDSP", "Arm",
+    "DSP",
 ]
 categories = [
     "Arm",
 ]
 image = "https://cdn.lantronix.com/wp-content/uploads/img/Open-Q-865-dev-kit-AI-logo.jpg"
+archives = ["2025/07"]
 +++
 
 

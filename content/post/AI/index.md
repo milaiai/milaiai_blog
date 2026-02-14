@@ -17,7 +17,6 @@ draft = true
 - https://www.noble.ai/
 - Scaling law 幂律： 对大模型数据量、算力之间的最优分配
 
-
 # 机器人公司
 
 - 小米

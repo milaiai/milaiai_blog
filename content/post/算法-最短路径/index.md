@@ -3,7 +3,7 @@ author = "Yubao"
 title = "算法-最短路径"
 date = "2019-03-10"
 description = "最短路径"
-image = "https://miro.medium.com/v2/resize:fit:720/format:webp/1*-juTNld6YAb7s6gRafTouQ.png"
+image = "https://ww2.mathworks.cn/help/examples/matlab/win64/ShortestPathInWeightedGraphExample_01.png"
 tags = [
     "Algorithm",
 ]
@@ -23,7 +23,7 @@ draft = false
 - [戴克斯特拉算法-wiki](https://zh.wikipedia.org/wiki/%E6%88%B4%E5%85%8B%E6%96%AF%E7%89%B9%E6%8B%89%E7%AE%97%E6%B3%95)
 
 ### 算法描述
-
+```
    procedure Dijkstra(G：边全为正权的图）
    2   {G带有顶点 $a=v_{0},v_{1},v_{2}...$}和若干边 $w(v_{i},v_{j})$
    3    for  i:=1 to n
@@ -37,11 +37,11 @@ draft = false
    11    	for 所有不属于S的顶点v
    12         	if  D(u)+w(u,v)<D(v) then D(v):=D(u)+w(u,v)
    13    end{D(z)=从a到z的最短路长度}
-
+```
 
 
 使用优先队列
-
+```
  1  function Dijkstra(G, w, s)
  2   INITIALIZE-SINGLE-SOURCE(G, s)                //实际上的操作是将每个除原点外的顶点的d[v]置为无穷大，d[s]=0
  3  $S\leftarrow \emptyset$
@@ -51,7 +51,7 @@ draft = false
  7     	$S\leftarrow S\cup u$
  8      	for each vertex $v \in Adj[u]$
  9            do RELAX(u, v, w)            //松弛成功的结点会被加入到队列中
-
+```
 
 
 http://codeforces.com/blog/entry/16221 :

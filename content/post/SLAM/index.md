@@ -1,24 +1,67 @@
 +++
 author = "Yubao"
 title = "SLAM"
-date = "2024-12-10"
+date = "2025-12-10"
 description = "SLAM"
 tags = [
     "SLAM",
 ]
-archives = ["2024/12"]
+archives = ["2025/12"]
 draft = false
 image = "https://www.macnica.co.jp/business/maas/columns/localization-and-mapping.jpg"
 +++
-
+# Introduction
 
 按照 Davide Scaramuzza 的分类方法，首先分成 filter-based（基于滤波）和 optimization-based（基于优化）的两个大类，这也和一般 SLAM 系统的分类方法类似。
 按照是否把图像特征信息加入状态向量来进行分类，可以分为松耦合 (loosely-coupled) 和紧耦合 (tightly-coupled) 。
 
+# SLAM建模
+
+- 状态量定义
+  
+  $$
+  x_k \triangleq  \{x_k,y1,..., y_m \}
+  $$
+
+- 运动和观测方程
+
+$$
+\Biggl\{
+\begin{aligned}
+  x_t     &= f(x_{t-1}, u_t) + w_t \\
+  z_{t,j} &= h(y_j, x_t) + v_{t,j}
+\end{aligned}
+$$
+
+$t = 1,..., N$ : 表示时间序列
+
+$j = 1,...,M$：表示landmark
+
+观测方程中，只有当 $x_k$ 看到了 $y_j$ 时，才会产生观测数据，否则就没有。事实上，在
+一个位置通常只能看到一小部分路标。而且，由于视觉 SLAM 特征点数量众多，所
+以实际当中观测方程数量会远远大于运动方程的数量。
+
+与 SfM 中不同的是， SLAM 中的图像有时间上的先后顺序，而SfM 中允许使用完全无关的图像。SFM中没有运动方程。
+
+每个方程都受噪声影响，所以要把这里的位姿 x 和路标 y 看成**服从某种概率分布的随机变量**，而不是单独的一个数. 所以用均值与方差两个量来描述。 我们关心的问题就变成了: 当我拥有某些运动数据 u 和观测数据 z 时，如何来确定状态量 x, y 的分布？
+
+均值可看作是对变量最优值的估计，而协方差矩阵则度量了它的不确定性。那么，问题转变为：当存在一些运动数据和观测数据时，我们如何去估计状态量的高斯分布？
+
+- 运动方程和观测方程可以由线性方程来描述：
+
+$$
+\Biggl\{ 
+\begin{aligned}
+  x_k &= A_k x_{k-1} + u_k +w_k \\
+  z_k &= C_k x_k + v_k
+\end{aligned}
+$$
 
 # 研究机构
 
- 美国卡耐基梅陇大学机器人研究所
+- [naverlab](https://www.naverlabs.com/)
+  
+  美国卡耐基梅陇大学机器人研究所
 
 研究所主页：https://www.ri.cmu.edu/
 
@@ -54,7 +97,7 @@ Github 地址：https://github.com/rpng?page=2
 
 实验室主页：http://acl.mit.edu/
 
-发表论文：http://acl.mit.edu/publications 
+发表论文：http://acl.mit.edu/publications
 
 优秀团队成员：Jonathan P. How 教授、Kasra Khosoussi（SLAM 图优化）
 
@@ -154,7 +197,7 @@ Github 代码公开地址：https://github.com/uzh-rpg
 
 英国牛津大学信息工程学
 
-实验室主页：http://www.robots.ox.ac.uk/ 
+实验室主页：http://www.robots.ox.ac.uk/
 
 主动视觉实验室：http://www.robots.ox.ac.uk/ActiveVision/
 
@@ -188,7 +231,7 @@ Github 地址：https://github.com/tum-vision
 
 实验室主页：http://ais.informatik.uni-freiburg.de/index_en.php
 
-发表论文汇总：http://ais.informatik.uni-freiburg.de/publications/index_en.php 
+发表论文汇总：http://ais.informatik.uni-freiburg.de/publications/index_en.php
 
 开放数据集：http://aisdatasets.informatik.uni-freiburg.de/
 
@@ -200,7 +243,7 @@ Github 地址：https://github.com/tum-vision
 
 实验室主页：http://robots.unizar.es/slamlab/
 
-发表论文：http://robots.unizar.es/slamlab/?extra=3 
+发表论文：http://robots.unizar.es/slamlab/?extra=3
 
 优秀团队成员：J. M. M. Montiel
 
@@ -307,7 +350,7 @@ StructVIO：Zou D, Wu Y, Pei L, et al. StructVIO: visual-inertial odometry with 
 
 研究方向：语义定位与建图、SLAM、在线学习与增量学习
 
-个人主页：http://www.adv-ci.com/blog/ 
+个人主页：http://www.adv-ci.com/blog/
 
 布老师的课件：http://www.adv-ci.com/blog/course/
 
@@ -347,6 +390,24 @@ Alexander Vakhitov（三星莫斯科 AI 中心）
 
 学习型线段：IEEE Access 2019 Learnable line segment descriptor for visual SLAM（代码：https://github.com/alexandervakhitov/lld-slam ）
 
+## golden
+
+- https://github.com/299299
+
+![](index/2025-10-15-19-52-35-image.png)
+
+https://www.youtube.com/watch?v=TfcgUhe6AFw
+
+https://github.com/299299/ros_tools
+
+# SLAM Products
+
+## PC AR
+
+![](index/2026-01-22-09-25-23-image.png)
+
+- [Lenovo PC AR Introduction](https://www.lenovo.com/us/en/thinkrealitya3/?orgRef=https%253A%252F%252Ftechtoday.lenovo.com%252Fhk%252Fen%252Fsolutions%252Faugmented-reality-virtual-reality-thinkreality)
+
 # Papers
 
 ## MetaSLAM
@@ -355,21 +416,21 @@ Alexander Vakhitov（三星莫斯科 AI 中心）
 
 ![](https://github.com/MetaSLAM/.github/raw/main/profile/img/frame.png)
 
-
 ## BioSLAM
 
-[1] P. Yin, A. Abuduweili, S. Zhao, C. Liu, and S. Scherer,  BioSLAM: A Bio-inspired Lifelong Memory System for General Place Recognition,  Aug. 30, 2022, *arXiv*: arXiv:2208.14543. 
+[1] P. Yin, A. Abuduweili, S. Zhao, C. Liu, and S. Scherer,  BioSLAM: A Bio-inspired Lifelong Memory System for General Place Recognition,  Aug. 30, 2022, *arXiv*: arXiv:2208.14543.
 
 - https://metaslam.github.io/
 
-![](image-20240830140756202.png)
+![](index/image-20240830140756202.png)
 
-![](image-20240830140830451.png)
+![](index/image-20240830140830451.png)
 
 <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=260849631&bvid=BV1pe411K7fw&cid=838815839&p=1&autoplay=0 scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" height="480" ></iframe>
 
-
 # Refefences
-                        
+
 - [CSDN-SLAM领域的优秀作者与实验室汇总](https://blog.csdn.net/m0_37874102/article/details/114365837)
 - [Slam tech](https://www.slamtec.com/cn/Support#rplidar-mapper)
+- [SLAM领域优秀实验室](https://blog.csdn.net/chuangkeiss/article/details/135556531)
+- [LVI-SAM|激光-视觉-惯性融合优化代码讲解](https://www.bilibili.com/video/BV1Pe411i7Wi?spm_id_from=333.788.videopod.sections&vd_source=f6aa186edd20e449545aecf6d36f2e08)

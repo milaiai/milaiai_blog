@@ -1,8 +1,8 @@
 ---
 author: "Yubao"
 title: "Android"
-image: "img/cover.jpg"
-draft: true
+image: "https://bucket-image.inkmaginecms.com/version/desktop/cabinet/files/consoles/1/teams/1/2022/10/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png"
+draft: false
 date: 2024-12-28
 description: "Android"
 tags: ["android", ]

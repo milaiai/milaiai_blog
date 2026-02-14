@@ -1,14 +1,14 @@
 +++
 author = "Yubao"
-title = "SLAM与GPS间坐标转换"
-date = "2025-01-01"
+title = "SLAM与GPS间坐标转换与对齐"
+date = "2026-01-01"
 description = "SLAM与GPS间坐标转换"
-draft = "true"
-image = ""
+draft = "false"
+image = "https://www.mathworks.com/help/map/enu_system.png"
 tags = [
-    "VIO",
+    "SLAM",
 ]
-archives = ["2025/01"]
+archives = ["2026/01"]
 
 +++
 

@@ -14,6 +14,7 @@ image = "https://github.com/Deephome/Awesome-LiDAR-Camera-Calibration/raw/main/p
 
 
 # Introduction
+- 激光雷达与相机的外参数标定，求解激光雷达坐标系与相机坐标系之间的变换关系
 
 ![lasercamcal](./1752378711997-0.png)
 

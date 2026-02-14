@@ -1,10 +1,10 @@
 +++
 author = "Yubao"
 title = "具身智能"
-date = "2025-07-07"
+date = "2026-01-02"
 description = "具身智能"
 tags = [
-    "具身智能",
+    "AI",
     "Robotics",
 ]
 categories = [
@@ -14,6 +14,8 @@ image = "https://assets.st-note.com/production/uploads/images/179529232/rectangl
 +++
 
 # Introduction
+
+具身智能（Embodied Intelligence）是指智能体通过与环境的交互来获取知识和技能的能力。这种智能体不仅能够感知环境，还能够通过行动来改变环境，从而实现更复杂的任务。具身智能在机器人学、人工智能和认知科学等领域都有广泛的应用。
 
 ![具身智能_技术路线](具身智能_技术路线.PNG)
 

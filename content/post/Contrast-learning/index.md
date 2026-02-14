@@ -23,7 +23,6 @@ image = "https://framerusercontent.com/images/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpeg"
 
 ![](1752336105205-1.png)
 
-
 - 对比学习不需要标签，自动就能学。
 - 不是分类任务
 - 目标是判断是不是同一个（是不是自己），自己与自己互为正样本，自己与其它互为负样本
@@ -59,7 +58,6 @@ $x_j$: 改变颜色并平移
 ![](1752336105205-4.png)
 
 ![](1752336105205-5.png)
-
 
 ![](v2-5d3b80663abc2754be51b38afb56a64c_b.jpg)
 
@@ -119,4 +117,3 @@ $\tau$: 是个小于1的数，除以小数，数值会放大
 - [CSDN-ICML 2020对比学习论文解读](https://blog.csdn.net/qq_43827595/article/details/127218736)
 
 - [zhihu-SimCLR](https://zhuanlan.zhihu.com/p/197802321)
-
