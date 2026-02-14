@@ -1,28 +1,85 @@
-<script type="text/javascript"
-        async
-        src="https://cdn.bootcss.com/mathjax/2.7.3/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-MathJax.Hub.Config({
-  tex2jax: {
-    inlineMath: [['$','$'], ['\\(','\\)']],
-    displayMath: [['$$','$$'], ['\[\[','\]\]']],
-    processEscapes: true,
-    processEnvironments: true,
-    skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-    TeX: { equationNumbers: { autoNumber: "AMS" },
-         extensions: ["AMSmath.js", "AMSsymbols.js"] }
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      packages: {'[+]': ['ams']},
+      tags: 'ams',
+      // 处理Hugo转义问题
+      processEnvironments: true,
+    },
+    svg: {
+      fontCache: 'global'
+    },
+    startup: {
+    pageReady: function() {
+      return MathJax.startup.defaultPageReady().then(function() {
+        // 重新渲染所有数学公式，确保动态内容也能被解析
+        MathJax.typesetPromise();
+      });
+    }
+    }
+  };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- 额外的渲染触发脚本 -->
+<script>
+// 页面加载完成后强制渲染数学公式
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.MathJax) {
+    MathJax.typeset();
   }
 });
 
-MathJax.Hub.Queue(function() {
-    // Fix <code> tags after MathJax finishes running. This is a
-    // hack to overcome a shortcoming of Markdown. Discussion at
-    // https://github.com/mojombo/jekyll/issues/199
-    var all = MathJax.Hub.getAllJax(), i;
-    for(i = 0; i < all.length; i += 1) {
-        all[i].SourceElement().parentNode.className += ' has-jax';
-    }
+// Hugo 页面切换时重新渲染
+document.addEventListener('pjax:success', function() {
+  if (window.MathJax) {
+    MathJax.typeset();
+  }
 });
 </script>
+
+<!-- <script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    tags: 'ams'
+  },
+  options: {
+    skipHtmlTags: ['script','noscript','style','textarea','pre']
+  },
+  linebreaks: {
+      automatic: true,  // 启用自动换行
+      width: "container" // 换行宽度为容器宽度，也可以设置为具体值如 "80%"
+    },
+  chtml: {
+    matchFontHeight: false
+  },
+  svg: {
+    matchFontHeight: false
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/4.0.0/tex-mml-chtml.js"></script> -->
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script> -->
+<!-- <script defer src="mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script> -->
+
+<!-- <script>
+// Ensure MathJax processes the page after load
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function (err) { console.error('MathJax typeset failed:', err); });
+  }
+});
+</script> -->
 
 <style>
 code.has-jax {
