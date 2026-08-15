@@ -1,4 +1,7 @@
 +++
+categories = [
+    "SLAM",
+]
 author = "Yubao"
 title = "第五届CSIG图像图形技术挑战赛-视觉惯性SLAM竞赛"
 date = "2026-01-01"
@@ -8,9 +11,8 @@ tags = [
 ]
 archives = ["2026/01"]
 draft = false
-image = "img/slam_chalenge_cover.png"
+image = "/post/slam-chalenge/image-20240719152425490.png"
 +++
-
 
 ![](http://zjucvg.net/eval-vislam/img/chinaslam24/device_setup.png)
 
@@ -30,12 +32,11 @@ image = "img/slam_chalenge_cover.png"
 
 ## Baseline Selection
 
-| Methods               | Pros                       | Cons                                                  |
-| --------------------- | -------------------------- | ----------------------------------------------------- |
-| ORB-SLAM3             | global map, loop closure   | initialization problem                                |
-| Droid SLAM + IMU      | high accuray, can pretrain | frequency is slow, about 10hz                         |
+| Methods               | Pros                       | Cons                                                 |
+| --------------------- | -------------------------- | ---------------------------------------------------- |
+| ORB-SLAM3             | global map, loop closure   | initialization problem                               |
+| Droid SLAM + IMU      | high accuray, can pretrain | frequency is slow, about 10hz                        |
 | Vins-Mono/Vins-Fusion | high frequency             | no global map， accmulate drift error for large scean |
-
 
 ![](image-20240719152425490.png)
 
@@ -48,6 +49,7 @@ image = "img/slam_chalenge_cover.png"
 ![image-20240719140511158](image-20240719140511158.png)
 
 ![image-20240719151216441](image-20240719151216441.png)
+
 - 少量运动物体，人
 - 灯光，反光
 - 大场景, 大场景容易累积误差
@@ -111,30 +113,23 @@ $$
 T_{w1c} = T_{cw2}T_{w2 w1}
 $$
 
-
 ## Summary
 
 - 这次参加的非常匆忙。其它队伍有的是把他们公司的产品或研究室研究的算法直接拿过来参赛，我们是匆忙开发的，这是我们的劣势. 下次如果参加的话应该要提前准备。
 
 - 时间统计方法的差异：
-
+  
   - Vins-mono时间统计，用此方法统计出的频率大约 >=30fps
-
+  
   ![image-20240719113244474](image-20240719113244474.png)
-
+  
   - 比赛时使用的统计方法，使用ros::WallTime(), 用此方法计算出的频率 <30fps, 在25fps左右
-
+  
   ```sh
   timestamp[i] t_pose   #where  t_pose denotes the system time 
   
   771975.103414039 18375.051161231
   771975.136746382 18375.078318448
   ```
-  
 
 ## References
-
-
-
-
-

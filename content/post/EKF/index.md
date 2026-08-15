@@ -1,4 +1,6 @@
 ---
+categories: ["Algorithm"]
+tags: ["Algorithm"]
 author: "Yubao"
 title: "EKF算法解析"
 image: "https://wirelesspi.com/wp-content/uploads/2024/05/figure-kalman-filter-algorithm-matrix.png"
@@ -6,7 +8,6 @@ draft: false
 date: 2026-01-12
 description: "Linear Gaussian Systems, Kalman Filter"
 archives: ["2026/01"]
-
 ---
 
 # Introduction

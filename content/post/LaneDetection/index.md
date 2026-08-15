@@ -1,11 +1,12 @@
 ---
+categories: ["Computer Vision"]
 author: "Yubao"
 title: "Lane Detection"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-01-19
 description: "Lane detection"
-tags: ["ADAS"]
+tags: ["Computer Vision"]
 archives: ["2025/01"]
 ---
 

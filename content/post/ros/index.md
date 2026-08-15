@@ -1,11 +1,15 @@
 +++
+categories = [
+    "Robotics",
+]
 author = "Yubao"
 title = "ROS"
 date = "2024-12-10"
 description = "ROS Installation"
-image = "img/cover.jpg"
+image = "/img/cover.jpg"
 tags = [
     "ROS",
+    "Robotics",
 ]
 archives = ["2024/12"]
 draft = true

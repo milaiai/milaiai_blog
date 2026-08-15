@@ -1,14 +1,13 @@
 ---
-
+categories: ["SLAM"]
 author: "Yubao"
 title: "LIO"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-01-19
 description: "LIO"
-tags: ["LIO"]
+tags: ["SLAM"]
 archives: ["2025/01"]
-
 ---
 
 # Introduction

@@ -1,4 +1,7 @@
 +++
+categories = [
+    "SLAM",
+]
 author = "Yubao"
 title = "GMAPPING"
 date = "2025-03-10"

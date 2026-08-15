@@ -4,10 +4,12 @@ title = "VLA"
 date = "2025-07-01"
 description = "VLA"
 tags = [
-    "VLA",
+    "Robotics",
+    "Computer Vision",
+    "LLM",
 ]
 categories = [
-    "VLA",
+    "Robotics",
 ]
 image = "https://ai.access-company.com/wp-content/uploads/2025/04/Vision-Language-Action.png"
 +++
@@ -97,8 +99,6 @@ The agent, which we refer to as Gato, works as a multi-modal, multi-task, multi-
 
 ![](image-20240829113008673.png)
 
-
-
 ## 2022 Coarse-to-Fine Q-attention
 
 使用强化学习，是Q-attention文章的扩展
@@ -115,6 +115,7 @@ In summary, our contributions are as follows:
 ![](image-20240829141916194.png)
 
 ## 2022 Do As I Can, Not As I Say: Grounding Language in Robotic Affordances
+
 是第一篇引入LLM的文章，LLM缺少对当前环境的感知，不能直接利用LLM来做决策。
 
 Large language models can encode a wealth of semantic knowledge about the world. Such knowledge could be extremely useful to robots aiming to act upon high-level, temporally extended instructions expressed in natural language.

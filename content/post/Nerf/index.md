@@ -5,10 +5,10 @@ title = "Nerf"
 date = "2025-06-05"
 description = "Nerf"
 tags = [
-    "Nerf",
+    "Computer Vision",
 ]
 categories = [
-    "Nerf",
+    "Computer Vision",
 ]
 draft = false
 image = "https://github.com/bmild/nerf/raw/master/imgs/pipeline.jpg"

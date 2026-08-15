@@ -1,11 +1,12 @@
 ---
+categories: ["Tools"]
 author: "Yubao"
 title: "Dictionary"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-01-10
 description: "Dictionary"
-tags: ["dict"]
+tags: ["Tools"]
 archives: ["2024/01"]
 ---
 

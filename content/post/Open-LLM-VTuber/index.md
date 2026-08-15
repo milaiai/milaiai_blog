@@ -5,12 +5,8 @@ image: "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/raw/main/assets/i1.jp
 draft: true
 date: 2025-07-01
 description: "Open-LLM-VTuber"
-tags: [
-    "LLM",
-]
-categories : [
-    "LLM",
-]
+tags: ["LLM"]
+categories: ["AI"]
 archives: ["2025/07"]
 ---
 

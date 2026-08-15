@@ -5,12 +5,8 @@ image: "https://reffect.co.jp/wp-content/uploads/2024/11/ollama-1024x550.png"
 draft: false
 date: 2025-07-01
 description: "Open-LLM-VTuber"
-tags: [
-    "Ollama",
-]
-categories : [
-    "LLM",
-]
+tags: ["LLM"]
+categories: ["AI"]
 archives: ["2025/07"]
 ---
 

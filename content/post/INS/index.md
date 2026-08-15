@@ -1,7 +1,9 @@
 ---
+categories: ["SLAM"]
+tags: ["SLAM", "Algorithm"]
 author: "Yubao"
 title: "INS"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2025-12-12
 description: "INS"

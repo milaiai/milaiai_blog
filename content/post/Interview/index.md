@@ -7,9 +7,9 @@ tags = [
     "Interview",
 ]
 categories = [
-    "Interview",
+    "Study",
 ]
-image = "img/cover.jpg"
+image = "/img/cover.jpg"
 draft = true
 +++
 

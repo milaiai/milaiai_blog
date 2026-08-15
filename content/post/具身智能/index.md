@@ -4,11 +4,11 @@ title = "具身智能"
 date = "2026-01-02"
 description = "具身智能"
 tags = [
-    "AI",
+    "具身智能",
     "Robotics",
 ]
 categories = [
-    "Robotics",
+    "AI",
 ]
 image = "https://assets.st-note.com/production/uploads/images/179529232/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png?width=1200"
 +++

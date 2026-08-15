@@ -1,11 +1,14 @@
 +++
+categories = [
+    "Tools",
+]
 author = "Yubao"
 title = "VIM"
 date = "2024-03-10"
 description = "VIM"
-image = "img/cover.jpg"
+image = "https://image.vimjc.com/images/691e0c29gy1fnnj08ml3qg20k807x3zq.gif"
 tags = [
-"VIM",
+    "Tools",
 ]
 archives = ["2024/03"]
 draft = true

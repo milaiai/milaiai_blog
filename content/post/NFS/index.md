@@ -1,4 +1,7 @@
 +++
+categories = [
+    "Network",
+]
 author = "Yubao"
 title = "NFS共享服务配置"
 date = "2025-07-05"
@@ -6,7 +9,8 @@ description = "NFS"
 draft = false
 image = "https://blog.tinned-software.net/wp-content/uploads/linux_penguin_NFS.png"
 tags = [
-    "NFS",
+    "Network",
+    "Linux",
 ]
 archives = ["2025/07"]
 +++

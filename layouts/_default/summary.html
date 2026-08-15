@@ -3,13 +3,13 @@
     {{ if .Site.Params.post.thumbnail }}
     {{ if .Params.image }}
     <img alt="thumbnail" id="thumb"
-        class="{{ .Site.Params.post.thumbnail_width }} {{ .Site.Params.post.thumbnail_height }}"
+        style="display:block;width:200px;height:150px;max-width:100%;object-fit:cover;object-position:center;flex-shrink:0;"
         src="{{ .Params.image | relURL }}" />
     {{ else }}
     {{ if .Site.Params.post.noimage }}
     <img alt="thumbnail" id="thumb"
-        class="{{ .Site.Params.post.thumbnail_width }} {{ .Site.Params.post.thumbnail_height }}"
-        src='{{ "/img/default.jpg" | relURL }}'>
+        style="display:block;width:200px;height:150px;max-width:100%;object-fit:cover;object-position:center;flex-shrink:0;"
+        src='{{ "/img/cover.jpg" | relURL }}'>
     {{ end }}
     {{ end }}
     {{ end }}

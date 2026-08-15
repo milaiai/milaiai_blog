@@ -1,4 +1,7 @@
 +++
+categories = [
+    "Algorithm",
+]
 author = "Yubao"
 title = "算法-最短路径"
 date = "2019-03-10"

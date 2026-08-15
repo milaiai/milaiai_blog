@@ -2,13 +2,14 @@
 
 
 ---
+categories: ["Hardware"]
 author: "Yubao"
 title: "MTK"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-01-19
 description: "MTK"
-tags: ["MTK"]
+tags: ["Hardware"]
 archives: ["2025/01"]
 ---
 

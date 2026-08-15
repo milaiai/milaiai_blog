@@ -1,11 +1,14 @@
 +++
+categories = [
+    "Algorithm",
+]
 author = "Yubao"
 title = "Eigen"
 date = "2024-01-10"
 description = "Eigen"
-image =  "img/robot-world-coordinate.png"
+image = "/img/cover.jpg"
 tags = [
-    "Eigen",
+    "Algorithm",
 ]
 archives = ["2024/01"]
 draft = true

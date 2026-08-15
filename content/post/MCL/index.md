@@ -4,7 +4,8 @@ title = "MCL"
 date = "2025-07-11"
 description = "MCL"
 tags = [
-    "MCL",
+    "SLAM",
+    "Algorithm",
 ]
 categories = [
     "SLAM",

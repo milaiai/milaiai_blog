@@ -1,11 +1,14 @@
 +++
+categories = [
+    "Robotics",
+]
 author = "Yubao"
 title = "用动画来绘制Robot仿真环境"
 date = "2025-07-10"
 description = "用动画来绘制Robot仿真环境"
 image  = "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot_world_animation.gif"
 tags = [
-    "Robotics","SLAM",
+    "Robotics",
 ]
 archives = ["2025/07"]
 +++

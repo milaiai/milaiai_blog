@@ -1,15 +1,20 @@
 ---
+categories: ["Tools"]
 author: "Yubao"
 title: "software"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2023-12-28
 description: "software"
-tags: ["software"]
+tags: ["Tools"]
 archives: ["2024/12"]
 ---
 
-# # Miniforge
+# Git
+
+- LazyGit
+
+# Miniforge
 
 ```shell
 wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
@@ -277,6 +282,8 @@ notepad $PROFILE
 - https://github.com/gpakosz/.tmux
 - https://github.com/pangliang/oh-my-tmux
 - https://github.com/namtzigla/oh-my-tmux/tree/master
+
+
 
 # References
 

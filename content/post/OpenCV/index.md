@@ -1,11 +1,12 @@
 ---
+categories: ["Computer Vision"]
 author: "yubao"
 title: "OpenCV Usage"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-12-14
 description: "OpenCV"
-tags: ["OpenCV"]
+tags: ["Computer Vision"]
 archives: ["2024/12"]
 ---
 

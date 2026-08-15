@@ -1,11 +1,12 @@
 ---
+categories: ["AI"]
 author: "Yubao"
 title: "Pytorch with CUDA"
 image: "https://nyu-cds.github.io/python-gpu/fig/02-threadmapping.png"
 draft: false
 date: 2025-01-20
 description: "Pytorch + CUDA + PySide6"
-tags: ["Pytorch", "CUDA"]
+tags: ["GPU", "Deep Learning"]
 archives: ["2025/01"]
 ---
 

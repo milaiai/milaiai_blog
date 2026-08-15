@@ -1,10 +1,13 @@
 
 +++
+categories = [
+    "Tools",
+]
 author = "Yubao"
 title = "Linux使用技巧"
 date = "2022-03-10"
 description = "Linux使用技巧"
-image = "img/cover.jpg"
+image = "/img/cover.jpg"
 tags = [
     "Linux",
 ]

@@ -4,10 +4,11 @@ title = "3DGS: Gaussian Splatting"
 date = "2026-01-01"
 description = "3DGS,  Gaussian Splatting"
 tags = [
-    "3DGS",
+    "Computer Vision",
+    "SLAM",
 ]
 categories = [
-    "3DGS",
+    "Computer Vision",
 ]
 image = "https://pica.zhimg.com/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg"
 draft = false
@@ -19,8 +20,6 @@ archives = ["2026/01"]
 3D Gaussian Splatting是一种用一组2d图像创建3d场景的方法，你只需要一个场景的视频或者一组照片就可以获得这个场景的高质量3d表示，使你可以从任何角度渲染它。它们是一类辐射场方法（如NeRF），但同时训练速度更快（同等质量）、渲染速度更快，并达到更好或相似的质量。3D Gaussian Splatting可以实现无界且完整的场景1080p分辨率下进行高质量实时（≥ 100 fps）视图合成。 
 
 而3D Gaussian Splatting更进一步，将点云变成3d空间中的椭球体，每个椭球体都拥有位置\大小和选择都经过优化颜色和不透明度。当混合在一起时，可以产生从任何角度渲染的完整模型的可视化效果。 
-
-
 
 为了应对欠重建和过重建，在训练期间还会每隔一定间隔，对那些均值`self._xyz`的梯度超过一定阈值且尺度`self._scaling`小于一定阈值的3D gaussian进行克隆操作，对于那些均值`self._xyz`的梯度超过一定阈值且尺度`self._scaling`大于一定阈值的3D gaussian进行分割操作，并将opacity小于一定阈值的3D gaussians进行删除。
 
@@ -35,8 +34,6 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda-11.6/lib64
 export PATH=$PATH:/usr/local/cuda-11.6/bin:/usr/bin
 export CUDA_HOME=/usr/local/cuda-11.6
 ```
-
-
 
 ```sh
 conda create --name gaussian_splatting python=3.8

@@ -1,12 +1,13 @@
 ---
+categories: ["Algorithm"]
+tags: ["Algorithm"]
 author: "Yubao"
 title: "Data Fusion, 数据融合专题"
-image: "img/normal_multiply_normal.png"
+image: "/img/cover.jpg"
 draft: false
 date: 2025-12-01
 description: "Data Fusion"
 archives: ["2025/12"]
-
 ---
 
 # 引出

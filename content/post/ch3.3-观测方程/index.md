@@ -1,14 +1,17 @@
 +++
+categories = [
+    "Robotics",
+]
 author = "Yubao"
 title = "观测方程"
 date = "2025-07-10"
 description = "观测方程"
-image = "img/landmark_obs.jpg"
+image = "https://raw.githubusercontent.com/yubaoliu/assets/image/landmark_obs.jpg"
 tags = [
-    "Robotics","SLAM",
+    "Robotics",
+    "Algorithm",
 ]
 archives = ["2025/07"]
-
 +++
 
 # 観測方程式

@@ -3,6 +3,7 @@ author = "Yubao"
 title = "Tools"
 date = "2024-08-01"
 description = "Tools"
+image = "https://i0.hdslb.com/bfs/article/b730151c71f8adcb68b638bfd5f5f37e9878f798.png@1256w_952h_!web-article-pic.avif"
 tags = [
     "Tools",
 ]

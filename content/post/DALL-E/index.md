@@ -4,7 +4,8 @@ title = "DALL-E"
 date = "2024-08-31"
 description = "DALL-E"
 tags = [
-    "DALL-E",
+    "Computer Vision",
+    "多模态",
 ]
 categories = [
     "AI",

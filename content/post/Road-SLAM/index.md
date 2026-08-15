@@ -1,7 +1,8 @@
 ---
+categories: ["SLAM"]
 author: "Yubao"
 title: "Road-SLAM"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: false
 date: 2024-01-19
 description: "Road-SLAM"

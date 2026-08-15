@@ -57,16 +57,13 @@ darkmode = "light"
     # Show thumbnails
     thumbnail = true
 
-    # Disable the "NO IMAGE" image.
-    # noimage = true
+    # Use static/img/default.jpg as a placeholder when a post has no `image` set.
+    noimage = true
 
-    # See the Tailwind CSS documentation to set it up.
-    # Recommended settings are h-32 to h-48.
-    # https://tailwindcss.com/docs/height
-    thumbnail_height = "lg:h-44"
-
-    # https://tailwindcss.com/docs/width
-    thumbnail_width = "lg:w-auto"
+    # NOTE: thumbnail dimensions are no longer controlled here — Blonde
+    # theme ships a pre-built (non-JIT) Tailwind bundle, so utility classes
+    # like w-40/h-30 won't be applied. Custom CSS in static/css/custom.css
+    # (selector #thumb) controls the actual thumbnail box size now.
 
     # Number of characters in description
     description = "130"

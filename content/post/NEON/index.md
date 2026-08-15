@@ -5,10 +5,10 @@ date = "2025-06-10"
 description = "NEON"
 image = "https://zyddora.github.io/img/in-post/neon_reg.jpg"
 tags = [
-    "NEON", "ARM",
+    "Hardware",
 ]
 categories = [
-    "ARM",
+    "Hardware",
 ]
 archives = ["2025/06"]
 draft = false

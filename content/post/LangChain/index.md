@@ -5,9 +5,10 @@ date = "2024-08-31"
 description = "Lang Chain"
 tags = [
     "LangChain",
+    "LLM",
 ]
 categories = [
-    "LangChain",
+    "AI",
 ]
 image = "https://miro.medium.com/v2/resize:fit:720/format:webp/1*1L5F1Vd-lEeUQItztlbkhw.png"
 +++

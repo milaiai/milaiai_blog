@@ -5,6 +5,7 @@ date = "2025-07-10"
 description = "Lang Chain"
 tags = [
     "SLAM",
+    "Computer Vision",
 ]
 categories = [
     "SLAM",

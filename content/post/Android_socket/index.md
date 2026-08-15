@@ -1,14 +1,16 @@
 +++
+categories = [
+    "Hardware",
+]
 title = "Android Socket"
 description = "Android Socket"
 date = "2023-12-16"
 author = "Yubao"
 image = "https://lixiaogang03.github.io/images/network/socket_model.jpg"
 tags = [
-    "android"
+    "Hardware",
 ]
 archives = ["2023/12"]
-
 +++
 
 # A Simple TCP client of NIST time server

@@ -4,10 +4,11 @@ title = "YOLO"
 date = "2025-02-25"
 description = "YOLO"
 tags = [
-    "YOLO",
+    "Computer Vision",
+    "Deep Learning",
 ]
 categories = [
-    "YOLO",
+    "Computer Vision",
 ]
 draft = false
 image = "https://datawhalechina.github.io/thorough-pytorch/%E7%AC%AC%E4%B9%9D%E7%AB%A0/figures/pipeline.jpg"

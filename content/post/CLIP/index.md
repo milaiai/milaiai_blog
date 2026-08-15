@@ -4,10 +4,11 @@ title = "CLIP"
 date = "2025-08-31"
 description = "clip"
 tags = [
-    "clip",
+    "Computer Vision",
+    "多模态",
 ]
 categories = [
-    "clip",
+    "AI",
 ]
 image = "https://github.com/openai/CLIP/blob/main/CLIP.png"
 archives = ["2025/08"]

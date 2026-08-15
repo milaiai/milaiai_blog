@@ -1,11 +1,12 @@
 ---
+categories: ["Study"]
 author: "Yubao"
 title: "银行卡开户"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-05-08
 description: "香港银行卡开户"
-tags: ["bank",]
+tags: ["Study"]
 archives: ["2024/05"]
 draft: true
 ---

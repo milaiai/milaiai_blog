@@ -1,21 +1,41 @@
 +++
+categories = [
+    "AI",
+]
 author = "Yubao"
 title = "Dataset"
 date = "2024-05-06"
 description = "Dataset"
-image = "img/cover.jpg"
+image = "/post/dataset/image-20240830144340168.png"
 tags = [
-"Dataset",
+    "Deep Learning",
+    "Computer Vision",
+    "SLAM",
 ]
 archives = ["2024/05"]
 draft = false
 +++
 
+# Overview
+
+
+
+| Datasets                      | GPS | LIdar | Lane | Environment | Link                                            |
+| ----------------------------- | --- | ----- | ---- | ----------- | ----------------------------------------------- |
+| nuscenes                      | Y   | Y     | Y    | outdoor     | https://www.nuscenes.org/                       |
+| waymo                         | Y   | Y     | Y    | outdoor     | https://waymo.com/open/                         |
+| apolloscape                   | Y   | Y     | Y    | outdoor     | https://apolloscape.auto/                       |
+| Oxford robotcar               | Y   | Y     | Y    | outdoor     | https://robotcar-dataset.robots.ox.ac.uk/       |
+| Kitti                         | Y   | Y     | Y    | outdoor     | https://www.cvlibs.net/datasets/kitti/index.php |
+| long-term visual localization | Y   | Y     | Y    | outdoor     | https://www.visuallocalization.net/             |
+
+
+
+
+
 # 网上找到的国内下载地址
 
 Refer: https://blog.csdn.net/qq_36170626/article/details/94902166
-
-
 
 - KITTI
 
@@ -39,9 +59,27 @@ Refer: https://blog.csdn.net/qq_36170626/article/details/94902166
 
 KITTI raw data:https://pan.baidu.com/s/1TyXbifoTHubu3zt4jZ90Wg 提取码: n9ys
 
+
+
+- [NYU RGB-D Dataset](http://cs.nyu.edu/~silberman/datasets/): Indoor dataset captured with a Microsoft Kinect that provides semantic labels.
+- [TUM RGB-D Dataset](http://cvpr.in.tum.de/data/datasets/rgbd-dataset): Indoor dataset captured with Microsoft Kinect and high-accuracy motion capturing.
+- [New College Dataset](http://www.robots.ox.ac.uk/NewCollegeData/): 30 GB of data for 6 D.O.F. navigation and mapping (metric or topological) using vision and/or laser.
+- [The Rawseeds Project](http://www.rawseeds.org/): Indoor and outdoor datasets with GPS, odometry, stereo, omnicam and laser measurements for visual, laser-based, omnidirectional, sonar and multi-sensor SLAM evaluation.
+- [Victoria Park Sequence](http://www-personal.acfr.usyd.edu.au/nebot/victoria_park.htm): Widely used sequence for evaluating laser-based SLAM. Trees serve as landmarks, detection code is included.
+- [Malaga Dataset 2009](http://www.mrpt.org/Paper:Malaga_Dataset_2009) and [Malaga Dataset 2013](http://www.mrpt.org/MalagaUrbanDataset): Dataset with GPS, Cameras and 3D laser information, recorded in the city of Malaga, Spain.
+- [Ford Campus Vision and Lidar Dataset](http://robots.engin.umich.edu/SoftwareData/Ford): Dataset collected by a Ford F-250 pickup, equipped with IMU, Velodyne and Ladybug.
+
 # Kitti
 
 http://datasets.lids.mit.edu/sparse-to-dense/data/kitti.tar.gz
+
+- odometry-color
+
+https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.ziphttps://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.zip
+
+- odometry-gray
+
+https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_gray.zip
 
 # EuRoC
 
@@ -103,3 +141,7 @@ http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/calibration_dataset
 
 - Omni6DPose
 - FAB-MAP: https://www.robots.ox.ac.uk/~mobile/IJRR_2008_Dataset/
+
+# Resources
+
+- [youngguncho](https://github.com/youngguncho)/**[awesome-slam-datasets](https://github.com/youngguncho/awesome-slam-datasets)**

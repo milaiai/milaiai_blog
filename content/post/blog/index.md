@@ -1,11 +1,12 @@
 ---
+categories: ["Tools"]
 author: "Yubao"
 title: "Blog博客配置"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: false
 date: 2025-02-14
 description: "Hugo"
-tags: ["hugo"]
+tags: ["Tools"]
 archives: ["2025/02"]
 ---
 

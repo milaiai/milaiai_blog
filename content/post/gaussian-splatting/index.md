@@ -1,13 +1,13 @@
 ---
+categories: ["Computer Vision"]
 author: "Yubao"
 title: "3D gaussian splatting"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2025-02-11
 description: "3D Gausssian Splatting的安装与部署"
-tags: ["3dgs"]
+tags: ["Computer Vision"]
 archives: ["2025/02"]
-
 ---
 
 # Overview

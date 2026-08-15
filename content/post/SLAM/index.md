@@ -1,10 +1,14 @@
 +++
+categories = [
+    "SLAM",
+]
 author = "Yubao"
 title = "SLAM"
 date = "2025-12-10"
 description = "SLAM"
 tags = [
     "SLAM",
+    "Robotics",
 ]
 archives = ["2025/12"]
 draft = false

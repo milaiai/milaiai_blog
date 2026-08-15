@@ -1,11 +1,12 @@
 ---
+categories: ["SLAM"]
 author: "Yubao"
 title: "ICE-BA"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-12-28
 description: "ICE-BA"
-tags: ["SLAM", ]
+tags: ["SLAM"]
 archives: ["2024/12"]
 ---
 

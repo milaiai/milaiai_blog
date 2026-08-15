@@ -1,11 +1,15 @@
 +++
+categories = [
+    "Tools",
+]
 author = "Yubao"
 title = "Alist"
 date = "2025-01-10"
 description = "Alist"
 image =  "https://alistgo.com/logo.svg"
 tags = [
-"Alist",
+    "Tools",
+    "Database",
 ]
 archives = ["2025/01"]
 draft = false

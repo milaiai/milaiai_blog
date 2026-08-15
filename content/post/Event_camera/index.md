@@ -1,8 +1,10 @@
 
 ---
+categories: ["Computer Vision"]
+tags: ["Computer Vision"]
 author: "Yubao"
 title: "Event Camera"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2025-01-19
 description: "3D-gausssian"

@@ -1,4 +1,7 @@
 +++
+categories = [
+    "Algorithm",
+]
 author = "Yubao"
 title = "算法-动态规划"
 date = "2024-03-10"

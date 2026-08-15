@@ -4,4 +4,5 @@ public
 *.Identifier
 themes
 themes/Blonde
+resources/_gen
 

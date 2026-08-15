@@ -1,11 +1,12 @@
 ---
+categories: ["Robotics"]
 author: "Yubao"
 title: "Frenet"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2024-01-19
 description: "Frenet"
-tags: ["Frenet"]
+tags: ["Algorithm", "Robotics"]
 archives: ["2025/01"]
 ---
 

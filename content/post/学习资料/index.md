@@ -4,10 +4,10 @@ title = "学习资料"
 date = "2024-08-03"
 description = "学习资料"
 tags = [
-    "AI",
+    "Study",
 ]
 categories = [
-    "AI",
+    "Study",
 ]
 draft = true
 image = "https://img-blog.csdnimg.cn/direct/80dfd54ec491457faa956c46afad1163.png#pic_center"

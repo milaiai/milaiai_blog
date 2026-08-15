@@ -1,11 +1,12 @@
 ---
+categories: ["AI"]
 author: "yubao"
 title: "Caffe"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2020-08-14
 description: "Caffe"
-tags: ["Caffe"]
+tags: ["Deep Learning"]
 archives: ["2021/12"]
 ---
 

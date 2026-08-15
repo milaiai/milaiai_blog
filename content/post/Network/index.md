@@ -1,4 +1,7 @@
 +++
+categories = [
+    "Network",
+]
 author = "Yubao"
 title = "Network"
 date = "2024-03-10"

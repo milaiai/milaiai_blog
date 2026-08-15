@@ -1,11 +1,15 @@
 +++
+categories = [
+    "Robotics",
+]
 author = "Yubao"
 title = "运动方程"
 date = "2025-07-10"
 description = "运动方程"
 image = "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot_moving_demo_ch_3_2_4.gif"
 tags = [
-    "Robotics","SLAM",
+    "Robotics",
+    "Algorithm",
 ]
 archives = ["2025/07"]
 +++

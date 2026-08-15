@@ -4,7 +4,8 @@ title = "DBoW"
 date = "2025-06-15"
 description = "DBoW"
 tags = [
-    "DBoW", "SLAM",
+    "SLAM",
+    "Database",
 ]
 categories = [
     "SLAM",

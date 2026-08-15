@@ -1,11 +1,15 @@
 +++
+categories = [
+    "Robotics",
+]
 author = "Yubao"
 title = "Agent引擎的实现"
 date = "2025-07-10"
 description = "Agent引擎的实现"
 image = "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot_agent_demo.gif"
 tags = [
-    "Robotics","SLAM",
+    "Robotics",
+    "Algorithm",
 ]
 archives = ["2025/07"]
 +++

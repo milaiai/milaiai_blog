@@ -1,14 +1,17 @@
 +++
+categories = [
+    "Robotics",
+]
 author = "Yubao"
 title = "机器人开发环境介绍"
 date = "2025-07-10"
 description = "机器人开发环境介绍"
-image =  "img/robot-world-coordinate.png"
+image = "https://github.com/ryuichiueda/LNPR_SLIDES/blob/master/figs/world.png?raw=true"
 tags = [
-    "Robotics","SLAM",
+    "Robotics",
+    "SLAM",
 ]
 archives = ["2025/07"]
-
 +++
 
 

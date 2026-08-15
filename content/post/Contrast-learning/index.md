@@ -1,10 +1,14 @@
 +++
+categories = [
+    "AI",
+]
 author = "Yubao"
 title = "对比学习"
 date = "2025-07-12"
 description = "对比学习"
 tags = [
-    "对比学习",
+    "Computer Vision",
+    "Deep Learning",
 ]
 image = "https://framerusercontent.com/images/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpeg"
 +++

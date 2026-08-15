@@ -6,9 +6,11 @@ description = "graphrag"
 image="https://dist.neo4j.com/wp-content/uploads/20241204071517/graph-data-visualization-query-tool.png"
 tags = [
     "RAG",
+    "LLM",
+    "Linux",
 ]
 categories = [
-    "RAG",
+    "AI",
 ]
 +++
 

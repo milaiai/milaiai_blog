@@ -1,11 +1,12 @@
 ---
+categories: ["Hardware"]
 author: "Yubao"
 title: "Use Open CV in Android Studio"
 image: "https://bucket-image.inkmaginecms.com/version/desktop/cabinet/files/consoles/1/teams/1/2022/10/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png"
 draft: false
 date: 2023-11-28
 description: "OpenCV for Android Studio"
-tags: ["android", "opencv"]
+tags: ["Hardware", "Computer Vision"]
 archives: ["2023/12"]
 ---
 

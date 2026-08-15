@@ -1,14 +1,17 @@
 +++
+categories = [
+    "AI",
+]
 author = "Yubao"
 title = "深度学习"
 date = "2025-03-10"
 description = "深度学习"
 image = "https://d1m75rqqgidzqn.cloudfront.net/wp-data/2020/08/21180434/into-to-nn-infograph2.jpg"
 tags = [
-    "DL",
+    "Deep Learning",
+    "Network",
 ]
 archives = ["2025/03"]
-
 +++
 
 # Environment Setup

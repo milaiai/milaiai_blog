@@ -4,10 +4,12 @@ title = "RAG"
 date = "2025-07-09"
 description = "RAG (Retrieval Augmented Generation)"
 tags = [
-    "rag",
+    "RAG",
+    "LLM",
+    "LangChain",
 ]
 categories = [
-    "rag",
+    "AI",
 ]
 series = ["series_rag"]
 aliases = ["aliases_rag"]

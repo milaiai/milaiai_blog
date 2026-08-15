@@ -1,4 +1,4 @@
-/* 
+/*
  This CSS file is used to override the existing styles of the theme.
  You can change the article headings, fonts, colors, etc.
 */
@@ -7,3 +7,66 @@ code.has-jax {font: inherit;
               background: inherit;
               border: inherit;
               color: #515151;}
+
+/* ---------------------------------------------------------------------------
+   Thumbnail (post listing cards)
+   Blonde theme ships a pre-built Tailwind bundle without JIT, so utility
+   classes like w-40 / h-30 / object-cover are NOT compiled. Use explicit
+   rules here instead. Box size matches static/img/cover.jpg (400x300, 4:3).
+   --------------------------------------------------------------------------- */
+#thumb {
+    display: block;
+    width: 200px;
+    height: 150px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Long URL wrapping inside post body
+   Without this, long Wikipedia / external URLs in markdown links overflow
+   the article container on narrow screens. `overflow-wrap: anywhere` is
+   the modern equivalent of `word-wrap: break-word` but breaks earlier when
+   no natural break point exists.
+   --------------------------------------------------------------------------- */
+.prose a,
+.prose li > a,
+.prose p > a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Show the URL on hover for plain URLs (not for [text](url) links,
+   which already show their text). This is informational, not required. */
+.prose a[href^="http"]:hover::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #6b7280;
+    word-break: break-all;
+}
+
+/* ---------------------------------------------------------------------------
+   Force long URL wrapping everywhere in post body.
+   The previous rule wasn't strong enough — Tailwind's prose preflight or
+   the `a { word-break: normal }` default in some browsers can still win.
+   Use !important + multiple selectors to ensure this always applies.
+   --------------------------------------------------------------------------- */
+.prose a,
+.prose a *,
+.prose li,
+.prose p,
+.prose ul,
+.prose ol {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+/* Bare URLs in <li> can still break the layout because the link text
+   itself contains the unbreakable URL. Apply word-break directly to the
+   link too. */
+.prose li > a {
+    white-space: normal !important;
+}

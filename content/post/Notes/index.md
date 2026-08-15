@@ -1,12 +1,13 @@
 ---
+categories: ["Study"]
+tags: ["Study"]
 author: "Yubao"
 title: "Notes"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 draft: true
 date: 2025-01-14
 description: "Notes"
 archives: ["2025/12"]
-
 ---
 
 

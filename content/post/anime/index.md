@@ -1,10 +1,11 @@
 ---
+categories: ["Computer Vision"]
 author: "Yubao"
 title: "Anime"
-image: "img/cover.jpg"
+image: "/img/cover.jpg"
 date: 2023-12-28
 description: "Anime"
-tags: ["Anime"]
+tags: ["Computer Vision"]
 archives: ["2023/12"]
 draft: true
 ---

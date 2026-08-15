@@ -4,12 +4,12 @@ title = "Apollo"
 date = "2025-08-31"
 description = "Apollo"
 tags = [
- "apollo",
+    "Hardware",
 ]
 categories = [
- "apollo",
+    "Hardware",
 ]
-image = "https://github.com/openai/CLIP/blob/main/CLIP.png"
+image = "/img/cover.jpg"
 archives = ["2025/08"]
 draft = false
 +++

@@ -1,9 +1,12 @@
 +++
+categories = [
+    "Tools",
+]
 author = "Yubao"
 title = "Github使用技巧"
 date = "2022-03-10"
 description = "Github使用技巧"
-image = "img/cover.jpg"
+image = "/img/cover.jpg"
 tags = [
     "Tools",
 ]
@@ -12,11 +15,58 @@ draft = true
 +++
 
 # 使用Github的方法
+
 - 利用镜像下载
 - 通过代理网站下载
 - Gitee中转fork仓库下载
 - 修改 HOSTS 文件进行加速
 - 科学上网 (略)
+
+# 常用命令
+
+- 忽略文件权限
+
+git config core.filemode false 可解决git restore失败的问题
+
+- resotore
+
+git restore .
+
+# 应用案例
+
+## 离线更新仓库
+
+需求：旧仓库：commit aaaa 新仓库：将 commit aaaa 之后的提交记录都更新到旧仓库中在无网络的情况下如何操作
+
+- 旧仓库：
+
+```shell
+cd new-project
+
+# 创建从基准 commit 开始的 bundle
+git bundle create update.bundle <base-commit>..HEAD
+
+# 拷贝 update.bundle 到老工程机器
+```
+
+- 新仓库
+
+```shell
+cd old-project
+
+# 从 bundle 拉取更新
+git pull /path/to/update.bundle master:temp-branch
+if faild, please try:
+git pull /path/to/update.bundle HEAD:temp-branch
+
+# 合并或拣选提交
+git merge temp-branch
+# 或者
+git cherry-pick <base-commit>..temp-branch
+
+# 删除临时分支
+git branch -d temp-branch
+```
 
 # 加速网站
 
@@ -34,6 +84,7 @@ draft = true
 - https://git.yumenaka.net/
 
 # 通过修改 HOSTS 文件进行加速
+
 第一步：获取 github 的 global.ssl.fastly 地址 访问：http://github.global.ssl.fastly.net.ipaddress.com/#ipinfo 获取cdn和ip域名：
 
 得到：199.232.69.194 https://github.global.ssl.fastly.net
@@ -51,15 +102,16 @@ draft = true
 - github.global.ssl.fastly.net
 
 修改Host文件：
+
 - Windows： C:\Windows\System32\drivers\etc\hosts
 - Linux:  /etc/hosts
 
-
 # 其它仓库
+
 - https://gitee.com/
 
-
 # GitHub raw 加速
+
 GitHub raw 域名并非 github.com 而是 raw.githubusercontent.com，上方的 GitHub 加速如果不能加速这个域名，那么可以使用 Static CDN 提供的反代服务。
 
 将 raw.githubusercontent.com 替换为 raw.staticdn.net 即可加速。
@@ -92,6 +144,7 @@ Solution:
 git config --global --unset https.https://github.com.proxy  
 git config --global --unset http.https://github.com.proxy
 ```
+
 ## error: RPC failed; curl 56 GnuTLS recv error (-54): Error in the pull function.
 
 Error Message:
@@ -104,5 +157,6 @@ fatal: index-pack failed
 ```
 
 # References
+
 - [2022目前三种有效加速国内Github](https://segmentfault.com/a/1190000041466088)
 - [hash](https://hash.red/#/register?code=76hhflR4)

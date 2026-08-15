@@ -4,11 +4,11 @@ title = "多模态"
 date = "2026-01-01"
 description = "多模态"
 tags = [
-    "Ai",
-    "Robotics",
+    "多模态",
+    "Computer Vision",
 ]
 categories = [
-    "Robotics",
+    "AI",
 ]
 series = ["series_robotics"]
 aliases = ["aliases_robotics"]

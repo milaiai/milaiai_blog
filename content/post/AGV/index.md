@@ -5,7 +5,9 @@ title = "AGV机器人导航"
 date = "2024-08-31"
 description = "AGV机器人导航"
 tags = [
-    "Robotics","AGV",
+    "Robotics",
+    "SLAM",
+    "ROS",
 ]
 categories = [
     "Robotics",

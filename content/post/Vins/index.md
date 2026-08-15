@@ -1,15 +1,18 @@
 +++
+categories = [
+    "SLAM",
+]
 author = "Yubao"
 title = "VINS FUSION"
 date = "2025-07-01"
 description = "VINS Fusion"
 draft = "false"
-image = "img/vins-fusion.jpg"
+image = "/img/cover.jpg"
 tags = [
-    "VIO",
+    "SLAM",
+    "ROS",
 ]
 archives = ["2025/01"]
-
 +++
 
 # Introduction
