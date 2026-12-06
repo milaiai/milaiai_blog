@@ -22,7 +22,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 
 # 产物默认放同步盘之外（Google Drive 会反复同步 public/ 里变化的 index.html）
-DEST="${1:-${PUBLIC_DIR:-C:/Home/Tempt/milaiai_blog/public}}"
+DEST="${1:-${PUBLIC_DIR:-C:/Home/Produced/milaiai_blog/public}}"
 BASEURL="${BASEURL:-}"
 
 echo "[build] Hugo 版本：$(hugo version)"

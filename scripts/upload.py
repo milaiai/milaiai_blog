@@ -33,7 +33,7 @@ SITE = os.environ.get("SITE_PATH", "/www/wwwroot/milaiai.com/milaiai_blog").rstr
 
 # 构建产物放在 Google Drive 同步盘之外（同步盘里放 public/ 会让 Drive 反复上传
 # 变化中的 index.html，报 "Can't upload some files" 并生成 xxx (1).html 冲突副本）
-PUBLIC = os.environ.get("PUBLIC_DIR", "C:/Home/Tempt/milaiai_blog/public")
+PUBLIC = os.environ.get("PUBLIC_DIR", "C:/Home/Produced/milaiai_blog/public")
 
 # (本地目录, 远端目录)
 PAIRS = [
