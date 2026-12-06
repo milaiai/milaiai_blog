@@ -66,7 +66,6 @@ bash scripts/build.sh public_v2  # 构建到指定目录
 | `scripts/smoke-test-nginx.sh` | 真起一个 nginx 托管构建产物，实测 Cache-Control 等响应头 |
 | `scripts/localize-images.py` | 把 content 里引用的境外图片下载到 `static/img/ext/` 并改写引用；同时生成 `data/imgdims.yaml` |
 | `scripts/new-post.sh` | 新建文章并自动打标签/分类/缩略图 |
-| `scripts/remote_build.py` | 备选发布：MD5 增量同步源码到 Oracle_180 并在 VPS 上编译（`make build_remote`） |
 | `scripts/upload.py` | 发布：MD5 增量上传产物到站点 `public/`（`make upload` 调用） |
 | `scripts/help.sh` | `make help` 的实现（从 Makefile 的 `## 目标: 说明` 注释生成） |
 
@@ -86,9 +85,8 @@ Oracle_180:/www/wwwroot/milaiai.com/milaiai_blog/public   ← 宝塔 nginx 直�
 make help           # 查看全部命令（直接 make 也显示帮助）
 make preview        # 本地看效果（127.0.0.1:1313，含草稿）
 make build          # 调试版编译：baseURL = http://localhost:1313/（不进线上）
-make build_server   # 发布版编译：baseURL = https://www.milaiai.com/（只编译，不上传）
-make upload-check   # 发布版编译 + 只列差异，不实际传
-make upload         # 发布版编译 + 增量上传产物 → 线上（＝上线）
+make upload-check   # 只列差异：这次会传哪些文件（不实际传，线上不变）
+make upload         # 发布：本机用域名编译 → 增量上传产物 → 线上生效
 ```
 
 要点：
@@ -101,20 +99,8 @@ make upload         # 发布版编译 + 增量上传产物 → 线上（＝上�
 4. **Windows 大小写坑**：`content/disclaimer.md` 曾经有 `aliases: ["Disclaimer"]`，Windows 大小写不敏感，
    别名目录与正文页目录撞成同一个（目录名取 `Disclaimer`、内容是正文页），传到 Linux 后 `/disclaimer/`
    一直是旧版本。已去掉该别名——**以后给页面加 alias 时，别让别名与正文 slug 只差大小写**。
-5. 服务器侧**不需要** hugo 或 dart-sass —— 它只收静态文件。
+5. 服务器侧**不需要** hugo 或 dart-sass —— 它只收静态文件，服务器上也不保留源码副本。
 
-### 备选：让 VPS 自己编译（`make build_remote`）
-
-```bash
-make remote-check     # 只列这次会同步哪些源码
-make build_remote     # 同步源码 → VPS 编译 → 线上生效
-```
-
-前提：180 上装了 `/usr/local/bin/hugo070`（0.170；系统自带的 `hugo` 是 0.147，别的站在用），
-源码目录 `/www/wwwroot/milaiai.com/milaiai_blog-src`（`/www/wwwroot` 属 root，首次要 sudo 建 + chown）。
-远端编译用 `--destination` + `HUGO_RESOURCEDIR=$HOME/.cache/milaiai-blog-res` 覆盖 Windows 盘符路径，
-并靠 `[build.cleandestinationdir] keepfiles` 保住 `public/.user.ini`（root + immutable，删它会报
-`unlinkat ... operation not permitted` 并让构建以 ERROR 结束）。
 
 > 主题自带的是**已编译好的** Tailwind 产物，项目里也没有 `postcss.config.js`，
 > 所以构建**不需要** postcss-cli / autoprefixer（以前需要，装不上就直接构建失败）。
