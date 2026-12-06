@@ -39,8 +39,9 @@ help:
 REMOTE ?= oracle180
 SITE_PATH ?= /www/wwwroot/milaiai.com/milaiai_blog
 
-# 构建产物目录：放在 Google Drive 同步盘（C://Home//msi_sync）之外，/n# 否则 Drive 会反复上传变化中的 index.html，报 "Can't upload some files" 并产生冲突副本
-BUILD_DIR ?= C:/Home/build/milaiai_blog
+# 构建产物目录：放在 Google Drive 同步盘（C:/Home/msi_sync）之外，
+# 否则 Drive 会反复上传变化中的 index.html，报 "Can't upload some files" 并产生冲突副本
+BUILD_DIR ?= C:/Home/Tempt/milaiai_blog
 
 # 预览端口 / 两种构建形态的 baseURL（build 用本地、build_server 用域名）
 PORT ?= 1313
