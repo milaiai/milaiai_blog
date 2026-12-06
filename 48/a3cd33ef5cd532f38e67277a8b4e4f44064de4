@@ -1,0 +1,20 @@
+Makefile
+  h_82c9a99474d4e0 1-83
+scripts/build.sh
+  h_82c9a99474d4e0 1-41
+scripts/clean.sh
+  h_82c9a99474d4e0 1-22
+scripts/upload.py
+  h_82c9a99474d4e0 1-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "48a3cd33ef5cd532f38e67277a8b4e4f44064de4",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
