@@ -1,0 +1,34 @@
+Makefile
+  h_82c9a99474d4e0 36-37,41-45,49,59-60,68,70,76-78,80
+README.md
+  h_82c9a99474d4e0 1-151
+hugo.toml
+  h_82c9a99474d4e0 22-23
+scripts/build.sh
+  h_82c9a99474d4e0 25
+scripts/check-nginx-conf.sh
+  h_82c9a99474d4e0 1-78
+scripts/clean.sh
+  h_82c9a99474d4e0 3,8
+scripts/help.sh
+  h_82c9a99474d4e0 1-24
+scripts/localize-images.py
+  h_82c9a99474d4e0 1-377
+scripts/remote_build.py
+  h_82c9a99474d4e0 1-295
+scripts/smoke-test-nginx.sh
+  h_82c9a99474d4e0 1-140
+scripts/upload.py
+  h_82c9a99474d4e0 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "feb9829010905eb4978d6a9dbdd9b0ec9ef0c98d",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
