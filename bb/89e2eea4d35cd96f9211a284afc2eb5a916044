@@ -1,0 +1,16 @@
+Makefile
+  h_82c9a99474d4e0 36,46,57,63-65,72-73,76-78
+README.md
+  h_82c9a99474d4e0 88-89,102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "bb89e2eea4d35cd96f9211a284afc2eb5a916044",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
