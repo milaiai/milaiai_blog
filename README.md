@@ -105,6 +105,10 @@ make upload         # 同 build_server（旧命令名，保留兼容）
 3. **默认不删远端多出的源码**：服务器源码目录里留着本地没有的历史文章（`Vins_Fusion`、`算法-*` 等），
    删掉再编译就会把那些页面从线上清掉；确需镜像时显式 `python3 scripts/remote_build.py --delete`。
 4. 远端图片缓存放 `~/.cache/milaiai-blog-res`（在源码目录之外，不会被当成"多余源码"）。
+5. **`public/.user.ini` 是宝塔留下的 root + immutable 文件**，`--cleanDestinationDir` 删它会报
+   `unlinkat ... operation not permitted` 并让整次构建失败（页面已写一半，站点会处于半成品状态）。
+   部署前执行一次 `sudo chattr -i public/.user.ini && sudo rm -f public/.user.ini` 即可；
+   之后不会再生成（Hugo 站点不用 PHP）。
 
 远端映射写在 `Makefile` 顶部（`REMOTE=oracle180`、`SITE_PATH=...`、`SRC_DIR=$(SITE_PATH)-src`、`HUGO_BIN`），
 换主机只改这几个变量。

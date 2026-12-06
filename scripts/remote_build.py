@@ -47,6 +47,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 
 REMOTE = os.environ.get("REMOTE", "oracle180")
 SRC_DIR = os.environ.get("SRC_DIR", "/www/wwwroot/milaiai.com/milaiai_blog-src").rstrip("/")
@@ -76,10 +77,6 @@ ARGS = sys.argv[1:]
 DRY_RUN = "--dry-run" in ARGS
 NO_BUILD = "--no-build" in ARGS
 DELETE = "--delete" in ARGS
-
-# 单次 sftp 会话能稳着传的量；超过这个数改用 tar 流（一次连接搬完，快得多）
-BULK_THRESHOLD = 200
-
 
 def excluded(rel):
     return any(fnmatch.fnmatch(rel, pat) for pat in EXCLUDES)
@@ -152,46 +149,42 @@ def mkdirs(items):
             sys.exit("❌ 创建远端子目录失败：\n" + r.stderr.decode("utf-8", "replace"))
 
 
-def upload_sftp(items):
-    """items: [(相对路径, 绝对路径)]，用一条 sftp 会话批量 put"""
-    fd, batch = tempfile.mkstemp(suffix=".txt")
-    os.close(fd)
-    try:
-        with open(batch, "w", encoding="utf-8") as f:
-            for rel, full in items:
-                f.write('put "%s" "%s/%s"\n' % (full.replace("\\", "/"), SRC_DIR, rel))
-        r = run(["sftp", "-b", batch, REMOTE])
-        if r.returncode != 0:
-            sys.exit("❌ sftp 上传失败：\n" + r.stderr.decode("utf-8", "replace")
-                     + r.stdout.decode("utf-8", "replace"))
-    finally:
-        os.unlink(batch)
+def upload_sftp(items, batch_size=25):
+    """分批 sftp 上传，每批单独一条连接。
 
-
-def upload_tar(items):
-    """大量文件（首次全量）走 tar 流：一次 ssh 连接把整个 tar 灌进远端目录。
-
-    路径用 --null + -T 传，避免中文/空格被 shell 或 tar 的行解析搞坏。
-    注意 Git Bash 的 tar 不保证支持 --null，因此这里用临时文件列表（UTF-8，
-    换行分隔；文件名里带换行的极端情况不在本工程出现）。
+    为什么不用一条大 sftp 会话 / 一次 tar 流：
+      * tar 流在 Git Bash + 慢上行下会卡住（本地 tar 写满管道、远端解包进度不可见，
+        中途失败还要重来）；
+      * 分批 put 每批都是原子的，失败只影响当前批，重跑即可续传（按 MD5 重算差异）；
+      * 每批打一行进度，慢链路下能看出到底有没有在走。
     """
-    fd, listfile = tempfile.mkstemp(suffix=".txt")
-    os.close(fd)
-    try:
-        with open(listfile, "w", encoding="utf-8", newline="\n") as f:
-            for _rel, full in items:
-                f.write(full.replace("\\", "/") + "\n")
-        tar_cmd = ["tar", "-cf", "-", "-C", ".", "-T", listfile]
-        ssh_cmd = ["ssh", REMOTE, "tar", "-xf", "-", "-C", SRC_DIR]
-        p1 = subprocess.Popen(tar_cmd, stdout=subprocess.PIPE)
-        p2 = subprocess.Popen(ssh_cmd, stdin=p1.stdout)
-        p1.stdout.close()
-        if p2.wait() != 0:
-            sys.exit("❌ tar 流上传失败")
-        if p1.wait() != 0:
-            sys.exit("❌ 本机 tar 打包失败")
-    finally:
-        os.unlink(listfile)
+    total = len(items)
+    done = 0
+    for i in range(0, total, batch_size):
+        chunk = items[i:i + batch_size]
+        fd, batch = tempfile.mkstemp(suffix=".txt")
+        os.close(fd)
+        try:
+            with open(batch, "w", encoding="utf-8") as f:
+                for rel, full in chunk:
+                    f.write('put "%s" "%s/%s"\n' % (full.replace("\\", "/"), SRC_DIR, rel))
+            # 慢链路 / 移动网络下 ssh 会话容易被 reset，单批失败重试三次再放弃
+            for attempt in range(1, 4):
+                r = run(["sftp", "-b", batch, REMOTE])
+                if r.returncode == 0:
+                    break
+                err = (r.stderr.decode("utf-8", "replace")
+                       + r.stdout.decode("utf-8", "replace")).strip()
+                print("      ⚠️ 第 %d-%d 个失败（第 %d 次）：%s"
+                      % (i + 1, i + len(chunk), attempt, err.splitlines()[:1]), flush=True)
+                if attempt == 3:
+                    sys.exit("❌ sftp 上传连续失败（第 %d-%d 个）：\n%s"
+                             % (i + 1, i + len(chunk), err))
+                time.sleep(3)
+        finally:
+            os.unlink(batch)
+        done += len(chunk)
+        print("      进度 %d/%d 个文件" % (done, total), flush=True)
 
 
 def delete(paths):
@@ -270,11 +263,7 @@ def main():
     if changed:
         items = [(p, local[p][0]) for p in changed]
         mkdirs(items)
-        if len(items) >= BULK_THRESHOLD:
-            print("    文件较多（%d 个），改用 tar 流一次搬完…" % len(items))
-            upload_tar(items)
-        else:
-            upload_sftp(items)
+        upload_sftp(items)
         print("    ✅ 已上传 %d 个源码文件" % len(changed))
 
     if removed and DELETE:
