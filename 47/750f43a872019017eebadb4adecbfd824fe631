@@ -1,0 +1,14 @@
+scripts/remote_build.py
+  h_82c9a99474d4e0 114-146,151,180,226,241,261,265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "47750f43a872019017eebadb4adecbfd824fe631",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
