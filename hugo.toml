@@ -1,4 +1,4 @@
-baseURL = "http://www.milaiai.com"
+baseURL = "https://www.milaiai.com/"
 title = "MILAI AI"
 author = "Yubao"
 languageCode = "en"
@@ -16,7 +16,11 @@ googleAnalytics = "G-RTVEDN0E3G"
 # Disqus Comment System
 disqusShortname = "milaiai"
 
-publishDir = "public"
+# ⚠️ 工程在 Google Drive 同步盘（C://Home//msi_sync）里，构建产物与图片缓存
+# 一律放到同步盘之外，否则 Drive 会反复上传变化中的文件、报 "Can't upload some files"
+# 并生成 xxx (1).html 冲突副本。（必须在任何 [table] 之前，顶层键区）
+publishDir  = "C:/Home/build/milaiai_blog/public"
+resourceDir = "C:/Home/build/milaiai_blog/resources"
 
 # post_asset_folder = true
 

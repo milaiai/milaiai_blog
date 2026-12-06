@@ -34,6 +34,7 @@ else
 fi
 
 ARGS=(--gc --minify --cleanDestinationDir -t Blonde --destination "$DEST")
+# 注意：缓存目录由 hugo.toml 的 resourceDir 控制（hugo 没有 --resourceDir 这个命令行参数）
 [ -n "$BASEURL" ] && ARGS+=(--baseURL "$BASEURL")
 
 hugo "${ARGS[@]}"
