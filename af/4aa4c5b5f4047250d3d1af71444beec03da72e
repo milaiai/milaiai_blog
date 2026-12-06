@@ -1,0 +1,16 @@
+hugo.toml
+  h_82c9a99474d4e0 1,19-23
+scripts/build.sh
+  h_82c9a99474d4e0 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "af4aa4c5b5f4047250d3d1af71444beec03da72e",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
