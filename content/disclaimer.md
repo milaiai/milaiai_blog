@@ -1,7 +1,9 @@
 ---
 title: "Disclaimer"
 description: "Disclaimer"
-aliases: ["Disclaimer"]
+# 不再设 aliases: ["Disclaimer"] —— Windows 大小写不敏感，别名目录 Disclaimer
+# 与正文页目录 disclaimer 会撞成同一个 dir（目录名取先建的 Disclaimer，内容被正文页覆盖），
+# 发布到 Linux 后 /disclaimer/ 反而一直是旧版本。站内也没有任何链接指向 /Disclaimer/。
 author: "Yubao"
 ---
 

@@ -66,56 +66,55 @@ bash scripts/build.sh public_v2  # 构建到指定目录
 | `scripts/smoke-test-nginx.sh` | 真起一个 nginx 托管构建产物，实测 Cache-Control 等响应头 |
 | `scripts/localize-images.py` | 把 content 里引用的境外图片下载到 `static/img/ext/` 并改写引用；同时生成 `data/imgdims.yaml` |
 | `scripts/new-post.sh` | 新建文章并自动打标签/分类/缩略图 |
-| `scripts/remote_build.py` | 发布：MD5 增量同步源码到 Oracle_180，并在 VPS 上编译到站点 `public/`（`make build_server` 调用） |
-| `scripts/upload.py` | 旧方案（本机编译产物 + 增量上传），**已停用**，保留作回退 |
+| `scripts/remote_build.py` | 备选发布：MD5 增量同步源码到 Oracle_180 并在 VPS 上编译（`make build_remote`） |
+| `scripts/upload.py` | 发布：MD5 增量上传产物到站点 `public/`（`make upload` 调用） |
 | `scripts/help.sh` | `make help` 的实现（从 Makefile 的 `## 目标: 说明` 注释生成） |
 
-## 发布（源码同步到 Oracle_180，在 VPS 上编译）
+## 发布（本机编译 → 传产物到 Oracle_180）
 
 线上 `https://www.milaiai.com/` 由 **Oracle_180** 的宝塔 nginx 直接托管
-`/www/wwwroot/milaiai.com/milaiai_blog/public`。**产物不由本机生成、也不从本机上传**——
-本机只把源码推上去，编译在 VPS 里做：
+`/www/wwwroot/milaiai.com/milaiai_blog/public`。
 
 ```
-本机 C:/Home/msi_sync/milaiai_blog
-        │  ① MD5 比对，只传改动过的源码（hugo.toml / content / layouts / assets / static / data / themes/Blonde）
-        ▼
-Oracle_180:/www/wwwroot/milaiai.com/milaiai_blog-src
-        │  ② /usr/local/bin/hugo070 --gc --minify --cleanDestinationDir --destination <站点>/public
+本机 C:/Home/Produced/milaiai_blog/public   ← hugo --baseURL 域名 编译到这里（**同步盘之外**）
+        │  MD5 比对：只传内容变了的文件（一条 sftp 批量 put）
         ▼
 Oracle_180:/www/wwwroot/milaiai.com/milaiai_blog/public   ← 宝塔 nginx 直接托管
 ```
 
 ```bash
 make help           # 查看全部命令（直接 make 也显示帮助）
-make preview        # 本地看效果（127.0.0.1:1313）
-make build          # 本地版编译：baseURL = http://localhost:1313/（产物在 C:/Home/Produced/milaiai_blog/public）
-make upload-check   # 只看这次会同步哪些源码到 VPS（不传、不编译）
-make build_server   # 发布：同步源码 → 在 VPS 上编译 → 线上生效
-make upload         # 同 build_server（旧命令名，保留兼容）
+make preview        # 本地看效果（127.0.0.1:1313，含草稿）
+make build          # 调试版编译：baseURL = http://localhost:1313/（不进线上）
+make build_server   # 发布版编译：baseURL = https://www.milaiai.com/（只编译，不上传）
+make upload-check   # 发布版编译 + 只列差异，不实际传
+make upload         # 发布版编译 + 增量上传产物 → 线上（＝上线）
 ```
 
 要点：
 
-1. **本机产物只为自查**，落在 `C:/Home/Produced/milaiai_blog/public`（`hugo.toml` 的 `publishDir`），
-   **刻意放在 Google Drive 同步盘之外**——否则 Drive 会反复上传变化中的 index.html，
-   报 `Can't upload some files` 并生成 `xxx (1).html` 冲突副本。
-2. **远端编译用 hugo070**：180 上的 `/usr/local/bin/hugo` 是 0.147（别的站点在用），
-   本工程本地是 0.170，模板查找规则不同，所以 0.170 单独装成 `/usr/local/bin/hugo070`。
-3. **默认不删远端多出的源码**：服务器源码目录里留着本地没有的历史文章（`Vins_Fusion`、`算法-*` 等），
-   删掉再编译就会把那些页面从线上清掉；确需镜像时显式 `python3 scripts/remote_build.py --delete`。
-4. 远端图片缓存放 `~/.cache/milaiai-blog-res`（在源码目录之外，不会被当成"多余源码"）。
-5. **`public/.user.ini` 是宝塔留下的 root + immutable 文件**，`--cleanDestinationDir` 删它会报
-   `unlinkat ... operation not permitted` 并让整次构建失败（页面已写一半，站点会处于半成品状态）。
-   已在 `hugo.toml` 用 `[build.cleandestinationdir] keepfiles` 把它列进清理白名单——注意这个键会
-   **覆盖**默认值，所以 Hugo 默认的 `.git/.gitignore/.gitattributes` 那条也显式写回来了。
+1. **产物不落在同步盘里**：`hugo.toml` 的 `publishDir` 指向 `C:/Home/Produced/milaiai_blog/public`，
+   否则 Google Drive 会反复上传变化中的 `index.html`，报 `Can't upload some files` 并生成 `xxx (1).html` 冲突副本。
+2. **只传 `public/`**：远端 `content/` 是早先「服务器上重新构建」思路的遗留副本，线上没有 `/content/` 直链，
+   2026-12-06 起不再上传（需要时 `python3 scripts/upload.py --only content`）。
+3. **默认不删远端多余文件**（`.user.ini`、`acme-challenge` 这些不能删）；确需镜像加 `--delete`。
+4. **Windows 大小写坑**：`content/disclaimer.md` 曾经有 `aliases: ["Disclaimer"]`，Windows 大小写不敏感，
+   别名目录与正文页目录撞成同一个（目录名取 `Disclaimer`、内容是正文页），传到 Linux 后 `/disclaimer/`
+   一直是旧版本。已去掉该别名——**以后给页面加 alias 时，别让别名与正文 slug 只差大小写**。
+5. 服务器侧**不需要** hugo 或 dart-sass —— 它只收静态文件。
 
-远端映射写在 `Makefile` 顶部（`REMOTE=oracle180`、`SITE_PATH=...`、`SRC_DIR=$(SITE_PATH)-src`、`HUGO_BIN`），
-换主机只改这几个变量。
+### 备选：让 VPS 自己编译（`make build_remote`）
 
-**首次部署/换服务器**：VPS 上建源码目录并授权
-`sudo mkdir -p /www/wwwroot/milaiai.com/milaiai_blog-src && sudo chown $USER:www ...-src`，
-并装好 `hugo070`（extended 0.170；主题自带预编译 Tailwind，**不需要** Dart Sass）。
+```bash
+make remote-check     # 只列这次会同步哪些源码
+make build_remote     # 同步源码 → VPS 编译 → 线上生效
+```
+
+前提：180 上装了 `/usr/local/bin/hugo070`（0.170；系统自带的 `hugo` 是 0.147，别的站在用），
+源码目录 `/www/wwwroot/milaiai.com/milaiai_blog-src`（`/www/wwwroot` 属 root，首次要 sudo 建 + chown）。
+远端编译用 `--destination` + `HUGO_RESOURCEDIR=$HOME/.cache/milaiai-blog-res` 覆盖 Windows 盘符路径，
+并靠 `[build.cleandestinationdir] keepfiles` 保住 `public/.user.ini`（root + immutable，删它会报
+`unlinkat ... operation not permitted` 并让构建以 ERROR 结束）。
 
 > 主题自带的是**已编译好的** Tailwind 产物，项目里也没有 `postcss.config.js`，
 > 所以构建**不需要** postcss-cli / autoprefixer（以前需要，装不上就直接构建失败）。

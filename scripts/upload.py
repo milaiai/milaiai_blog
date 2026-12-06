@@ -9,16 +9,15 @@
 #   站点         : https://www.milaiai.com/
 #
 # 做法：本地算 MD5 → 和远端清单比对 → 只传内容有变化的文件（一条 sftp 批量 put）。
-#   默认同步两棵树：
-#     public/  → 远端 public/   （构建产物，直接影响线上）
-#     content/ → 远端 content/  （源文件，保证服务器上重跑构建时内容一致）
-#   默认**不删除**远端多余文件：服务器上还有本地没有的历史文章（Vins_Fusion、
-#   算法-* 等 9 个文件），一删就下线。确需镜像删除时显式加 --delete。
+#   只同步构建产物 public/ → 远端 public/（nginx 的 root，直接影响线上）。
+#   远端 content/ 是早先「服务器上重新构建」思路留下的副本，线上并没有 /content/ 直链，
+#   2026-12-06 起不再上传（要传时用 --only content）。
+#   **默认不删除**远端多余文件；确需镜像删除时显式加 --delete。
 #
 # 用法：
-#   python3 scripts/upload.py                 # 构建产物 + 源文件，增量上传
+#   make upload                               # 发布版编译 + 增量上传产物
 #   python3 scripts/upload.py --dry-run       # 只列要传什么
-#   python3 scripts/upload.py --only public   # 只传构建产物
+#   python3 scripts/upload.py --only content  # 只传源文件（几乎用不到）
 #   python3 scripts/upload.py --delete        # 同时删除远端多余文件（危险）
 # 环境变量：REMOTE=oracle180  SITE_PATH=/www/wwwroot/milaiai.com/milaiai_blog
 # ============================================================================
@@ -27,6 +26,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 
 REMOTE = os.environ.get("REMOTE", "oracle180")
 SITE = os.environ.get("SITE_PATH", "/www/wwwroot/milaiai.com/milaiai_blog").rstrip("/")
@@ -38,8 +38,9 @@ PUBLIC = os.environ.get("PUBLIC_DIR", "C:/Home/Produced/milaiai_blog/public")
 # (本地目录, 远端目录)
 PAIRS = [
     (PUBLIC, SITE + "/public"),
-    ("content", SITE + "/content"),
 ]
+# 需要时再传源文件：python3 scripts/upload.py --only content
+CONTENT_PAIR = ("content", SITE + "/content")
 
 ARGS = sys.argv[1:]
 DRY_RUN = "--dry-run" in ARGS
@@ -53,6 +54,31 @@ MAX_PRINT = 40
 
 def run(args, stdin_bytes=None):
     return subprocess.run(args, input=stdin_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+# 本机到 VPS 的上行很不稳（实测 13–33 KB/s，常被 reset）：链路类报错重试几次。
+NET_ERRORS = (
+    "Connection closed", "Connection reset", "Broken pipe",
+    "Connection timed out", "Operation timed out", "Timeout, server",
+    "kex_exchange_identification", "ssh_exchange_identification",
+    "No route to host", "Network is unreachable",
+)
+
+
+def run_retry(args, stdin_bytes=None, attempts=3, delay=6):
+    r = None
+    for i in range(1, attempts + 1):
+        r = run(args, stdin_bytes=stdin_bytes)
+        if r.returncode == 0:
+            return r
+        blob = r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+        if not any(k in blob for k in NET_ERRORS):
+            return r
+        if i < attempts:
+            last = ([l for l in blob.splitlines() if l.strip()] or ["(无输出)"])[-1]
+            print("    ⚠️ 链路中断（第 %d/%d 次），%d 秒后重试：%s" % (i, attempts, delay, last), flush=True)
+            time.sleep(delay)
+    return r
 
 
 def local_manifest(root):
@@ -70,11 +96,11 @@ def local_manifest(root):
 
 
 def remote_manifest(remote_dir):
-    probe = run(["ssh", REMOTE, "test -d %s && echo OK" % remote_dir])
+    probe = run_retry(["ssh", REMOTE, "test -d %s && echo OK" % remote_dir])
     if probe.stdout.decode(errors="replace").strip() != "OK":
         sys.exit("❌ 远端目录不存在：%s:%s" % (REMOTE, remote_dir))
 
-    out = run(["ssh", REMOTE, "cd %s && find . -type f -exec md5sum {} +" % remote_dir]).stdout
+    out = run_retry(["ssh", REMOTE, "cd %s && find . -type f -exec md5sum {} +" % remote_dir]).stdout
     manifest = {}
     for line in out.decode("utf-8", "surrogateescape").splitlines():
         if "  " not in line:
@@ -88,7 +114,7 @@ def upload_files(local_root, remote_dir, paths):
     dirs = sorted({os.path.dirname(p) for p in paths if os.path.dirname(p)})
     if dirs:
         mk = "mkdir -p " + " ".join("'%s/%s'" % (remote_dir, d) for d in dirs)
-        r = run(["ssh", REMOTE, mk])
+        r = run_retry(["ssh", REMOTE, mk])
         if r.returncode != 0:
             sys.exit("❌ 创建远端目录失败：\n" + r.stderr.decode(errors="replace"))
 
@@ -100,7 +126,7 @@ def upload_files(local_root, remote_dir, paths):
         f.write("\n".join(lines) + "\n")
         batch = f.name
     try:
-        r = run(["sftp", "-b", batch, REMOTE])
+        r = run_retry(["sftp", "-b", batch, REMOTE])
         if r.returncode != 0:
             sys.exit("❌ sftp 上传失败：\n" + r.stderr.decode(errors="replace") + r.stdout.decode(errors="replace"))
     finally:
@@ -109,16 +135,16 @@ def upload_files(local_root, remote_dir, paths):
 
 def delete_files(remote_dir, paths):
     payload = ("\0".join(paths) + "\0").encode("utf-8", "surrogateescape")
-    r = run(["ssh", REMOTE, "cd %s && xargs -0 rm -f --" % remote_dir], stdin_bytes=payload)
+    r = run_retry(["ssh", REMOTE, "cd %s && xargs -0 rm -f --" % remote_dir], stdin_bytes=payload)
     if r.returncode != 0:
         sys.exit("❌ 删除远端文件失败：\n" + r.stderr.decode(errors="replace"))
 
 
 def main():
     if ONLY:
-        pairs = [p for p in PAIRS if p[0] == ONLY or os.path.basename(p[0]) == ONLY]
+        pairs = [p for p in PAIRS + [CONTENT_PAIR] if p[0] == ONLY or os.path.basename(p[0]) == ONLY]
         if not pairs:
-            sys.exit("❌ --only 只支持 %s" % "/".join(p[0] for p in PAIRS))
+            sys.exit("❌ --only 只支持 public / content")
     else:
         pairs = PAIRS
 
