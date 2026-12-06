@@ -1,0 +1,28 @@
+Makefile
+  h_82c9a99474d4e0 37,41,59-60,62,68,70,76-78,80,82-90
+README.md
+  h_82c9a99474d4e0 69-70,73,76,79-80,87-91,96-117
+content/disclaimer.md
+  h_82c9a99474d4e0 4-6
+content/post/Vins_Fusion/index.md
+  h_82c9a99474d4e0 1-77
+content/post/math-typesetting.md
+  h_82c9a99474d4e0 1-51
+content/post/算法-动态规划/算法-动态规划.md
+  h_82c9a99474d4e0 1-116
+content/post/算法-最短路径/算法-最短路径.md
+  h_82c9a99474d4e0 1-493
+scripts/upload.py
+  h_82c9a99474d4e0 12-15,18,20,29,42-43,59-83,99,103,117,129,138,145,147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "b548ce2857cf1d3b59cc64fc1d9b0dfcd464baf4",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
