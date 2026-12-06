@@ -111,11 +111,44 @@ def local_files():
 def run(args, stdin_bytes=None):
     return subprocess.run(args, input=stdin_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
+# 本机到 VPS 的上行很不稳（实测 13–33 KB/s，还经常 reset），这些报错是链路问题，
+# 不是命令本身出错——重试几次就能过去。
+NET_ERRORS = (
+    "Connection closed", "Connection reset", "Broken pipe",
+    "Connection timed out", "Operation timed out", "Timeout, server",
+    "kex_exchange_identification", "ssh_exchange_identification",
+    "No route to host", "Network is unreachable",
+)
+
+
+def run_ssh(args, stdin_bytes=None, attempts=3, delay=6, echo=False):
+    """跑一条 ssh 命令，链路中断类错误自动重试；真·命令失败立即返回。"""
+    r = None
+    for i in range(1, attempts + 1):
+        r = run(args, stdin_bytes=stdin_bytes)
+        out = r.stdout.decode("utf-8", "replace")
+        err = r.stderr.decode("utf-8", "replace")
+        if echo:
+            sys.stdout.write(out)
+            sys.stderr.write(err)
+            sys.stdout.flush()
+        if r.returncode == 0:
+            return r
+        blob = out + err
+        if not any(k in blob for k in NET_ERRORS):
+            return r
+        if i < attempts:
+            last_line = ([l for l in err.splitlines() if l.strip()] or ["(无输出)"])[-1]
+            print("      ⚠️ 链路中断（第 %d/%d 次），%d 秒后重试：%s"
+                  % (i, attempts, delay, last_line), flush=True)
+            time.sleep(delay)
+    return r
+
 
 def remote_manifest():
     """远端 {相对路径: md5}；用 find + md5sum，路径里的中文/空格按 UTF-8 原样保留"""
     cmd = ("cd %s 2>/dev/null && find . -type f -print0 | xargs -0 -r md5sum" % SRC_DIR)
-    r = run(["ssh", REMOTE, cmd])
+    r = run_ssh(["ssh", REMOTE, cmd])
     if r.returncode != 0:
         stderr = r.stderr.decode("utf-8", "replace")
         if "No such file" in stderr or "cannot cd" in stderr:
@@ -144,7 +177,7 @@ def mkdirs(items):
     for i in range(0, len(dirs), 60):
         chunk = dirs[i:i + 60]
         mk = "mkdir -p " + " ".join("'%s/%s'" % (SRC_DIR, d) for d in chunk)
-        r = run(["ssh", REMOTE, mk])
+        r = run_ssh(["ssh", REMOTE, mk])
         if r.returncode != 0:
             sys.exit("❌ 创建远端子目录失败：\n" + r.stderr.decode("utf-8", "replace"))
 
@@ -190,7 +223,7 @@ def upload_sftp(items, batch_size=25):
 def delete(paths):
     payload = ("\0".join(paths) + "\0").encode("utf-8", "surrogateescape")
     cmd = "cd %s && xargs -0 -r rm -f --" % SRC_DIR
-    r = run(["ssh", REMOTE, cmd], stdin_bytes=payload)
+    r = run_ssh(["ssh", REMOTE, cmd], stdin_bytes=payload)
     if r.returncode != 0:
         sys.exit("❌ 删除远端多余源码失败：\n" + r.stderr.decode("utf-8", "replace"))
     # 顺手清掉因删除而变空的目录（xargs rm 不会管目录）
@@ -205,7 +238,7 @@ def ensure_remote_src():
         sudo chown $USER:www /www/wwwroot/milaiai.com/milaiai_blog-src
     之后 mkdir -p 对已存在目录直接返回 0，不再需要 sudo。
     """
-    r = run(["ssh", REMOTE, "mkdir -p %s && test -w %s" % (SRC_DIR, SRC_DIR)])
+    r = run_ssh(["ssh", REMOTE, "mkdir -p %s && test -w %s" % (SRC_DIR, SRC_DIR)])
     if r.returncode != 0:
         sys.exit(
             "❌ 远端源码目录不可用（不存在或当前用户不可写）：%s\n"
@@ -225,11 +258,11 @@ def build_remote():
         % (SRC_DIR, HUGO_BIN, SITE_URL, TARGET)
     )
     print(">>> 远端编译：ssh %s  %s --baseURL %s → %s" % (REMOTE, HUGO_BIN, SITE_URL, TARGET))
-    r = subprocess.run(["ssh", REMOTE, cmd])
+    r = run_ssh(["ssh", REMOTE, cmd], echo=True)
     if r.returncode != 0:
         sys.exit("❌ 远端编译失败（见上面的 hugo 输出）")
 
-    r = run(["ssh", REMOTE, "find %s -type f | wc -l" % TARGET])
+    r = run_ssh(["ssh", REMOTE, "find %s -type f | wc -l" % TARGET])
     if r.returncode == 0:
         print("    远端产物 %s 个文件" % r.stdout.decode("utf-8", "replace").strip())
 
