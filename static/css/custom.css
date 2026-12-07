@@ -70,3 +70,141 @@ code.has-jax {font: inherit;
 .prose li > a {
     white-space: normal !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Responsive images in post body.
+
+   The theme ships no img rules at all, so body images used to render at
+   their intrinsic pixel width and overflow the article column on narrow
+   screens. Adding max-width + height:auto also makes the width/height
+   attributes emitted by layouts/_default/_markup/render-image.html behave
+   correctly: the browser reserves the correct aspect-ratio box before the
+   bytes arrive (no layout shift), then scales down to fit the column.
+
+   height:auto is required — otherwise the width/height attributes would be
+   taken literally and distort the image.
+   --------------------------------------------------------------------------- */
+.prose img,
+.prose video,
+.prose iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Hero image rendered from front matter (layouts/post/single.html).
+   Same rule so a 2000px cover never overflows the column. */
+.post-hero {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Post table of contents (layouts/partials/toc.html)
+   Rendered between the ad slot and the article body, inside the same white
+   card. Blonde ships a pre-built Tailwind bundle without JIT, so arbitrary
+   utilities are unavailable — everything is spelled out here. Long TOCs are
+   capped at 55vh with their own scrollbar to keep the first screen usable.
+   --------------------------------------------------------------------------- */
+.post-toc {
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem 0.9rem;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-left: 3px solid #60a5fa;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #374151;
+}
+
+.post-toc__head {
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 0.35rem;
+}
+
+.post-toc__body {
+    max-height: 55vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.post-toc__list {
+    margin: 0;
+    padding-left: 1.1rem;
+    list-style: none;
+    counter-reset: toc-item;
+}
+
+.post-toc__list--sub {
+    margin-top: 0.15rem;
+    padding-left: 1rem;
+    font-size: 0.85rem;
+}
+
+.post-toc__item {
+    position: relative;
+    margin: 0.15rem 0;
+    padding-left: 0.1rem;
+}
+
+/* Numeric markers, so h2/h3 depth still reads as a hierarchy even with the
+   nested <ol> flattened to `list-style: none`. */
+.post-toc__item > a::before {
+    counter-increment: toc-item;
+    content: counters(toc-item, ".") ". ";
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+}
+
+.post-toc__item > a {
+    color: #1f2937;
+    text-decoration: none;
+    display: inline-block;
+    overflow-wrap: anywhere;
+}
+
+.post-toc__item--h3 > a {
+    color: #4b5563;
+}
+
+.post-toc__item > a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Anchor target offset: without this, jumping to #heading parks the heading
+   flush against the viewport top edge. */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+    scroll-margin-top: 1.5rem;
+}
+
+/* Dark mode (hugo.toml has darkmode = "light", so this is dormant for now -
+   kept so the box does not turn into a white slab if dark mode is enabled). */
+html.dark .post-toc {
+    background: #1f2937;
+    border-color: #374151;
+    border-left-color: #3b82f6;
+    color: #d1d5db;
+}
+
+html.dark .post-toc__head {
+    color: #9ca3af;
+}
+
+html.dark .post-toc__item > a,
+html.dark .post-toc__item--h3 > a {
+    color: #e5e7eb;
+}
+
+html.dark .post-toc__item > a:hover {
+    color: #93c5fd;
+}
+

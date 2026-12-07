@@ -26,7 +26,14 @@
           </div>
         </aside>
         {{ if .Params.image }}
-        <img class="py-4" src="{{ .Params.image | absURL }}">
+        {{/* 首屏主图（LCP 元素）：不能 lazy，必须 eager + fetchpriority=high。
+             站内图补 width/height 以预留正确比例，减少布局抖动。
+             图片已由 scripts/localize-images.py 收回站内 static/img/ext/。 */}}
+        {{ $heroURL := .Params.image | absURL }}
+        {{ $heroDim := partial "img-dims.html" .Params.image }}
+        <img class="py-4 post-hero" src="{{ $heroURL }}" alt="{{ .Title }}"
+            loading="eager" fetchpriority="high" decoding="async"
+            {{- if and (gt $heroDim.w 0) (gt $heroDim.h 0) }} width="{{ $heroDim.w }}" height="{{ $heroDim.h }}"{{ end }}>
         {{ end }}
         {{ if and (and (.Site.Params.ad.googleAdSense) (.Site.Params.ad.postTop)) (.Site.Params.ad.adslot) }}
         <ins class="adsbygoogle" style="display:block" data-ad-client="{{.Site.Params.ad.googleAdSense}}"
@@ -35,6 +42,8 @@
           (adsbygoogle = window.adsbygoogle || []).push({});
         </script>
         {{ end }}
+        {{/* 文章大纲：标题（h2/h3）≥2 个才渲染，逻辑见 partials/toc.html */}}
+        {{ partial "toc.html" . }}
         <div class="prose md:prose-lg lg:prose-xl max-w-none dark:prose-invert mt-5">{{.Content}}</div>
         {{ if and (and (.Site.Params.ad.googleAdSense) (.Site.Params.ad.postBottom)) (.Site.Params.ad.adslot) }}
         <ins class="adsbygoogle" style="display:block" data-ad-client="{{.Site.Params.ad.googleAdSense}}"

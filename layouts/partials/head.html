@@ -16,9 +16,19 @@
     <meta property="og:title" content="{{site.Title}}{{if not .IsHome}} | {{.Title}}{{end}}" />
     {{ $styleRes := resources.Get "css/style.css" }}
     {{ if $styleRes }}
-        {{ $styles := $styleRes | postCSS }}
+        {{/* 主题自带的是**已编译好的** Tailwind 产物（assets/css/style.css 里
+             0 个 @tailwind/@apply 指令，且已含 -webkit- 前缀），项目根目录也没有
+             postcss.config.js —— 所以 postCSS 这一步是纯空转。
+             更重要的是：它要求机器上必须装有 postcss-cli 二进制，
+             否则整个站点直接构建失败（panic: POSTCSS: failed to transform）。
+             故此处不再走 postCSS，输出字节等价，且构建不再依赖外部二进制。 */}}
+        {{ $styles := $styleRes }}
         {{ if hugo.IsServer }}
-            <link rel="stylesheet" href="{{ $styles.RelPermalink }}" />
+            {{/* 开发模式也过一遍 minify：裸 $styles.RelPermalink 指向未处理的
+                 全局资源，hugo server 不会把它落到内存 publisher，预览页会
+                 静默 404、整站变成无样式的裸 HTML。minify 产出的资源会正常发布。 */}}
+            {{ $stylesDev := $styles | minify }}
+            <link rel="stylesheet" href="{{ $stylesDev.RelPermalink }}" />
         {{ else }}
             {{ $stylesMin := $styles | minify | fingerprint | resources.PostProcess }}
             <link rel="stylesheet" href="{{ $stylesMin.RelPermalink }}" />

@@ -1,0 +1,12 @@
+{{- /* 单个大纲条目（递归）：h2 下一级是 h3，超过 3 级不再往下展开 */ -}}
+<li class="post-toc__item post-toc__item--h{{ .Level }}">
+  <a href="#{{ .ID }}">{{ .Title }}</a>
+  {{- $kids := where .Headings "Level" ">" 0 -}}
+  {{- if $kids -}}
+  <ol class="post-toc__list post-toc__list--sub">
+    {{- range $kids -}}
+      {{- if le .Level 3 -}}{{- partial "toc-item.html" . -}}{{- end -}}
+    {{- end -}}
+  </ol>
+  {{- end -}}
+</li>

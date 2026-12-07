@@ -1,0 +1,22 @@
+{{- /* 文章大纲（TOC）
+       从 .Fragments.Headings 递归生成，只取 h2/h3，至少 2 个标题才显示。
+       为什么不用 .TableOfContents：它输出的是固定 <nav id="TableOfContents"> 结构，
+       类名不好套主题的卡片样式；Fragments 是新 API，也不会踩弃用告警。
+*/ -}}
+{{- $headings := .Fragments.Headings -}}
+{{- $count := 0 -}}
+{{- range $headings -}}
+  {{- if le .Level 3 -}}{{- $count = add $count 1 -}}{{- end -}}
+{{- end -}}
+{{- if ge $count 2 -}}
+<nav class="post-toc not-prose" aria-label="目录">
+  <div class="post-toc__head">目录</div>
+  <div class="post-toc__body">
+    <ol class="post-toc__list">
+      {{- range $headings -}}
+        {{- if le .Level 3 -}}{{- partial "toc-item.html" . -}}{{- end -}}
+      {{- end -}}
+    </ol>
+  </div>
+</nav>
+{{- end -}}
