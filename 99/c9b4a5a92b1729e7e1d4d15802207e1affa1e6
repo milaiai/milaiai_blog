@@ -1,0 +1,14 @@
+README.md
+  h_82c9a99474d4e0 154-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "99c9b4a5a92b1729e7e1d4d15802207e1affa1e6",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
