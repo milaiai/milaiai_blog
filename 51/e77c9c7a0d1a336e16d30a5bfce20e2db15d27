@@ -1,0 +1,14 @@
+layouts/partials/toc.html
+  h_82c9a99474d4e0 2-3,5-9,12-15,17-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "51e77c9c7a0d1a336e16d30a5bfce20e2db15d27",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
