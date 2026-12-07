@@ -1,0 +1,46 @@
+{{- /* 侧栏「目录」小部件
+       只对单篇文章渲染；结构对齐标签/分类等既有小部件（bg-white panel mb-3），
+       外观对齐 Stack 主题的目录卡片：# 图标 + 目录标题 + 圆点列表。
+       滚动高亮用 IntersectionObserver，纯内联脚本，无外部依赖。 */ -}}
+{{- if and .IsPage (eq .Kind "page") -}}
+  {{- partial "toc.html" (dict "page" . "variant" "sidebar") -}}
+  {{- if gt (len .Fragments.Identifiers) 1 }}
+<script>
+(function () {
+  var nav = document.querySelector('.toc-card--sidebar');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = nav.querySelectorAll('.toc-nav__item > a');
+  if (!links.length) return;
+  var targets = [];
+  links.forEach(function (a) {
+    var raw = a.getAttribute('href').slice(1), id = raw;
+    try { id = decodeURIComponent(raw); } catch (e) { /* 非法转义就用原值 */ }
+    var el = document.getElementById(id) || document.getElementById(raw);
+    if (el) targets.push({ el: el, link: a });
+  });
+  if (!targets.length) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var hit = targets.filter(function (t) { return t.el === e.target; })[0];
+      if (!hit) return;
+      if (current) current.classList.remove('is-current');
+      current = hit.link;
+      current.classList.add('is-current');
+    });
+  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+  targets.forEach(function (t) { io.observe(t.el); });
+
+  /* 点击时立刻高亮，不必等滚动 */
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (current) current.classList.remove('is-current');
+      current = a;
+      a.classList.add('is-current');
+    });
+  });
+})();
+</script>
+  {{- end -}}
+{{- end -}}

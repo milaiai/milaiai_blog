@@ -77,7 +77,8 @@ darkmode = "light"
     display = true
 
     # Order of widgets to display
-    widgets = [ "tags", "category",  "recent", "search"]
+    # toc 只在单篇文章页有内容（layouts/partials/widgets/toc.html），列表页自动跳过
+    widgets = [ "toc", "tags", "category", "recent", "search"]
 
 # If you're using Yandex.Metrica, you can enable this feature.
 #[params.analytics.yandexmetrica]

@@ -42,8 +42,9 @@
           (adsbygoogle = window.adsbygoogle || []).push({});
         </script>
         {{ end }}
-        {{/* 文章大纲：标题（h2/h3）≥2 个才渲染，逻辑见 partials/toc.html */}}
-        {{ partial "toc.html" . }}
+        {{/* 大纲：桌面在右侧栏（partials/widgets/toc.html，粘性卡片）；
+             小屏侧栏整列隐藏，这里放一份同款卡片兜底（lg:hidden）。 */}}
+        {{ partial "toc.html" (dict "page" . "variant" "inline") }}
         <div class="prose md:prose-lg lg:prose-xl max-w-none dark:prose-invert mt-5">{{.Content}}</div>
         {{ if and (and (.Site.Params.ad.googleAdSense) (.Site.Params.ad.postBottom)) (.Site.Params.ad.adslot) }}
         <ins class="adsbygoogle" style="display:block" data-ad-client="{{.Site.Params.ad.googleAdSense}}"

@@ -107,23 +107,32 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 
 ## 文章大纲（TOC）
 
-文章页标题（`h1`）与元信息之后、正文之前会出现一个「目录」卡片，只在**顶层标题 ≥ 2 个**时渲染
-（71 篇文章里 55 篇有）。实现不依赖主题，也不走 `.TableOfContents`：
+目录是**右侧栏的粘性小部件**（外观对齐 Stack 主题那张「# 目录」卡片：白底圆角 + 圆点列表），
+只在**全篇标题 ≥ 2 个**时出现；小屏侧栏整列隐藏，此时同一张卡片改插在正文上方兜底。
+实现不依赖主题，也不走 `.TableOfContents`：
 
 | 文件 | 作用 |
 | --- | --- |
-| `layouts/partials/toc.html` | 取 `.Fragments.Headings`，计数后输出 `<nav class="post-toc">` |
-| `layouts/partials/toc-item.html` | 递归渲染单个条目，`where .Headings "Level" ">" 0` 判断有无子级 |
-| `layouts/post/single.html` | 在 `.prose` 正文 `div` 之前 `{{ partial "toc.html" . }}` |
-| `static/css/custom.css` | `.post-toc*` 卡片样式（浅灰底 + 左侧蓝条、55vh 内滚、CSS 计数器编号） |
+| `layouts/partials/widgets/toc.html` | 侧栏小部件：套 `panel` 卡片壳 + 滚动高亮脚本（IntersectionObserver） |
+| `layouts/partials/toc.html` | 标题树公共部分：剥「虚拟根」→ 计数 → 输出 `.toc-card`，`variant` 区分 sidebar / inline |
+| `layouts/partials/toc-item.html` | 递归渲染单个条目（入参 dict），`where .Headings "Level" ">" 0` 判断有无子级 |
+| `layouts/post/single.html` | 正文上方调用 inline 版兜底（≥1024px 由 CSS 隐藏） |
+| `hugo.toml` | `params.widgets.widgets = ["toc", "tags", ...]`，toc 放第一位 |
+| `static/css/custom.css` | `.toc-card*` / `.toc-nav*` 样式，含 sticky 与 `.is-current` 高亮 |
 
 要点：
 
-1. **按真实层级裁到 h3**：本库多数文章用 `#` 当章节一级标题（标题本身来自 frontmatter），
-   所以 TOC 顶层显示的是 `h1`，编号靠 CSS `counters()` 累出 `1. / 1.1 / 1.1.1`，超过 h3 不再展开。
-2. **折叠在 55vh 内**：条目多的文章（HUD 39 条、DSP 40 条）目录自身滚动，不把正文挤出首屏。
-3. **锚点偏移**：`.prose h1~h4 { scroll-margin-top }`，跳转后标题不会顶在视口最上沿。
-4. `hugo.toml` 里 `darkmode = "light"`，暗色规则（`html.dark .post-toc`）已写好但当前不生效。
+1. **两种标题形态都要兼容**：多数文章用 `#` 当章节标题，顶层就是 h1 节点；而只写 `##` 的文章
+   （如 Qwen-Audio-Jev），`.Fragments.Headings` 顶层只有一个 `Level 0`、`Title` 为空的「虚拟根」，
+   真实标题在其 `.Headings` 里。不剥这层，顶层计数恒为 1，目录整块不渲染（2026-12-07 踩过）。
+2. **计数改用 `.Fragments.Identifiers`**（全篇标题总数），外加「第一个标题须 ≤ h3」的护栏，
+   避免标题全在 h4 以下时输出空列表。
+3. **粘性 + 内部滚动**：`.toc-card--sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem) }`，
+   条目多的文章（HUD 39 条、DSP 40 条）目录自己滚，不把正文挤走。
+4. **滚动高亮**：IntersectionObserver（`rootMargin: 0 0 -70% 0`）给当前章节加 `.is-current`；
+   锚点 href 是百分号编码的，`decodeURIComponent` 后再 `getElementById` 才能命中中文 id。
+5. **锚点偏移**：`.prose h1~h4 { scroll-margin-top }`，跳转后标题不贴视口顶边。
+6. `hugo.toml` 里 `darkmode = "light"`，暗色规则（`html.dark .toc-*`）已写好但当前不生效。
 
 ### 预览与发布产物必须分开
 

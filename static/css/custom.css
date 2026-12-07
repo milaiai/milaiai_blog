@@ -97,88 +97,110 @@ code.has-jax {font: inherit;
     max-width: 100%;
     height: auto;
 }
-
 /* ---------------------------------------------------------------------------
-   Post table of contents (layouts/partials/toc.html)
-   Rendered between the ad slot and the article body, inside the same white
-   card. Blonde ships a pre-built Tailwind bundle without JIT, so arbitrary
-   utilities are unavailable — everything is spelled out here. Long TOCs are
-   capped at 55vh with their own scrollbar to keep the first screen usable.
+   目录卡片（layouts/partials/toc.html）
+   两处同一套外观，与 Stack 主题的 TOC 部件对齐：白卡片 + `#` 图标 + 目录标题
+   + 圆点列表（不编号，窄栏里编号会把文字挤走）。
+
+   - --sidebar：右侧栏首个小部件，随滚动吸附（sticky），自身超高时内部滚动
+   - --inline ：小屏兜底，侧栏整列隐藏时插在正文上方；≥1024px 自动隐藏
    --------------------------------------------------------------------------- */
-.post-toc {
-    margin-top: 1.25rem;
-    padding: 0.85rem 1rem 0.9rem;
-    background: #f8fafc;
-    border: 1px solid #e5e7eb;
-    border-left: 3px solid #60a5fa;
-    border-radius: 8px;
-    font-size: 0.9rem;
+.toc-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1rem 1.05rem 1.1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .05);
+    font-size: 0.95rem;
     line-height: 1.6;
-    color: #374151;
 }
 
-.post-toc__head {
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #6b7280;
-    margin-bottom: 0.35rem;
-}
-
-.post-toc__body {
-    max-height: 55vh;
+.toc-card--sidebar {
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+    margin-bottom: 1rem;
+    max-height: calc(100vh - 2rem);
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-.post-toc__list {
-    margin: 0;
-    padding-left: 1.1rem;
-    list-style: none;
-    counter-reset: toc-item;
+.toc-card--inline {
+    margin-top: 1.25rem;
 }
 
-.post-toc__list--sub {
-    margin-top: 0.15rem;
-    padding-left: 1rem;
-    font-size: 0.85rem;
+@media (min-width: 1024px) {
+    .toc-card--inline {
+        display: none;
+    }
 }
 
-.post-toc__item {
-    position: relative;
-    margin: 0.15rem 0;
-    padding-left: 0.1rem;
+.toc-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
 }
 
-/* Numeric markers, so h2/h3 depth still reads as a hierarchy even with the
-   nested <ol> flattened to `list-style: none`. */
-.post-toc__item > a::before {
-    counter-increment: toc-item;
-    content: counters(toc-item, ".") ". ";
-    color: #9ca3af;
-    font-variant-numeric: tabular-nums;
+.toc-card__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    flex-shrink: 0;
 }
 
-.post-toc__item > a {
+.toc-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
     color: #1f2937;
+}
+
+.toc-nav,
+.toc-nav__list {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.toc-nav__list--sub {
+    list-style: circle;
+    padding-left: 1rem;
+    margin-top: 0.15rem;
+    font-size: 0.9em;
+}
+
+.toc-nav__item {
+    margin: 0.3rem 0;
+}
+
+.toc-nav__item > a {
+    color: #3f4a5a;
     text-decoration: none;
-    display: inline-block;
+    display: inline;
     overflow-wrap: anywhere;
+    transition: color 0.15s ease;
 }
 
-.post-toc__item--h3 > a {
-    color: #4b5563;
-}
-
-.post-toc__item > a:hover {
+.toc-nav__item > a:hover {
     color: #2563eb;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
-/* Anchor target offset: without this, jumping to #heading parks the heading
-   flush against the viewport top edge. */
+/* 滚动高亮：当前所在章节 */
+.toc-nav__item > a.is-current {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* 锚点跳转后标题不贴视口顶边 */
 .prose h1,
 .prose h2,
 .prose h3,
@@ -186,25 +208,26 @@ code.has-jax {font: inherit;
     scroll-margin-top: 1.5rem;
 }
 
-/* Dark mode (hugo.toml has darkmode = "light", so this is dormant for now -
-   kept so the box does not turn into a white slab if dark mode is enabled). */
-html.dark .post-toc {
+/* 暗色（hugo.toml 现为 darkmode = "light"，规则先备着） */
+html.dark .toc-card {
     background: #1f2937;
-    border-color: #374151;
-    border-left-color: #3b82f6;
-    color: #d1d5db;
+    box-shadow: none;
 }
 
-html.dark .post-toc__head {
-    color: #9ca3af;
+html.dark .toc-card__badge {
+    background: #374151;
+    color: #cbd5e1;
 }
 
-html.dark .post-toc__item > a,
-html.dark .post-toc__item--h3 > a {
+html.dark .toc-card__title {
     color: #e5e7eb;
 }
 
-html.dark .post-toc__item > a:hover {
-    color: #93c5fd;
+html.dark .toc-nav__item > a {
+    color: #cbd5e1;
 }
 
+html.dark .toc-nav__item > a:hover,
+html.dark .toc-nav__item > a.is-current {
+    color: #93c5fd;
+}
