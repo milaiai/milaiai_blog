@@ -105,6 +105,32 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 > 主题自带的是**已编译好的** Tailwind 产物，项目里也没有 `postcss.config.js`，
 > 所以构建**不需要** postcss-cli / autoprefixer（以前需要，装不上就直接构建失败）。
 
+## 文章大纲（TOC）
+
+文章页标题（`h1`）与元信息之后、正文之前会出现一个「目录」卡片，只在**顶层标题 ≥ 2 个**时渲染
+（71 篇文章里 55 篇有）。实现不依赖主题，也不走 `.TableOfContents`：
+
+| 文件 | 作用 |
+| --- | --- |
+| `layouts/partials/toc.html` | 取 `.Fragments.Headings`，计数后输出 `<nav class="post-toc">` |
+| `layouts/partials/toc-item.html` | 递归渲染单个条目，`where .Headings "Level" ">" 0` 判断有无子级 |
+| `layouts/post/single.html` | 在 `.prose` 正文 `div` 之前 `{{ partial "toc.html" . }}` |
+| `static/css/custom.css` | `.post-toc*` 卡片样式（浅灰底 + 左侧蓝条、55vh 内滚、CSS 计数器编号） |
+
+要点：
+
+1. **按真实层级裁到 h3**：本库多数文章用 `#` 当章节一级标题（标题本身来自 frontmatter），
+   所以 TOC 顶层显示的是 `h1`，编号靠 CSS `counters()` 累出 `1. / 1.1 / 1.1.1`，超过 h3 不再展开。
+2. **折叠在 55vh 内**：条目多的文章（HUD 39 条、DSP 40 条）目录自身滚动，不把正文挤出首屏。
+3. **锚点偏移**：`.prose h1~h4 { scroll-margin-top }`，跳转后标题不会顶在视口最上沿。
+4. `hugo.toml` 里 `darkmode = "light"`，暗色规则（`html.dark .post-toc`）已写好但当前不生效。
+
+### 本地预览没样式（已修）
+
+`hugo server` 下 head 里若直接引用全局资源 `$styles.RelPermalink`，该资源不会被落进内存
+publisher，`/css/style.css` 静默 404 → 预览页变裸 HTML（只剩 `custom.css` 生效）。现改为一律
+`minify` 后再引用（开发用 `/css/style.min.css`、生产用指纹版），两者都会正常发布。
+
 - docer proxy
 ```sh
 sudo vim /etc/systemd/system/docker.service.d/http-proxy.conf 
@@ -119,6 +145,21 @@ sudo systemctl show --property=Environment docker
 ```
 
 # Errors
+
+- `make upload` / `ssh oracle180` 报 `expecting SSH2_MSG_KEX_ECDH_REPLY` 后 `Connection reset`
+
+  不是 sshd 或密码问题，是**握手包被 MTU 掐掉**：OpenSSH 9.x 默认首选后量子
+  `sntrup761x25519-sha512`，KEX 交换的大包（>1.4 KB）在国内→东京的窄 MTU 路径上被丢，
+  表现就是「TCP 能连、握手到一半 reset/timeout」，与 `VPS.md` 里 ZGO 压 MTU 1400 那条同源。
+  修法（已写进 `~/.ssh/config` 的 `oracle180` / `oracle48` 两段，按序协商）：
+
+  ```sshconfig
+  KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,sntrup761x25519-sha512@openssh.com
+  ```
+
+  另注：`Oracle_180` 的 22 端口从国内裸 IP **时通时断**（443 正常），连续重试太多会被
+  fail2ban 类规则拉黑一段时间（表现为 `Connection reset` 或纯 timeout），此时**停手等一段时间**
+  再单个尝试，比持续重试更快恢复。
 
 - hugo.IsServer
 
