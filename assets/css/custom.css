@@ -348,3 +348,60 @@ html.dark .toc-nav__item > a.is-current {
         scroll-margin-top: 76px;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   侧栏搜索框（layouts/partials/widgets/search.html）
+   Blonde 的 Tailwind 是预编译产物（非 JIT），临时拼 utility class 不保证存在，
+   故这里用显式类名自己写：浅灰底 + 圆角 + 内嵌放大镜，一眼能看出是输入框。
+   --------------------------------------------------------------------------- */
+.widget-search__field {
+    position: relative;
+    display: block;
+}
+
+.widget-search__icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.widget-search__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem 0.75rem 0.55rem 2.15rem;
+    border: 0;
+    border-radius: 6px;
+    background: #f3f4f6;
+    color: #1f2937;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.widget-search__input::placeholder {
+    color: #9ca3af;
+}
+
+.widget-search__input:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, .28);
+}
+
+/* 去掉 type=search 自带的那个小叉，和整体风格不搭 */
+.widget-search__input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.dark .widget-search__input {
+    background: #2d3748;
+    color: #f7fafc;
+}
+
+.dark .widget-search__input:focus {
+    background: #1a202c;
+}
