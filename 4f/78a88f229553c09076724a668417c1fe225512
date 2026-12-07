@@ -1,0 +1,26 @@
+README.md
+  h_82c9a99474d4e0 110-112,116-121,125-135
+hugo.toml
+  h_82c9a99474d4e0 80-81
+layouts/partials/toc-item.html
+  h_82c9a99474d4e0 1-7,9,11,13
+layouts/partials/toc.html
+  h_82c9a99474d4e0 1-2,7,9-11,17,21-24,26-31
+layouts/partials/widgets/toc.html
+  h_82c9a99474d4e0 1-46
+layouts/post/single.html
+  h_82c9a99474d4e0 45-47
+static/css/custom.css
+  h_82c9a99474d4e0 101-106,108-113,117-122,127-128,131-134,137-141,144-156,159-161,165-169,172-191,197-203,211-212,214,217-219,222,226-227,230-233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "4f78a88f229553c09076724a668417c1fe225512",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
