@@ -1,0 +1,20 @@
+README.md
+  h_82c9a99474d4e0 116,121,130-136
+layouts/partials/widgets.html
+  h_82c9a99474d4e0 1-5,13
+layouts/partials/widgets/toc.html
+  h_82c9a99474d4e0 4-8,15-16,18-19,24,26-72,74
+static/css/custom.css
+  h_82c9a99474d4e0 118-119,230-254
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "cc9049e2433e4cc8ec96cd0f8b9aac5c4e1fe523",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
