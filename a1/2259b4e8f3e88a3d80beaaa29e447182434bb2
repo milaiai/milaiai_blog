@@ -1,0 +1,35 @@
+layouts/post/single.html
+  h_82c9a99474d4e0 29-36
+  h_82c9a99474d4e0 1-28,37-101
+layouts/partials/head.html
+  h_82c9a99474d4e0 19-25
+  h_82c9a99474d4e0 27-31
+static/css/custom.css
+  s_89ebca2646f3f7::t_619b011ecdefa4 101-210
+  h_82c9a99474d4e0 73-100
+layouts/partials/toc-item.html
+  h_82c9a99474d4e0 1-12
+layouts/partials/toc.html
+  h_82c9a99474d4e0 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "a12259b4e8f3e88a3d80beaaa29e447182434bb2",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_89ebca2646f3f7": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "3a3fa5f4-088e-485e-831b-31dab6a45b78",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
