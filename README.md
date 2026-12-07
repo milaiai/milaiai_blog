@@ -125,6 +125,14 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 3. **锚点偏移**：`.prose h1~h4 { scroll-margin-top }`，跳转后标题不会顶在视口最上沿。
 4. `hugo.toml` 里 `darkmode = "light"`，暗色规则（`html.dark .post-toc`）已写好但当前不生效。
 
+### 预览与发布产物必须分开
+
+`hugo server` 的页面走内存，但**别名跳转页会写进 `publishDir`**（这里指向
+`C:/Home/Produced/milaiai_blog/public`）。所以 `run.sh` 给预览单独指定了
+`--destination C:/Home/Produced/milaiai_blog/preview`：否则本地预览会把
+`aliases` 的跳转页以 `http://localhost:PORT/...` 的 URL 覆盖进发布产物目录，
+随后一次 `make upload` 就会把这些 localhost 链接传上线（2026-12-07 实际踩到过）。
+
 ### 本地预览没样式（已修）
 
 `hugo server` 下 head 里若直接引用全局资源 `$styles.RelPermalink`，该资源不会被落进内存
