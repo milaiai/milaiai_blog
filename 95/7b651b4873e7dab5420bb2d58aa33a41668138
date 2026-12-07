@@ -1,0 +1,20 @@
+content/contact.md
+  h_82c9a99474d4e0 1-28
+content/disclaimer.md
+  h_82c9a99474d4e0 12
+content/privacy.md
+  h_82c9a99474d4e0 38
+content/terms.md
+  h_82c9a99474d4e0 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "957b651b4873e7dab5420bb2d58aa33a41668138",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
