@@ -151,7 +151,20 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 `aliases` 的跳转页以 `http://localhost:PORT/...` 的 URL 覆盖进发布产物目录，
 随后一次 `make upload` 就会把这些 localhost 链接传上线（2026-12-07 实际踩到过）。
 
-### 本地预览没样式（已修）
+### 页头粘顶与「差一条」（已修）
+
+页头（`.site-header`）是 `position: sticky; top: 0`，高度**不是常量**——桌面一行、手机折行、
+展开汉堡菜单后更高。故 `header.html` 末尾的脚本实测 `offsetHeight` 写进 CSS 变量 `--header-h`，
+`resize` 与汉堡按钮点击后重测。凡是"要在页头下方开始"的东西都引用它：
+
+- `.widget-col` 的 `top` / `max-height`（目录列吸附线）
+- `.toc-card--inline` 的 `top`（窄屏折叠条）
+- `.prose h1~h4` 的 `scroll-margin-top: calc(var(--header-h) + var(--anchor-gap))`，其中 `--anchor-gap`
+  桌面 24px、`<900px` 56px（让开折叠条）
+
+**高亮阈值必须和 `scroll-margin-top` 用同一组变量**：脚本读 `--header-h` + `--anchor-gap` 再 +8px 容差。
+早先阈值写死 `headerH + 24` 而窄屏 `scroll-margin` 是 `headerH + 56`，落点比阈值低一条，
+点「二、HUD 的基本技术」高亮的却是「1.5 关键指标」。
 
 `hugo server` 下 head 里若直接引用全局资源 `$styles.RelPermalink`，该资源不会被落进内存
 publisher，`/css/style.css` 静默 404 → 预览页变裸 HTML（只剩 `custom.css` 生效）。现改为一律
