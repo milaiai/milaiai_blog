@@ -118,7 +118,7 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 | `layouts/partials/toc-item.html` | 递归渲染单个条目（入参 dict），`where .Headings "Level" ">" 0` 判断有无子级 |
 | `layouts/post/single.html` | 正文上方调用 inline 版兜底（≥1024px 由 CSS 隐藏） |
 | `hugo.toml` | `params.widgets.widgets = ["toc", "tags", ...]`，toc 放第一位 |
-| `static/css/custom.css` | `.toc-card*` / `.toc-nav*` 样式，`.widget-col` 整列 sticky，`.is-current` 高亮 |
+| `assets/css/custom.css` | `.toc-card*` / `.toc-nav*` 样式，`.widget-col` 整列 sticky，`.is-current` 高亮 |
 
 要点：
 
@@ -156,6 +156,14 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 `hugo server` 下 head 里若直接引用全局资源 `$styles.RelPermalink`，该资源不会被落进内存
 publisher，`/css/style.css` 静默 404 → 预览页变裸 HTML（只剩 `custom.css` 生效）。现改为一律
 `minify` 后再引用（开发用 `/css/style.min.css`、生产用指纹版），两者都会正常发布。
+
+### 改了 CSS 却看不到变化（已修）
+
+`custom.css` 原先在 `static/` 下、由 `{{ "css/custom.css" | relURL }}` 引用，URL 恒定 →
+浏览器长期缓存旧文件，改完样式在预览里毫无变化，很容易被误判成「样式没生效」。
+现迁到 `assets/css/custom.css`，head 里走 `resources.Get | minify | fingerprint "sha256"`，
+输出 `/css/custom.min.<64位哈希>.css` 并附 `integrity`：**内容一变 URL 就变**，缓存问题自然消失。
+`scripts/smoke-test-nginx.sh` 也改成按实际文件名探测，不再写死 `/css/custom.css`。
 
 - docer proxy
 ```sh
