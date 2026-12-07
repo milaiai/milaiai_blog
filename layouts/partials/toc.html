@@ -1,10 +1,13 @@
-{{- /* 目录标题树（侧栏 / 移动端共用）
+{{- /* 目录标题树（侧栏 / 窄屏折叠条共用）
        入参：page = 当前页；variant = "sidebar" | "inline"
 
-       ⚠️ 两种形态都要兼容（2026-12-07 踩过）：
+       ⚠️ 两种标题形态都要兼容（2026-12-07 踩过）：
        - 文章用 `#` 当章节标题 → 顶层就是 h1 节点，直接 range；
        - 文章只写 `##`（没有 h1）→ Hugo 造一个 Level 0、Title 为空的“虚拟根”，
          真实标题全挂在它的 .Headings 里；不剥掉这层，顶层恒为 1，目录就不显示。
+
+       inline 分支输出 <details>：窄屏下默认收起成一条 sticky 的「# 目录」细条，
+       点开才展开列表——这样跳到深处章节后，目录仍然钉在视口顶部够得到。
 */ -}}
 {{- $page := .page -}}
 {{- $variant := .variant | default "sidebar" -}}
@@ -18,7 +21,21 @@
 {{- $firstOK := false -}}
 {{- if $headings -}}{{- $firstOK = le (index $headings 0).Level 3 -}}{{- end -}}
 {{- if and (ge $count 2) $firstOK -}}
-<div class="panel toc-card toc-card--{{ $variant }}{{ if eq $variant "inline" }} lg:hidden{{ end }}">
+{{- if eq $variant "inline" -}}
+<details class="panel toc-card toc-card--inline">
+  <summary class="toc-card__head">
+    <span class="toc-card__badge" aria-hidden="true">#</span>
+    <span class="toc-card__title">目录</span>
+    <span class="toc-card__hint">点开</span>
+  </summary>
+  <ul class="toc-nav" aria-label="目录">
+    {{- range $headings -}}
+      {{- if le .Level 3 -}}{{- partial "toc-item.html" (dict "node" .) -}}{{- end -}}
+    {{- end -}}
+  </ul>
+</details>
+{{- else -}}
+<div class="panel toc-card toc-card--sidebar">
   <div class="toc-card__head">
     <span class="toc-card__badge" aria-hidden="true">#</span>
     <span class="toc-card__title">目录</span>
@@ -29,4 +46,5 @@
     {{- end -}}
   </ul>
 </div>
+{{- end -}}
 {{- end -}}

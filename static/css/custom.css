@@ -121,13 +121,48 @@ code.has-jax {font: inherit;
 }
 
 .toc-card--inline {
-    margin-top: 1.25rem;
+    /* 窄屏（<900px）兜底：收起成一条 sticky 细条，点开才展开。
+       跳到深处章节后仍钉在视口顶部，不会再“跳着跳着目录就没了”。 */
+    margin: 1.25rem 0 0;
+    padding: 0.55rem 1rem;
+    position: sticky;
+    top: 0.5rem;
+    z-index: 20;
 }
 
-@media (min-width: 1024px) {
-    .toc-card--inline {
-        display: none;
-    }
+.toc-card--inline[open] {
+    padding-bottom: 1rem;
+}
+
+.toc-card--inline > .toc-card__head {
+    margin-bottom: 0;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.toc-card--inline > .toc-card__head::-webkit-details-marker {
+    display: none;
+}
+
+.toc-card__hint {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.toc-card__hint::after {
+    content: " ▾";
+}
+
+.toc-card--inline[open] .toc-card__hint::after {
+    content: " ▴";
+}
+
+.toc-card--inline[open] > .toc-nav {
+    max-height: 55vh;
+    overflow-y: auto;
+    margin-top: 0.6rem;
 }
 
 .toc-card__head {
@@ -251,4 +286,45 @@ html.dark .toc-nav__item > a.is-current {
 .widget-col::-webkit-scrollbar-thumb {
     background: rgba(148, 163, 184, .5);
     border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   断点适配：Blonde 的侧栏是 hidden lg:block（1024px），在 125% 缩放的 1080p 屏上
+   实际 CSS 宽度只有 ~860，侧栏整列消失、目录也跟着没了。
+   900–1023px 之间把侧栏放出来，同时把正文单元格从 span 3 收成 span 2；
+   只作用于文章页（body.article-page），避免影响列表页布局。
+   --------------------------------------------------------------------------- */
+@media (min-width: 900px) and (max-width: 1023px) {
+    .article-grid > .col-span-3:first-child {
+        grid-column: span 2 / span 2;
+    }
+
+    .article-grid .widget-col {
+        display: block !important;
+    }
+
+    .toc-card--inline {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .toc-card--inline {
+        display: none;
+    }
+}
+
+/* 窄屏折叠条是 sticky 浮层，会压住滚上来的内容：
+   给一层阴影让它看起来是“浮在上面”，并给标题加 scroll-margin，跳转落点不会被盖住。 */
+.toc-card--inline {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .10), 0 1px 2px rgba(15, 23, 42, .06);
+}
+
+@media (max-width: 899px) {
+    .prose h1,
+    .prose h2,
+    .prose h3,
+    .prose h4 {
+        scroll-margin-top: 76px;
+    }
 }

@@ -137,6 +137,11 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
    锚点 href 是百分号编码的，`decodeURIComponent` 后再 `getElementById` 才能命中中文 id。
 5. **锚点偏移**：`.prose h1~h4 { scroll-margin-top }`，跳转后标题不贴视口顶边。
 6. `hugo.toml` 里 `darkmode = "light"`，暗色规则（`html.dark .toc-*`）已写好但当前不生效。
+7. **断点**：Blonde 的侧栏是 `hidden lg:block`（1024px）——125% 缩放的 1080p 屏实际 CSS 宽度只有
+   ~860，侧栏整列消失、点目录跳转后右边就空了（2026-12-07 的真实反馈）。所以用 `.article-grid`
+   （`single.html` 里显式加的类）在 **900–1023px** 把侧栏放出来、正文单元格由 span 3 收成 span 2；
+   **<900px** 侧栏仍隐藏，改用 `<details>` 折叠条：默认收起成一条 sticky 的「# 目录」细条，
+   点开才展开（`max-height: 55vh` 内部滚动），跳到深处章节也够得到。
 
 ### 预览与发布产物必须分开
 
