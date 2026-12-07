@@ -40,7 +40,15 @@
         onload="this.media=' all'">
     {{ partial "seo/print.html" . }}
     {{ block "header_css" . }}{{ end }}
-    <link rel="stylesheet" href='{{ "css/custom.css" | relURL }}'>
+    {{/* custom.css 走 assets/ + 指纹：固定 URL 会被浏览器长期缓存，
+         改完 CSS 看不到效果（预览时尤其容易被误判成"没生效"）。
+         指纹化后 URL 随内容变化，改一次即刷新一次缓存。 */}}
+    {{ with resources.Get "css/custom.css" }}
+        {{ $custom := . | minify | fingerprint "sha256" }}
+        <link rel="stylesheet" href="{{ $custom.RelPermalink }}" integrity="{{ $custom.Data.Integrity }}">
+    {{ else }}
+        <link rel="stylesheet" href='{{ "css/custom.css" | relURL }}'>
+    {{ end }}
     <i class="dark hidden"></i>
     {{ partial "mathjax.html" . }}
 </head>

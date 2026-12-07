@@ -66,7 +66,7 @@ darkmode = "light"
 
     # NOTE: thumbnail dimensions are no longer controlled here — Blonde
     # theme ships a pre-built (non-JIT) Tailwind bundle, so utility classes
-    # like w-40/h-30 won't be applied. Custom CSS in static/css/custom.css
+    # like w-40/h-30 won't be applied. Custom CSS in assets/css/custom.css
     # (selector #thumb) controls the actual thumbnail box size now.
 
     # Number of characters in description
