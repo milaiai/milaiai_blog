@@ -1,0 +1,24 @@
+README.md
+  s_89ebca2646f3f7::t_452e4ff47dfbea 121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "71243956a6d279731361dd71ed4465154670c313",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_89ebca2646f3f7": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "3a3fa5f4-088e-485e-831b-31dab6a45b78",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
