@@ -120,6 +120,26 @@ code.has-jax {font: inherit;
     margin-bottom: 1rem;
 }
 
+/* 长目录（HUD 那篇目录 1100px 高）不能把白卡撑出视口下沿——那样卡片被硬切一刀，
+   圆角和阴影都断了。改成只让列表自己滚：卡片整体始终装得进视口，标题栏常驻。 */
+.toc-card--sidebar .toc-nav {
+    max-height: calc(100vh - 13rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    margin-right: -0.35rem;
+    padding-right: 0.35rem;
+}
+
+.toc-card--sidebar .toc-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.toc-card--sidebar .toc-nav::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .5);
+    border-radius: 3px;
+}
+
 .toc-card--inline {
     /* 窄屏（<900px）兜底：收起成一条 sticky 细条，点开才展开。
        跳到深处章节后仍钉在视口顶部，不会再“跳着跳着目录就没了”。 */
