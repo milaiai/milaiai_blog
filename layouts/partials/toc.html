@@ -1,14 +1,25 @@
 {{- /* 文章大纲（TOC）
-       从 .Fragments.Headings 递归生成，只取 h2/h3，至少 2 个标题才显示。
-       为什么不用 .TableOfContents：它输出的是固定 <nav id="TableOfContents"> 结构，
+       从 .Fragments.Headings 递归生成，只取 h1–h3，全篇 ≥2 个标题才显示。
+       为什么不用 .TableOfContents：它输出固定 <nav id="TableOfContents"> 结构，
        类名不好套主题的卡片样式；Fragments 是新 API，也不会踩弃用告警。
+
+       ⚠️ 两种形态都要兼容（2026-12-07 踩过）：
+       - 文章用 `#` 当章节标题 → 顶层就是 h1 节点，直接 range；
+       - 文章只写 `##`（没有 h1）→ Hugo 造一个 Level 0、Title 为空的“虚拟根”，
+         真正的标题全挂在它的 .Headings 里；不剥掉这层，顶层恒为 1，目录就不显示。
 */ -}}
 {{- $headings := .Fragments.Headings -}}
-{{- $count := 0 -}}
-{{- range $headings -}}
-  {{- if le .Level 3 -}}{{- $count = add $count 1 -}}{{- end -}}
+{{- if $headings -}}
+  {{- if eq (index $headings 0).Level 0 -}}
+    {{- $headings = (index $headings 0).Headings -}}
+  {{- end -}}
 {{- end -}}
-{{- if ge $count 2 -}}
+{{- /* 计数用 Identifiers（全篇标题总数），比只数顶层更贴近“这篇有没有目录”的直觉。
+       同时要求第一个标题本身在 h1–h3 内：否则标题全在 h4 以下时，列表会是空的空盒子。 */ -}}
+{{- $count := len .Fragments.Identifiers -}}
+{{- $firstOK := false -}}
+{{- if $headings -}}{{- $firstOK = le (index $headings 0).Level 3 -}}{{- end -}}
+{{- if and (ge $count 2) $firstOK -}}
 <nav class="post-toc not-prose" aria-label="目录">
   <div class="post-toc__head">目录</div>
   <div class="post-toc__body">
