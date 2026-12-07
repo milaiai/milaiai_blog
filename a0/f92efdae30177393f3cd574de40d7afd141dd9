@@ -1,0 +1,14 @@
+assets/css/custom.css
+  h_82c9a99474d4e0 123-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "a0f92efdae30177393f3cd574de40d7afd141dd9",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
