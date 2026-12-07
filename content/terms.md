@@ -7,7 +7,7 @@ author: "Yubao"
 
 <div>
 <p style="margin: 0px 0px 1.2em !important;">Terms and Conditions of MILAI AI!</p>
-<p style="margin: 0px 0px 1.2em !important;">Below are the Terms and Conditions for use of <a href="https://www.milaiai.com">https://www.milaiai.com</a>. Please read these carefully. If you need to contact us regarding any aspect of the following terms of use of our website, please contact us at yubao.liu.yl@gmail.com</p>
+<p style="margin: 0px 0px 1.2em !important;">Below are the Terms and Conditions for use of <a href="https://www.milaiai.com">https://www.milaiai.com</a>. Please read these carefully. If you need to contact us regarding any aspect of the following terms of use of our website, please contact us at milaiai.bot@gmail.com</p>
 <p style="margin: 0px 0px 1.2em !important;">By accessing the content of MILAI AI ( hereafter referred to as website ) you agree to the terms and conditions set out herein and also accept our privacy policy. If you do not agree to any of the terms and conditions you should not continue to use the website and leave immediately.</p>
 <p style="margin: 0px 0px 1.2em !important;">You agree that you shall not use the website for any illegal purposes and that you will respect all applicable laws and regulations.</p>
 <p style="margin: 0px 0px 1.2em !important;">You agree not to use MILAI AI website in a way that may impair the performance, corrupt or manipulate the content or information available on the website or reduce the overall functionality of the website.</p>

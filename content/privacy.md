@@ -35,5 +35,5 @@ author: "Yubao"
 <p style="margin: 0px 0px 1.2em !important;">Your Acceptance Of These Terms:</p>
 <p style="margin: 0px 0px 1.2em !important;">By using this Site, you signify your acceptance of this policy and terms of service. If you do not agree to this policy, please do not use our Site. Your continued use of the Site following the posting of changes to this policy will be deemed your acceptance of those changes.</p>
 <p style="margin: 0px 0px 1.2em !important;">Contact information:</p>
-<p style="margin: 0px 0px 1.2em !important;">If you face any problem with the contents or the site, feel free to write us at yubao.liu.yl@gmail.com</p>
+<p style="margin: 0px 0px 1.2em !important;">If you face any problem with the contents or the site, feel free to write us at milaiai.bot@gmail.com</p>
 </div>
