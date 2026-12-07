@@ -1,4 +1,8 @@
-<div class="hidden lg:block lg:col-span-1">
+{{/* 右侧栏容器
+       整列（目录 + 标签 + 分类 + 最新文章 + 搜索）一起 sticky：容器即网格单元格，
+       其包含块是整行（与正文等高），所以滚动时能一直吸附在视口顶部；
+       若只让「目录」卡片自己 sticky，包含块只有卡片自身高度，等于没绑，滚一下就跟着走了。 */}}
+<div class="hidden lg:block lg:col-span-1 widget-col">
     {{ $root := . }}
     {{ with (default .Site.Params.widgets.widgets .Params.widgets) -}}
         {{ range $widget := . }}

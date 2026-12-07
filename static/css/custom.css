@@ -115,13 +115,9 @@ code.has-jax {font: inherit;
 }
 
 .toc-card--sidebar {
-    position: sticky;
-    top: 1rem;
-    z-index: 10;
+    /* 吸附交给外层 .widget-col：卡片自己 sticky 的包含块只有卡片高度，
+       点目录跳转后整列跟着滚走，等于没绑住。 */
     margin-bottom: 1rem;
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
 }
 
 .toc-card--inline {
@@ -230,4 +226,29 @@ html.dark .toc-nav__item > a {
 html.dark .toc-nav__item > a:hover,
 html.dark .toc-nav__item > a.is-current {
     color: #93c5fd;
+}
+
+/* ---------------------------------------------------------------------------
+   右侧栏整列吸附
+   放在网格单元格上而不是卡片上：卡片自己的包含块只有卡片那么高，
+   点目录跳转后一滚就跟着走；单元格的包含块是整行（与正文等高），才能一直钉住。
+   整列比视口高时给它内部滚动，避免下面几个部件永远够不到。
+   --------------------------------------------------------------------------- */
+.widget-col {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.widget-col::-webkit-scrollbar {
+    width: 6px;
+}
+
+.widget-col::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .5);
+    border-radius: 3px;
 }

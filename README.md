@@ -113,12 +113,12 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
 
 | 文件 | 作用 |
 | --- | --- |
-| `layouts/partials/widgets/toc.html` | 侧栏小部件：套 `panel` 卡片壳 + 滚动高亮脚本（IntersectionObserver） |
+| `layouts/partials/widgets/toc.html` | 侧栏小部件：套 `panel` 卡片壳 + 滚动高亮脚本（按标题偏移判定） |
 | `layouts/partials/toc.html` | 标题树公共部分：剥「虚拟根」→ 计数 → 输出 `.toc-card`，`variant` 区分 sidebar / inline |
 | `layouts/partials/toc-item.html` | 递归渲染单个条目（入参 dict），`where .Headings "Level" ">" 0` 判断有无子级 |
 | `layouts/post/single.html` | 正文上方调用 inline 版兜底（≥1024px 由 CSS 隐藏） |
 | `hugo.toml` | `params.widgets.widgets = ["toc", "tags", ...]`，toc 放第一位 |
-| `static/css/custom.css` | `.toc-card*` / `.toc-nav*` 样式，含 sticky 与 `.is-current` 高亮 |
+| `static/css/custom.css` | `.toc-card*` / `.toc-nav*` 样式，`.widget-col` 整列 sticky，`.is-current` 高亮 |
 
 要点：
 
@@ -127,9 +127,13 @@ make upload         # 发布：本机用域名编译 → 增量上传产物 → 
    真实标题在其 `.Headings` 里。不剥这层，顶层计数恒为 1，目录整块不渲染（2026-12-07 踩过）。
 2. **计数改用 `.Fragments.Identifiers`**（全篇标题总数），外加「第一个标题须 ≤ h3」的护栏，
    避免标题全在 h4 以下时输出空列表。
-3. **粘性 + 内部滚动**：`.toc-card--sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem) }`，
-   条目多的文章（HUD 39 条、DSP 40 条）目录自己滚，不把正文挤走。
-4. **滚动高亮**：IntersectionObserver（`rootMargin: 0 0 -70% 0`）给当前章节加 `.is-current`；
+3. **吸附要加在「列」上，不是加在卡片上**：`.widget-col { position: sticky; top: 1rem; align-self: start;
+   max-height: calc(100vh - 2rem); overflow-y: auto }`。卡片自己 sticky 的包含块只有卡片高度，
+   点目录跳转后一滚就跟着走（2026-12-07 的实际故障）；单元格的包含块是整行，才钉得住。
+   整列比视口高时给它内部滚动，下面的部件仍够得到。
+4. **滚动高亮按位置算，不靠 IntersectionObserver 判定**：取「最后一个 `getBoundingClientRect().top <= 80`
+   的标题」当当前章节。IO 的 rootMargin 只覆盖顶部一条带，跳转落点在两标题之间时一条都不亮（踩过）。
+   IO 只作为“再算一次”的触发器；滚动事件用 50ms 时间节流（离屏/后台 iframe 里 rAF 不触发）。
    锚点 href 是百分号编码的，`decodeURIComponent` 后再 `getElementById` 才能命中中文 id。
 5. **锚点偏移**：`.prose h1~h4 { scroll-margin-top }`，跳转后标题不贴视口顶边。
 6. `hugo.toml` 里 `darkmode = "light"`，暗色规则（`html.dark .toc-*`）已写好但当前不生效。

@@ -1,44 +1,77 @@
 {{- /* 侧栏「目录」小部件
        只对单篇文章渲染；结构对齐标签/分类等既有小部件（bg-white panel mb-3），
        外观对齐 Stack 主题的目录卡片：# 图标 + 目录标题 + 圆点列表。
-       滚动高亮用 IntersectionObserver，纯内联脚本，无外部依赖。 */ -}}
+
+       高亮用「滚动位置 + 标题偏移」判定（不是 IntersectionObserver）：
+       IO 的 rootMargin 只覆盖顶部一条带，跳转落点在两个标题之间时一条都不亮；
+       按“最后一个已滚过视口顶部的标题”算，任何位置都有且只有一条高亮。
+       内联脚本，无外部依赖。 */ -}}
 {{- if and .IsPage (eq .Kind "page") -}}
   {{- partial "toc.html" (dict "page" . "variant" "sidebar") -}}
   {{- if gt (len .Fragments.Identifiers) 1 }}
 <script>
 (function () {
   var nav = document.querySelector('.toc-card--sidebar');
-  if (!nav || !('IntersectionObserver' in window)) return;
-  var links = nav.querySelectorAll('.toc-nav__item > a');
+  if (!nav) return;
+  var links = [].slice.call(nav.querySelectorAll('.toc-nav__item > a'));
   if (!links.length) return;
-  var targets = [];
+
+  var items = [];
   links.forEach(function (a) {
     var raw = a.getAttribute('href').slice(1), id = raw;
     try { id = decodeURIComponent(raw); } catch (e) { /* 非法转义就用原值 */ }
     var el = document.getElementById(id) || document.getElementById(raw);
-    if (el) targets.push({ el: el, link: a });
+    if (el) items.push({ el: el, link: a });
   });
-  if (!targets.length) return;
-  var current = null;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var hit = targets.filter(function (t) { return t.el === e.target; })[0];
-      if (!hit) return;
-      if (current) current.classList.remove('is-current');
-      current = hit.link;
-      current.classList.add('is-current');
-    });
-  }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
-  targets.forEach(function (t) { io.observe(t.el); });
+  if (!items.length) return;
 
-  /* 点击时立刻高亮，不必等滚动 */
+  var current = null, lastRun = 0;
+  var TOP = 80; /* 标题滚到视口顶部往下 80px 以内就算“当前章节” */
+
+  function setCurrent(link) {
+    if (link === current) return;
+    if (current) current.classList.remove('is-current');
+    current = link;
+    if (current) current.classList.add('is-current');
+  }
+
+  function update() {
+    var best = items[0];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].el.getBoundingClientRect().top <= TOP) best = items[i];
+      else break;
+    }
+    setCurrent(best.link);
+  }
+
+  /* 时间节流而不是 requestAnimationFrame：iframe / 后台标签页里 rAF 会被节流或
+     完全不触发（实测离屏 iframe 中 rAF 不跑，高亮就永远停在第一条）。 */
+  function onScroll() {
+    var now = Date.now();
+    if (now - lastRun < 50) return;
+    lastRun = now;
+    update();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  /* 图片晚到会改变布局，滚动结束后再补算几次，避免高亮停在上一节 */
+  window.addEventListener('load', update);
+  window.addEventListener('hashchange', function () { setTimeout(update, 60); });
+  update();
+  setTimeout(update, 400);
+  setTimeout(update, 1200);
+
+  /* 双保险：真实浏览器里 IntersectionObserver 一定会随滚动回调，
+     万一 scroll 事件被合成/节流吞掉，也能触发重新定位。 */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function () { update(); }, { rootMargin: '0px 0px -60% 0px' });
+    items.forEach(function (t) { io.observe(t.el); });
+  }
+
+  /* 点击时立刻高亮，不必等滚动事件 */
   links.forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (current) current.classList.remove('is-current');
-      current = a;
-      a.classList.add('is-current');
-    });
+    a.addEventListener('click', function () { setCurrent(a); });
   });
 })();
 </script>
