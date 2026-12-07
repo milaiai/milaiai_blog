@@ -123,7 +123,7 @@ code.has-jax {font: inherit;
 /* 长目录（HUD 那篇目录 1100px 高）不能把白卡撑出视口下沿——那样卡片被硬切一刀，
    圆角和阴影都断了。改成只让列表自己滚：卡片整体始终装得进视口，标题栏常驻。 */
 .toc-card--sidebar .toc-nav {
-    max-height: calc(100vh - 13rem);
+    max-height: calc(100vh - var(--header-h, 88px) - 6.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -146,7 +146,8 @@ code.has-jax {font: inherit;
     margin: 1.25rem 0 0;
     padding: 0.55rem 1rem;
     position: sticky;
-    top: 0.5rem;
+    /* 页头也粘顶了，折叠条要贴在页头下沿，不能贴 0 */
+    top: calc(var(--header-h, 88px) + 0.5rem);
     z-index: 20;
 }
 
@@ -251,12 +252,29 @@ code.has-jax {font: inherit;
     font-weight: 600;
 }
 
-/* 锚点跳转后标题不贴视口顶边 */
+/* ---------------------------------------------------------------------------
+   页头粘顶（layouts/partials/header.html 的 .site-header）
+   页头高度不是常量（桌面一行 / 手机折行 / 展开菜单更高），由 header.html 末尾
+   的脚本实测后写进 --header-h，下面的吸附线与锚点偏移全部引用它。
+   --------------------------------------------------------------------------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* 锚点跳转后标题不贴视口顶边（页头会盖住顶部一条，故按页头高度让开）。
+   --anchor-gap 是「标题距页头下沿留多少」：桌面 24px，窄屏还要让开折叠条，56px。
+   目录高亮脚本读同两个变量算阈值，两边不会各说各话。 */
+:root {
+    --anchor-gap: 24px;
+}
+
 .prose h1,
 .prose h2,
 .prose h3,
 .prose h4 {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: calc(var(--header-h, 88px) + var(--anchor-gap, 24px));
 }
 
 /* 暗色（hugo.toml 现为 darkmode = "light"，规则先备着） */
@@ -291,9 +309,10 @@ html.dark .toc-nav__item > a.is-current {
    --------------------------------------------------------------------------- */
 .widget-col {
     position: sticky;
-    top: 1rem;
+    /* 让开粘性页头，否则目录卡会被页头压住一截 */
+    top: calc(var(--header-h, 88px) + 1rem);
     align-self: start;
-    max-height: calc(100vh - 2rem);
+    max-height: calc(100vh - var(--header-h, 88px) - 2rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -341,11 +360,9 @@ html.dark .toc-nav__item > a.is-current {
 }
 
 @media (max-width: 899px) {
-    .prose h1,
-    .prose h2,
-    .prose h3,
-    .prose h4 {
-        scroll-margin-top: 76px;
+    :root {
+        /* 折叠条展开时占掉的高度，标题要停到它下面 */
+        --anchor-gap: 56px;
     }
 }
 

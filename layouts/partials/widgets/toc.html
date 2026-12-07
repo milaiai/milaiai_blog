@@ -4,44 +4,84 @@
 
        高亮用「滚动位置 + 标题偏移」判定（不是 IntersectionObserver）：
        IO 的 rootMargin 只覆盖顶部一条带，跳转落点在两个标题之间时一条都不亮；
-       按“最后一个已滚过视口顶部的标题”算，任何位置都有且只有一条高亮。
-       内联脚本，无外部依赖。 */ -}}
+       按“最后一个已滚过页头下沿的标题”算，任何位置都有且只有一条高亮。
+       两种卡片（侧栏 sidebar / 窄屏 inline）共用这套逻辑：同时只有一张可见，
+       故各自维护自己的 is-current 即可。内联脚本，无外部依赖。 */ -}}
 {{- if and .IsPage (eq .Kind "page") -}}
   {{- partial "toc.html" (dict "page" . "variant" "sidebar") -}}
   {{- if gt (len .Fragments.Identifiers) 1 }}
 <script>
 (function () {
-  var nav = document.querySelector('.toc-card--sidebar');
-  if (!nav) return;
-  var links = [].slice.call(nav.querySelectorAll('.toc-nav__item > a'));
-  if (!links.length) return;
+  var cards = [].slice.call(document.querySelectorAll('.toc-card'));
+  if (!cards.length) return;
 
-  var items = [];
-  links.forEach(function (a) {
-    var raw = a.getAttribute('href').slice(1), id = raw;
-    try { id = decodeURIComponent(raw); } catch (e) { /* 非法转义就用原值 */ }
-    var el = document.getElementById(id) || document.getElementById(raw);
-    if (el) items.push({ el: el, link: a });
-  });
-  if (!items.length) return;
+  /* 标题滚到「页头下沿再往下一点」以内就算当前章节。页头粘顶、窄屏还有折叠条，
+     两者都写进 CSS 变量（--header-h / --anchor-gap），阈值直接读它们，
+     保证与 scroll-margin-top 用的是同一套数——各写各的会出现「差一条」。 */
+  var TOP = 128, lastRun = 0, panels = [];
 
-  var current = null, lastRun = 0;
-  var TOP = 80; /* 标题滚到视口顶部往下 80px 以内就算“当前章节” */
-
-  function setCurrent(link) {
-    if (link === current) return;
-    if (current) current.classList.remove('is-current');
-    current = link;
-    if (current) current.classList.add('is-current');
+  function syncTop() {
+    var cs = getComputedStyle(document.documentElement);
+    var hv = parseFloat(cs.getPropertyValue('--header-h'));
+    var gap = parseFloat(cs.getPropertyValue('--anchor-gap'));
+    if (isNaN(hv)) hv = 88;
+    if (isNaN(gap)) gap = 24;
+    TOP = hv + gap + 8;
   }
 
-  function update() {
-    var best = items[0];
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].el.getBoundingClientRect().top <= TOP) best = items[i];
-      else break;
+  cards.forEach(function (card) {
+    var links = [].slice.call(card.querySelectorAll('.toc-nav__item > a'));
+    if (!links.length) return;
+
+    var items = [];
+    links.forEach(function (a) {
+      var raw = a.getAttribute('href').slice(1), id = raw;
+      try { id = decodeURIComponent(raw); } catch (e) { /* 非法转义就用原值 */ }
+      var el = document.getElementById(id) || document.getElementById(raw);
+      if (el) items.push({ el: el, link: a });
+    });
+    if (!items.length) return;
+
+    var current = null;
+    function setCurrent(link) {
+      if (link === current) return;
+      if (current) current.classList.remove('is-current');
+      current = link;
+      if (current) current.classList.add('is-current');
     }
-    setCurrent(best.link);
+
+    panels.push({
+      current: function () { return current; },
+      setCurrent: setCurrent,
+      update: function () {
+        var best = items[0];
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].el.getBoundingClientRect().top <= TOP) best = items[i];
+          else break;
+        }
+        setCurrent(best.link);
+      },
+      items: items,
+      links: links
+    });
+
+    /* 点击时立刻高亮，不必等滚动事件 */
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        setCurrent(a);
+        /* 窄屏折叠条展开时是高浮层（几百像素），不收起会盖住刚跳到的标题。
+           这里同步收起：default 的锚点跳转在本回调之后才计算，
+           届时布局已缩回一条，落点正好在页头与折叠条之下。 */
+        var box = a.closest('details');
+        if (box && box.open) box.open = false;
+      });
+    });
+  });
+
+  if (!panels.length) return;
+
+  function update() {
+    for (var i = 0; i < panels.length; i++) panels[i].update();
   }
 
   /* 时间节流而不是 requestAnimationFrame：iframe / 后台标签页里 rAF 会被节流或
@@ -53,10 +93,11 @@
     update();
   }
 
+  syncTop();
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', function () { syncTop(); onScroll(); });
   /* 图片晚到会改变布局，滚动结束后再补算几次，避免高亮停在上一节 */
-  window.addEventListener('load', update);
+  window.addEventListener('load', function () { syncTop(); update(); });
   window.addEventListener('hashchange', function () { setTimeout(update, 60); });
   update();
   setTimeout(update, 400);
@@ -66,13 +107,10 @@
      万一 scroll 事件被合成/节流吞掉，也能触发重新定位。 */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function () { update(); }, { rootMargin: '0px 0px -60% 0px' });
-    items.forEach(function (t) { io.observe(t.el); });
+    panels.forEach(function (p) {
+      p.items.forEach(function (t) { io.observe(t.el); });
+    });
   }
-
-  /* 点击时立刻高亮，不必等滚动事件 */
-  links.forEach(function (a) {
-    a.addEventListener('click', function () { setCurrent(a); });
-  });
 })();
 </script>
   {{- end -}}

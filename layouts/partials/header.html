@@ -1,4 +1,4 @@
-<div class="{{ .Site.Params.base_color }}">
+<div class="site-header {{ .Site.Params.base_color }}">
     <div class="container max-w-screen-xl mr-auto ml-auto">
         <nav class="flex items-center justify-between flex-wrap {{ .Site.Params.base_color }} p-6">
             <div class="flex items-center flex-no-shrink {{ .Site.Params.base_color }} text-white mr-6">
@@ -48,4 +48,27 @@
     hamburger.addEventListener('click', function () {
         mobileMenu.classList.toggle('active');
     });
+</script>
+
+<script>
+    /* 页头 sticky 之后，侧栏吸附线、目录折叠条、锚点跳转偏移都要减去页头高度。
+       高度并非常量（桌面 p-6 一行 / 手机折行、展开菜单后更高），故实测后写进
+       CSS 变量 --header-h，布局全部引用它，不再各自猜一个魔法数字。 */
+    (function () {
+        var header = document.querySelector('.site-header');
+        if (!header) return;
+        function sync() {
+            document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+        }
+        sync();
+        window.addEventListener('resize', sync);
+        window.addEventListener('load', sync);
+        /* 手机端展开/收起菜单会改变高度，resize 不会触发 */
+        var btn = document.getElementById('hamburgerbtn');
+        if (btn) {
+            btn.addEventListener('click', function () {
+                setTimeout(sync, 50);
+            });
+        }
+    })();
 </script>
