@@ -31,28 +31,44 @@ CATEGORIES=(
 )
 
 if [ $# -lt 1 ]; then
-    echo "Usage: $0 <slug-or-path>" >&2
+    echo "用法：make new <slug>" >&2
+    echo "      make new ARGS=<slug>" >&2
+    echo "      bash scripts/new-post.sh <slug>" >&2
+    echo "示例：make new visual-jev     →  content/post/visual-jev/index.md" >&2
     exit 1
 fi
 
 INPUT="$1"
+# Hugo 0.170 起，`hugo new` 的路径必须落到一个**文件名**（.md）上，
+# 传目录（post/foo）会直接报 "failed to resolve ... to an archetype template"，
+# 且不会创建任何东西。统一写成 post/<slug>/index.md，正好也是本站的 page bundle 形态。
+create_post() {
+    local slug="$1"
+    local target="$2"
+    echo "[new-post] Creating $target via archetype"
+    if ! out="$(hugo new --kind post "post/${slug%/}/index.md" 2>&1)"; then
+        printf '%s\n' "$out" | grep -v '^WARN' >&2 || true
+        echo "[new-post] ERROR: hugo new 失败（见上）" >&2
+        exit 1
+    fi
+    printf '%s\n' "$out" | grep -v '^WARN' || true
+}
+
 case "$INPUT" in
     */index.md) POST_PATH="$INPUT" ;;
     content/post/*)
         mkdir -p "$INPUT"
         POST_PATH="${INPUT%/}/index.md"
         if [ ! -f "$POST_PATH" ]; then
-            SLUG_PART="$(echo "$INPUT" | sed 's|^content/post/||')"
-            echo "[new-post] Creating $POST_PATH via archetype"
-            hugo new --kind post "post/$SLUG_PART" >/dev/null
+            SLUG_PART="$(echo "$INPUT" | sed 's|^content/post/||; s|/+$||')"
+            create_post "$SLUG_PART" "$POST_PATH"
         fi
         ;;
     *)
         SLUG_PART="$INPUT"
         POST_PATH="content/post/$SLUG_PART/index.md"
         if [ ! -f "$POST_PATH" ]; then
-            echo "[new-post] Creating $POST_PATH via archetype"
-            hugo new --kind post "post/$SLUG_PART" >/dev/null
+            create_post "$SLUG_PART" "$POST_PATH"
         fi
         ;;
 esac

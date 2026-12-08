@@ -57,6 +57,27 @@ bash scripts/build.sh public_v2  # 构建到指定目录
 产物 `public/` 由 nginx 直接托管，配置见 `deploy/nginx/milaiai.conf`，
 上线步骤见 `deploy/README.md`。
 
+## 新建文章
+
+```sh
+make new visual-jev            # 位置参数写法（推荐）
+make new ARGS=visual-jev       # 等价的旧写法
+```
+
+会创建 page bundle `content/post/<slug>/index.md`（`draft = true`），并试着从标题/正文
+自动提取 tags（限 20 个预设标签）、categories（9 个预设分类）与缩略图；正文还没写时
+自然提不出来，**写完正文再跑一次同一条命令即可重新打标签**（不会覆盖已有的 title/date，
+也不会覆盖非默认的 image）。
+
+两个坑（2026-12-08 修）：
+
+- **Hugo 0.170 的 `hugo new` 路径必须落到文件名**，传目录（`post/foo`）会报
+  `failed to resolve "post/foo" to an archetype template` 且什么都不创建。脚本里已固定写成
+  `post/<slug>/index.md`。
+- **Makefile 的配方里不能写中文**：Windows 版 make 按 ANSI 代码页把配方文本交给 shell，
+  中文会变乱码并把引号弄坏（实测 `unexpected EOF while looking for matching '"'`）。
+  提示语一律放在脚本文件里。
+
 ## Scripts
 
 | 脚本 | 作用 |
@@ -65,7 +86,7 @@ bash scripts/build.sh public_v2  # 构建到指定目录
 | `scripts/check-nginx-conf.sh` | 用本地 nginx 对 `deploy/nginx/milaiai.conf` 做语法自检（`nginx -t`） |
 | `scripts/smoke-test-nginx.sh` | 真起一个 nginx 托管构建产物，实测 Cache-Control 等响应头 |
 | `scripts/localize-images.py` | 把 content 里引用的境外图片下载到 `static/img/ext/` 并改写引用；同时生成 `data/imgdims.yaml` |
-| `scripts/new-post.sh` | 新建文章并自动打标签/分类/缩略图 |
+| `scripts/new-post.sh` | 新建文章并自动打标签/分类/缩略图（`make new <slug>`；对已存在的文章再跑一次＝重新打标签） |
 | `scripts/upload.py` | 发布：MD5 增量上传产物到站点 `public/`（`make upload` 调用） |
 | `scripts/help.sh` | `make help` 的实现（从 Makefile 的 `## 目标: 说明` 注释生成） |
 

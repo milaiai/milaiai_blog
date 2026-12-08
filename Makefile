@@ -54,6 +54,20 @@ PYTHON ?= python3
 # 默认发布：本机编译产物 → 增量上传（MD5 比对；默认不删远端多余文件，--delete 才镜像）
 UPLOAD_CMD = REMOTE="$(REMOTE)" SITE_PATH="$(SITE_PATH)" PUBLIC_DIR="$(BUILD_DIR)/public" $(PYTHON) scripts/upload.py
 
+# 新建文章的 slug：两种写法都支持
+#   make new visual-jev      （位置参数，最顺手）
+#   make new ARGS=visual-jev （老写法，继续可用）
+# make 会把命令里多出来的词当成"目标"，所以得给它一条空规则，否则报
+# "No rule to make target"。已存在的目标名不参与（避免 make new clean 之类覆盖真规则）。
+KNOWN_TARGETS := help build release preview upload upload-check new clean
+NEW_SLUG := $(if $(ARGS),$(ARGS),$(word 2,$(MAKECMDGOALS)))
+ifneq ($(NEW_SLUG),)
+  ifeq ($(filter $(NEW_SLUG),$(KNOWN_TARGETS)),)
+$(NEW_SLUG):
+	@:
+  endif
+endif
+
 .PHONY: help build release preview upload upload-check new clean
 
 ## build: 本地编译（baseURL=localhost，产物 public/，本机直接看）
@@ -77,9 +91,11 @@ upload: release
 upload-check: release
 	@$(UPLOAD_CMD) --dry-run
 
-## new: 新建文章（make new ARGS=<slug>，自动打标签/分类/缩略图）
+## new: 新建文章（make new <slug>，自动打标签/分类/缩略图）
+# 不要在这条配方里写中文：Windows 版 make 按 ANSI 代码页把配方交给 shell，
+# 中文会变乱码并把引号弄坏（实测报 unexpected EOF）。提示语放在脚本里。
 new:
-	@$(SHELL) scripts/new-post.sh $(ARGS)
+	@$(SHELL) scripts/new-post.sh $(NEW_SLUG)
 
 ## clean: 清理构建产物（BUILD_DIR + 项目内历史残留 public/ public_test/ resources/）
 clean:
