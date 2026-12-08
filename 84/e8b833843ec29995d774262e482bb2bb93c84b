@@ -1,0 +1,20 @@
+Makefile
+  h_82c9a99474d4e0 57-70,94-96,98
+README.md
+  h_82c9a99474d4e0 60-80,89
+archetypes/post.md
+  h_82c9a99474d4e0 17
+scripts/new-post.sh
+  h_82c9a99474d4e0 34-37,42-56,63-64,71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "84e8b833843ec29995d774262e482bb2bb93c84b",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
