@@ -1,0 +1,14 @@
+scripts/upload.py
+  h_82c9a99474d4e0 113-131,135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "e79b0f5efd8634f1e633471e4a4f73b9ce11fac5",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
