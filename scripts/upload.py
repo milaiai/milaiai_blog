@@ -110,13 +110,29 @@ def remote_manifest(remote_dir):
     return manifest
 
 
+def ensure_dirs(remote_dir, dirs, batch=20):
+    """分批 mkdir。
+
+    所有目录拼成一条 ssh 命令会超长（本站 221 个目录 → 近 1.4 万字符），
+    Windows OpenSSH 把它传过去时会被截断，且截断点常常落在某个引号中间，
+    远端 bash 于是报 `unexpected EOF while looking for matching `''`——
+    这个报错完全不提"命令太长"，极易误判成文件名有怪字符。按 20 个一批，
+    单条命令约 1～2 KB，留足余量。
+    """
+    dirs = sorted(dirs)
+    for i in range(0, len(dirs), batch):
+        part = dirs[i:i + batch]
+        mk = "mkdir -p " + " ".join("'%s/%s'" % (remote_dir, d) for d in part)
+        r = run_retry(["ssh", REMOTE, mk])
+        if r.returncode != 0:
+            sys.exit("❌ 创建远端目录失败（第 %d 批，共 %d 个目录）：\n%s"
+                     % (i // batch + 1, len(dirs), r.stderr.decode(errors="replace")))
+
+
 def upload_files(local_root, remote_dir, paths):
     dirs = sorted({os.path.dirname(p) for p in paths if os.path.dirname(p)})
     if dirs:
-        mk = "mkdir -p " + " ".join("'%s/%s'" % (remote_dir, d) for d in dirs)
-        r = run_retry(["ssh", REMOTE, mk])
-        if r.returncode != 0:
-            sys.exit("❌ 创建远端目录失败：\n" + r.stderr.decode(errors="replace"))
+        ensure_dirs(remote_dir, dirs)
 
     lines = [
         'put "%s" "%s/%s"' % (os.path.join(local_root, p).replace(os.sep, "/"), remote_dir, p)
