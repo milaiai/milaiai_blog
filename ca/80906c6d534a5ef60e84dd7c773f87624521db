@@ -1,0 +1,25 @@
+content/post/HUD/index.md
+  s_89ebca2646f3f7::t_b152c1aa92a645 1-200,202-497
+  s_89ebca2646f3f7::t_7acad7e2748e58 201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "ca80906c6d534a5ef60e84dd7c773f87624521db",
+  "prompts": {},
+  "humans": {
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_89ebca2646f3f7": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "3a3fa5f4-088e-485e-831b-31dab6a45b78",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
