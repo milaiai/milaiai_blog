@@ -1,0 +1,18 @@
+{{- /*
+  img-dims.html — 查询站内图片的真实像素尺寸。
+  用法：{{ $d := partial "img-dims.html" "/img/ext/foo.jpg" }}
+  返回：{ "w": 1920, "h": 1080 }；查不到时 w=h=0。
+  数据来源：data/imgdims.yaml（由 scripts/localize-images.py 生成）。
+*/ -}}
+{{- $path := . -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if hasPrefix $path "/" -}}
+  {{- with site.Data.imgdims -}}
+    {{- with index . $path -}}
+      {{- $w = .w -}}
+      {{- $h = .h -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "w" $w "h" $h) -}}

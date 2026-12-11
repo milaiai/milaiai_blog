@@ -3,7 +3,7 @@ author = "Yubao"
 title = "Docker Proxy Setting"
 date = "2024-01-10"
 description = "Docker Proxy Setting"
-image =  "https://www.runoob.com/wp-content/uploads/2016/05/0_Uw0RmvCbgHBkZfi1.png"
+image =  "/img/ext/0_Uw0RmvCbgHBkZfi1.png"
 tags = [
 "Docker",
 ]

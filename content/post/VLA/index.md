@@ -11,7 +11,7 @@ tags = [
 categories = [
     "Robotics",
 ]
-image = "https://ai.access-company.com/wp-content/uploads/2025/04/Vision-Language-Action.png"
+image = "/img/ext/Vision-Language-Action.png"
 +++
 
 # Introduction

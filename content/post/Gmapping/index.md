@@ -6,7 +6,7 @@ author = "Yubao"
 title = "GMAPPING"
 date = "2025-03-10"
 description = "GMAPPING"
-image = "https://vstoneofficial.github.io/lightrover_webdoc/img/gmapping_1.png"
+image = "/img/ext/gmapping_1.png"
 tags = [
     "SLAM",
 ]

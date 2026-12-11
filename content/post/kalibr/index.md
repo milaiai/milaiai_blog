@@ -11,7 +11,7 @@ tags = [
 categories = [
     "SLAM",
 ]
-image = "https://miro.medium.com/v2/resize:fit:640/format:webp/1*omcQAER9HC4j3okaAcuzEQ.png"
+image = "/img/ext/1-omcQAER9HC4j3okaAcuzEQ.png"
 +++
 
 # Calibration

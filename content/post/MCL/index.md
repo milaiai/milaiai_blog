@@ -10,7 +10,7 @@ tags = [
 categories = [
     "SLAM",
 ]
-image = "https://pic4.zhimg.com/v2-c397a9f9a01b4a68eb99f48a1c1c00f9_1440w.jpg"
+image = "/img/ext/v2-c397a9f9a01b4a68eb99f48a1c1c00f9_1440w.jpg"
 +++
 
 # Introduction

@@ -10,7 +10,7 @@ tags = [
     "Computer Vision",
     "Deep Learning",
 ]
-image = "https://framerusercontent.com/images/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpeg"
+image = "/img/ext/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpg"
 +++
 
 # Introduction

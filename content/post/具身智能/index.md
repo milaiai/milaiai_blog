@@ -10,7 +10,7 @@ tags = [
 categories = [
     "AI",
 ]
-image = "https://assets.st-note.com/production/uploads/images/179529232/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png?width=1200"
+image = "/img/ext/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png"
 +++
 
 # Introduction

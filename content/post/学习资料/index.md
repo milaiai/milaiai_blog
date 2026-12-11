@@ -10,7 +10,7 @@ categories = [
     "Study",
 ]
 draft = true
-image = "https://img-blog.csdnimg.cn/direct/80dfd54ec491457faa956c46afad1163.png#pic_center"
+image = "/img/ext/80dfd54ec491457faa956c46afad1163.png"
 archives = ["2026/01"]
 +++
 

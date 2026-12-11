@@ -1,0 +1,584 @@
+{
+  "https://pica.zhimg.com/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg",
+    "bytes": 19255,
+    "local": "/img/ext/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg"
+  },
+  "https://alistgo.com/logo.svg": {
+    "ok": true,
+    "path": "static/img/ext/logo.svg",
+    "bytes": 2676,
+    "local": "/img/ext/logo.svg"
+  },
+  "https://pic4.zhimg.com/80/v2-76c6e06d688756944ccba4a85236dd7b_720w.webp": {
+    "ok": true,
+    "path": "static/img/ext/v2-76c6e06d688756944ccba4a85236dd7b_720w.webp",
+    "bytes": 15932,
+    "local": "/img/ext/v2-76c6e06d688756944ccba4a85236dd7b_720w.webp"
+  },
+  "https://bucket-image.inkmaginecms.com/version/desktop/cabinet/files/consoles/1/teams/1/2022/10/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png": {
+    "ok": true,
+    "path": "static/img/ext/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png",
+    "bytes": 5174,
+    "local": "/img/ext/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png"
+  },
+  "https://lixiaogang03.github.io/images/network/socket_model.jpg": {
+    "ok": true,
+    "path": "static/img/ext/socket_model.jpg",
+    "bytes": 29247,
+    "local": "/img/ext/socket_model.jpg"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/blob/master/figs/world.png?raw=true": {
+    "ok": true,
+    "path": "static/img/ext/world.png",
+    "bytes": 4384,
+    "local": "/img/ext/world.png"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/39cbbb13e890b9dd0eecb09b5d4ec28f25aff61c/figs/sensor_experiment.jpg": {
+    "ok": true,
+    "path": "static/img/ext/sensor_experiment.jpg",
+    "bytes": 1593943,
+    "local": "/img/ext/sensor_experiment.jpg"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/39cbbb13e890b9dd0eecb09b5d4ec28f25aff61c/figs/sensor_200_histgram.png": {
+    "ok": true,
+    "path": "static/img/ext/sensor_200_histgram.png",
+    "bytes": 10410,
+    "local": "/img/ext/sensor_200_histgram.png"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/39cbbb13e890b9dd0eecb09b5d4ec28f25aff61c/figs/gauss_200.png": {
+    "ok": true,
+    "path": "static/img/ext/gauss_200.png",
+    "bytes": 15821,
+    "local": "/img/ext/gauss_200.png"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/39cbbb13e890b9dd0eecb09b5d4ec28f25aff61c/figs/cdf.png": {
+    "ok": true,
+    "path": "static/img/ext/cdf.png",
+    "bytes": 7419,
+    "local": "/img/ext/cdf.png"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/master/figs/robot_vels.jpg": {
+    "ok": true,
+    "path": "static/img/ext/robot_vels.jpg",
+    "bytes": 425559,
+    "local": "/img/ext/robot_vels.jpg"
+  },
+  "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot-pose-draw.png": {
+    "ok": true,
+    "path": "static/img/ext/robot-pose-draw.png",
+    "bytes": 5999,
+    "local": "/img/ext/robot-pose-draw.png"
+  },
+  "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot_world_animation.gif": {
+    "ok": true,
+    "path": "static/img/ext/robot_world_animation.gif",
+    "bytes": 38705,
+    "local": "/img/ext/robot_world_animation.gif"
+  },
+  "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot_moving_demo_ch_3_2_4.gif": {
+    "ok": true,
+    "path": "static/img/ext/robot_moving_demo_ch_3_2_4.gif",
+    "bytes": 23974,
+    "local": "/img/ext/robot_moving_demo_ch_3_2_4.gif"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/master/old_version/figs/robot_motion1.png": {
+    "ok": true,
+    "path": "static/img/ext/robot_motion1.png",
+    "bytes": 11088,
+    "local": "/img/ext/robot_motion1.png"
+  },
+  "https://github.com/ryuichiueda/LNPR_SLIDES/raw/master/old_version/figs/robot_motion2.png": {
+    "ok": true,
+    "path": "static/img/ext/robot_motion2.png",
+    "bytes": 15459,
+    "local": "/img/ext/robot_motion2.png"
+  },
+  "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/robot_agent_demo.gif": {
+    "ok": true,
+    "path": "static/img/ext/robot_agent_demo.gif",
+    "bytes": 57783,
+    "local": "/img/ext/robot_agent_demo.gif"
+  },
+  "https://raw.githubusercontent.com/yubaoliu/assets/image/landmark_obs.jpg": {
+    "ok": true,
+    "path": "static/img/ext/landmark_obs.jpg",
+    "bytes": 199340,
+    "local": "/img/ext/landmark_obs.jpg"
+  },
+  "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/ch3_3_1_landmark.gif": {
+    "ok": true,
+    "path": "static/img/ext/ch3_3_1_landmark.gif",
+    "bytes": 71410,
+    "local": "/img/ext/ch3_3_1_landmark.gif"
+  },
+  "https://github.com/openai/CLIP/blob/main/CLIP.png": {
+    "ok": true,
+    "path": "static/img/ext/CLIP.png",
+    "bytes": 814475,
+    "local": "/img/ext/CLIP.png"
+  },
+  "https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo192.png": {
+    "ok": true,
+    "path": "static/img/ext/logo192.png",
+    "bytes": 6938,
+    "local": "/img/ext/logo192.png"
+  },
+  "https://colmap.github.io/_images/incremental-sfm.png": {
+    "ok": true,
+    "path": "static/img/ext/incremental-sfm.png",
+    "bytes": 132694,
+    "local": "/img/ext/incremental-sfm.png"
+  },
+  "https://demuc.de/colmap/sparse-reconstruction.png": {
+    "ok": true,
+    "path": "static/img/ext/sparse-reconstruction.png",
+    "bytes": 1080167,
+    "local": "/img/ext/sparse-reconstruction.png"
+  },
+  "https://framerusercontent.com/images/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpeg": {
+    "ok": true,
+    "path": "static/img/ext/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpg",
+    "bytes": 40550,
+    "local": "/img/ext/CyT6g2GBN9rfNv0o4wOhSPTlwm4.jpg"
+  },
+  "https://linuxconfig.org/images/nvidia-check-version-application.png": {
+    "ok": true,
+    "path": "static/img/ext/nvidia-check-version-application.png",
+    "bytes": 25863,
+    "local": "/img/ext/nvidia-check-version-application.png"
+  },
+  "https://miro.medium.com/v2/resize:fit:640/format:webp/1*Z_vXwV0SPudOAdlZnoAkWA.png": {
+    "ok": true,
+    "path": "static/img/ext/1-Z_vXwV0SPudOAdlZnoAkWA.png",
+    "bytes": 4522,
+    "local": "/img/ext/1-Z_vXwV0SPudOAdlZnoAkWA.png"
+  },
+  "https://images.ctfassets.net/kftzwdyauwt9/ed21faee-ce44-4d91-f5cc39941d47/bdd3983530857e93d205304e219e2d95/dall-e.jpg?w=1920&q=90&fm=webp": {
+    "ok": true,
+    "path": "static/img/ext/dall-e.jpg",
+    "bytes": 373198,
+    "local": "/img/ext/dall-e.jpg"
+  },
+  "https://images2015.cnblogs.com/blog/1138886/201707/1138886-20170710084910790-282363281.png": {
+    "ok": true,
+    "path": "static/img/ext/1138886-20170710084910790-282363281.png",
+    "bytes": 92066,
+    "local": "/img/ext/1138886-20170710084910790-282363281.png"
+  },
+  "https://images2015.cnblogs.com/blog/1138886/201707/1138886-20170710084822134-1987733953.png": {
+    "ok": true,
+    "path": "static/img/ext/1138886-20170710084822134-1987733953.png",
+    "bytes": 243762,
+    "local": "/img/ext/1138886-20170710084822134-1987733953.png"
+  },
+  "https://img-blog.csdn.net/20180601093244844?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2x3eDMwOTAyNTE2Nw==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70": {
+    "ok": true,
+    "path": "static/img/ext/20180601093244844.png",
+    "bytes": 50849,
+    "local": "/img/ext/20180601093244844.png"
+  },
+  "http://doriangalvez.com/images/bowchart.png": {
+    "ok": true,
+    "path": "static/img/ext/bowchart.png",
+    "bytes": 9526,
+    "local": "/img/ext/bowchart.png"
+  },
+  "https://d1m75rqqgidzqn.cloudfront.net/wp-data/2020/08/21180434/into-to-nn-infograph2.jpg": {
+    "ok": true,
+    "path": "static/img/ext/into-to-nn-infograph2.jpg",
+    "bytes": 5762,
+    "local": "/img/ext/into-to-nn-infograph2.jpg"
+  },
+  "https://raw.githubusercontent.com/yubaoliu/assets/image/image-20200322174612016.png": {
+    "ok": true,
+    "path": "static/img/ext/image-20200322174612016.png",
+    "bytes": 7871,
+    "local": "/img/ext/image-20200322174612016.png"
+  },
+  "https://raw.githubusercontent.com/yubaoliu/assets/image/image-20200323231257374.png": {
+    "ok": true,
+    "path": "static/img/ext/image-20200323231257374.png",
+    "bytes": 13333,
+    "local": "/img/ext/image-20200323231257374.png"
+  },
+  "https://d1m75rqqgidzqn.cloudfront.net/wp-data/2020/08/21180750/2-1.png": {
+    "ok": true,
+    "path": "static/img/ext/2-1.png",
+    "bytes": 3482,
+    "local": "/img/ext/2-1.png"
+  },
+  "https://raw.githubusercontent.com/yubaoliu/assets/image/image-20200323231159016.png": {
+    "ok": true,
+    "path": "static/img/ext/image-20200323231159016.png",
+    "bytes": 11503,
+    "local": "/img/ext/image-20200323231159016.png"
+  },
+  "https://www.runoob.com/wp-content/uploads/2016/05/0_Uw0RmvCbgHBkZfi1.png": {
+    "ok": true,
+    "path": "static/img/ext/0_Uw0RmvCbgHBkZfi1.png",
+    "bytes": 104416,
+    "local": "/img/ext/0_Uw0RmvCbgHBkZfi1.png"
+  },
+  "https://cdn.lantronix.com/wp-content/uploads/img/Open-Q-865-dev-kit-AI-logo.jpg": {
+    "ok": true,
+    "path": "static/img/ext/Open-Q-865-dev-kit-AI-logo.jpg",
+    "bytes": 314658,
+    "local": "/img/ext/Open-Q-865-dev-kit-AI-logo.jpg"
+  },
+  "https://wirelesspi.com/wp-content/uploads/2024/05/figure-kalman-filter-algorithm-matrix.png": {
+    "ok": true,
+    "path": "static/img/ext/figure-kalman-filter-algorithm-matrix.png",
+    "bytes": 36412,
+    "local": "/img/ext/figure-kalman-filter-algorithm-matrix.png"
+  },
+  "https://github.com/TUMFTM/EthicalTrajectoryPlanning/raw/master/readme/overview.png": {
+    "ok": true,
+    "path": "static/img/ext/overview.png",
+    "bytes": 68167,
+    "local": "/img/ext/overview.png"
+  },
+  "https://github.com/MajidMoghadam2006/RL-frenet-trajectory-planning-in-CARLA/blob/master/case_1_agile_2d.gif": {
+    "ok": true,
+    "path": "static/img/ext/case_1_agile_2d.gif",
+    "bytes": 163075,
+    "local": "/img/ext/case_1_agile_2d.gif"
+  },
+  "https://pic3.zhimg.com/v2-a00eededd72d4ff85e100d27a647a804_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-a00eededd72d4ff85e100d27a647a804_1440w.jpg",
+    "bytes": 35889,
+    "local": "/img/ext/v2-a00eededd72d4ff85e100d27a647a804_1440w.jpg"
+  },
+  "https://pic4.zhimg.com/v2-54334a55337320b290ef84809acc0081_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-54334a55337320b290ef84809acc0081_1440w.jpg",
+    "bytes": 66453,
+    "local": "/img/ext/v2-54334a55337320b290ef84809acc0081_1440w.jpg"
+  },
+  "https://pic4.zhimg.com/v2-43de5710ed8810c7a40a212013c3231f_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-43de5710ed8810c7a40a212013c3231f_1440w.jpg",
+    "bytes": 63457,
+    "local": "/img/ext/v2-43de5710ed8810c7a40a212013c3231f_1440w.jpg"
+  },
+  "https://vstoneofficial.github.io/lightrover_webdoc/img/gmapping_1.png": {
+    "ok": true,
+    "path": "static/img/ext/gmapping_1.png",
+    "bytes": 181065,
+    "local": "/img/ext/gmapping_1.png"
+  },
+  "https://dist.neo4j.com/wp-content/uploads/20241204071517/graph-data-visualization-query-tool.png": {
+    "ok": true,
+    "path": "static/img/ext/graph-data-visualization-query-tool.png",
+    "bytes": 806438,
+    "local": "/img/ext/graph-data-visualization-query-tool.png"
+  },
+  "https://pic1.zhimg.com/v2-34824d7d3d54a2070d77d3e38a4d8138_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-34824d7d3d54a2070d77d3e38a4d8138_1440w.jpg",
+    "bytes": 46001,
+    "local": "/img/ext/v2-34824d7d3d54a2070d77d3e38a4d8138_1440w.jpg"
+  },
+  "https://miro.medium.com/v2/resize:fit:640/format:webp/1*omcQAER9HC4j3okaAcuzEQ.png": {
+    "ok": true,
+    "path": "static/img/ext/1-omcQAER9HC4j3okaAcuzEQ.png",
+    "bytes": 21306,
+    "local": "/img/ext/1-omcQAER9HC4j3okaAcuzEQ.png"
+  },
+  "https://i-blog.csdnimg.cn/blog_migrate/408abfe7488f158440f991fb86cc7488.png": {
+    "ok": true,
+    "path": "static/img/ext/408abfe7488f158440f991fb86cc7488.png",
+    "bytes": 6278635,
+    "local": "/img/ext/408abfe7488f158440f991fb86cc7488.png"
+  },
+  "https://python.langchain.com/v0.2/assets/images/rag_landscape-627f1d0fd46b92bc2db0af8f99ec3724.png": {
+    "ok": true,
+    "path": "static/img/ext/rag_landscape-627f1d0fd46b92bc2db0af8f99ec3724.png",
+    "bytes": 615923,
+    "local": "/img/ext/rag_landscape-627f1d0fd46b92bc2db0af8f99ec3724.png"
+  },
+  "https://miro.medium.com/v2/resize:fit:720/format:webp/1*1L5F1Vd-lEeUQItztlbkhw.png": {
+    "ok": true,
+    "path": "static/img/ext/1-1L5F1Vd-lEeUQItztlbkhw.png",
+    "bytes": 22854,
+    "local": "/img/ext/1-1L5F1Vd-lEeUQItztlbkhw.png"
+  },
+  "https://github.com/Deephome/Awesome-LiDAR-Camera-Calibration/raw/main/projection.png": {
+    "ok": true,
+    "path": "static/img/ext/projection.png",
+    "bytes": 329250,
+    "local": "/img/ext/projection.png"
+  },
+  "https://pica.zhimg.com/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg",
+    "bytes": 64251,
+    "local": "/img/ext/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/cbc185e90569437c9216ea06df6e91244df1972b.svg": {
+    "ok": true,
+    "path": "static/img/ext/cbc185e90569437c9216ea06df6e91244df1972b.svg",
+    "bytes": 17117,
+    "local": "/img/ext/cbc185e90569437c9216ea06df6e91244df1972b.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/8025b1c01b73e7f373fa438c15743c5391e2f28f.svg": {
+    "ok": true,
+    "path": "static/img/ext/8025b1c01b73e7f373fa438c15743c5391e2f28f.svg",
+    "bytes": 10053,
+    "local": "/img/ext/8025b1c01b73e7f373fa438c15743c5391e2f28f.svg"
+  },
+  "https://pic4.zhimg.com/v2-c397a9f9a01b4a68eb99f48a1c1c00f9_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-c397a9f9a01b4a68eb99f48a1c1c00f9_1440w.jpg",
+    "bytes": 41839,
+    "local": "/img/ext/v2-c397a9f9a01b4a68eb99f48a1c1c00f9_1440w.jpg"
+  },
+  "https://pic1.zhimg.com/v2-903f7cfa78990dfed0168d2881d02904_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-903f7cfa78990dfed0168d2881d02904_1440w.jpg",
+    "bytes": 50411,
+    "local": "/img/ext/v2-903f7cfa78990dfed0168d2881d02904_1440w.jpg"
+  },
+  "https://zyddora.github.io/img/in-post/neon_reg.jpg": {
+    "ok": true,
+    "path": "static/img/ext/neon_reg.jpg",
+    "bytes": 22778,
+    "local": "/img/ext/neon_reg.jpg"
+  },
+  "https://github.com/bmild/nerf/raw/master/imgs/pipeline.jpg": {
+    "ok": true,
+    "path": "static/img/ext/pipeline.jpg",
+    "bytes": 350277,
+    "local": "/img/ext/pipeline.jpg"
+  },
+  "https://cdn.prod.website-files.com/65f7f0027cb1900111ab2e6f/682de2c0c0499dfde75dbf35_Blogartikel-Bilder-2025_IT-Network_1580x970px%20(1).webp": {
+    "ok": true,
+    "path": "static/img/ext/682de2c0c0499dfde75dbf35_Blogartikel-Bilder-2025_IT-Network_1580x970px-20-1-.webp",
+    "bytes": 22820,
+    "local": "/img/ext/682de2c0c0499dfde75dbf35_Blogartikel-Bilder-2025_IT-Network_1580x970px-20-1-.webp"
+  },
+  "https://blog.tinned-software.net/wp-content/uploads/linux_penguin_NFS.png": {
+    "ok": true,
+    "path": "static/img/ext/linux_penguin_NFS.png",
+    "bytes": 30071,
+    "local": "/img/ext/linux_penguin_NFS.png"
+  },
+  "https://d29g4g2dyqv443.cloudfront.net/sites/default/files/akamai/embedded/images/jetsonNano/nvidia-jetson-nano-module-standing-2c50-d.jpg": {
+    "ok": true,
+    "path": "static/img/ext/nvidia-jetson-nano-module-standing-2c50-d.jpg",
+    "bytes": 98129,
+    "local": "/img/ext/nvidia-jetson-nano-module-standing-2c50-d.jpg"
+  },
+  "https://api.ibos.cn/v4/weapparticle/accesswximg?aid=80060&url=aHR0cHM6Ly9tbWJpei5xcGljLmNuL3N6X21tYml6X3BuZy9wT0NnR2pqRzFRbHY1eUV1T2h4c1NTaWE1aWNFUGN4SGJ5a2FBZldUcWljMWdBUEU2YWVUampuTVZjS1ZsVTdmc25sVWpnaWNvQnVrdEx2aWFkS1ZwZGZqWkh3LzY0MD93eF9mbXQ9cG5nJmFtcA==;from=appmsg": {
+    "ok": true,
+    "path": "static/img/ext/accesswximg.png",
+    "bytes": 331684,
+    "local": "/img/ext/accesswximg.png"
+  },
+  "https://reffect.co.jp/wp-content/uploads/2024/11/ollama-1024x550.png": {
+    "ok": true,
+    "path": "static/img/ext/ollama-1024x550.png",
+    "bytes": 13872,
+    "local": "/img/ext/ollama-1024x550.png"
+  },
+  "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/raw/main/assets/i1.jpg": {
+    "ok": true,
+    "path": "static/img/ext/i1.jpg",
+    "bytes": 274456,
+    "local": "/img/ext/i1.jpg"
+  },
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBT5lg4ZWoAbqaMXCipGynTr9VnXGJdtxZjQ&s": {
+    "ok": true,
+    "path": "static/img/ext/images.jpg",
+    "bytes": 8909,
+    "local": "/img/ext/images.jpg"
+  },
+  "https://pica.zhimg.com/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg": {
+    "ok": true,
+    "path": "static/img/ext/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg",
+    "bytes": 38335,
+    "local": "/img/ext/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg"
+  },
+  "https://nyu-cds.github.io/python-gpu/fig/02-threadmapping.png": {
+    "ok": true,
+    "path": "static/img/ext/02-threadmapping.png",
+    "bytes": 114207,
+    "local": "/img/ext/02-threadmapping.png"
+  },
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR08xYRpN-yo-MgTEYR_j-6-aZP1pC6dy4cww&s": {
+    "ok": true,
+    "path": "static/img/ext/images.jpg",
+    "bytes": 6396,
+    "local": "/img/ext/images.jpg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/rl_algorithms_9_15.svg": {
+    "ok": true,
+    "path": "static/img/ext/rl_algorithms_9_15.svg",
+    "bytes": 31498,
+    "local": "/img/ext/rl_algorithms_9_15.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/rl_diagram_transparent_bg.png": {
+    "ok": true,
+    "path": "static/img/ext/rl_diagram_transparent_bg.png",
+    "bytes": 8106,
+    "local": "/img/ext/rl_diagram_transparent_bg.png"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/96ac51b9afe79581e48f2f3f0ad3faa0f4402cc7.svg": {
+    "ok": true,
+    "path": "static/img/ext/96ac51b9afe79581e48f2f3f0ad3faa0f4402cc7.svg",
+    "bytes": 1403,
+    "local": "/img/ext/96ac51b9afe79581e48f2f3f0ad3faa0f4402cc7.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/ca2d5053d03bd8fd9f399e5afbb834202e2d2f2d.svg": {
+    "ok": true,
+    "path": "static/img/ext/ca2d5053d03bd8fd9f399e5afbb834202e2d2f2d.svg",
+    "bytes": 932,
+    "local": "/img/ext/ca2d5053d03bd8fd9f399e5afbb834202e2d2f2d.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/2c8b420444accb2f54391017f28ab21b97bab0ee.svg": {
+    "ok": true,
+    "path": "static/img/ext/2c8b420444accb2f54391017f28ab21b97bab0ee.svg",
+    "bytes": 22896,
+    "local": "/img/ext/2c8b420444accb2f54391017f28ab21b97bab0ee.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/ce5edddd490112350f4bd555d9390e0e845f754a.svg": {
+    "ok": true,
+    "path": "static/img/ext/ce5edddd490112350f4bd555d9390e0e845f754a.svg",
+    "bytes": 1066,
+    "local": "/img/ext/ce5edddd490112350f4bd555d9390e0e845f754a.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/cd870494ffa26602c4ede5257356d572045ebb9e.svg": {
+    "ok": true,
+    "path": "static/img/ext/cd870494ffa26602c4ede5257356d572045ebb9e.svg",
+    "bytes": 4357,
+    "local": "/img/ext/cd870494ffa26602c4ede5257356d572045ebb9e.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/d5f6af878d6a1071f29a9dda286b52ef53ece0e3.svg": {
+    "ok": true,
+    "path": "static/img/ext/d5f6af878d6a1071f29a9dda286b52ef53ece0e3.svg",
+    "bytes": 7913,
+    "local": "/img/ext/d5f6af878d6a1071f29a9dda286b52ef53ece0e3.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/c2d6738c058406ade40dcf870311db157ed80e0f.svg": {
+    "ok": true,
+    "path": "static/img/ext/c2d6738c058406ade40dcf870311db157ed80e0f.svg",
+    "bytes": 3794,
+    "local": "/img/ext/c2d6738c058406ade40dcf870311db157ed80e0f.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/3ef66d94ee26cfa69015915dbd112ea78fb5e7ba.svg": {
+    "ok": true,
+    "path": "static/img/ext/3ef66d94ee26cfa69015915dbd112ea78fb5e7ba.svg",
+    "bytes": 26132,
+    "local": "/img/ext/3ef66d94ee26cfa69015915dbd112ea78fb5e7ba.svg"
+  },
+  "https://spinningup.openai.com/en/latest/_images/math/b5e135d2ae389147267372abc1c5b20e644ec881.svg": {
+    "ok": true,
+    "path": "static/img/ext/b5e135d2ae389147267372abc1c5b20e644ec881.svg",
+    "bytes": 54357,
+    "local": "/img/ext/b5e135d2ae389147267372abc1c5b20e644ec881.svg"
+  },
+  "https://github.com/YutaroOgawa/Deep-Reinforcement-Learning-Book/raw/master/movies/2_2_maze_random.gif": {
+    "ok": true,
+    "path": "static/img/ext/2_2_maze_random.gif",
+    "bytes": 32897,
+    "local": "/img/ext/2_2_maze_random.gif"
+  },
+  "https://github.com/MetaSLAM/.github/raw/main/profile/img/frame.png": {
+    "ok": true,
+    "path": "static/img/ext/frame.png",
+    "bytes": 701938,
+    "local": "/img/ext/frame.png"
+  },
+  "https://www.macnica.co.jp/business/maas/columns/localization-and-mapping.jpg": {
+    "ok": true,
+    "path": "static/img/ext/localization-and-mapping.jpg",
+    "bytes": 86969,
+    "local": "/img/ext/localization-and-mapping.jpg"
+  },
+  "http://zjucvg.net/eval-vislam/img/chinaslam24/device_setup.png": {
+    "ok": true,
+    "path": "static/img/ext/device_setup.png",
+    "bytes": 557343,
+    "local": "/img/ext/device_setup.png"
+  },
+  "https://i0.hdslb.com/bfs/article/b730151c71f8adcb68b638bfd5f5f37e9878f798.png@1256w_952h_!web-article-pic.avif": {
+    "ok": true,
+    "path": "static/img/ext/b730151c71f8adcb68b638bfd5f5f37e9878f798.png-1256w_952h_-web-article-pic.avif",
+    "bytes": 18586,
+    "local": "/img/ext/b730151c71f8adcb68b638bfd5f5f37e9878f798.png-1256w_952h_-web-article-pic.avif"
+  },
+  "https://ai.access-company.com/wp-content/uploads/2025/04/Vision-Language-Action.png": {
+    "ok": true,
+    "path": "static/img/ext/Vision-Language-Action.png",
+    "bytes": 60711,
+    "local": "/img/ext/Vision-Language-Action.png"
+  },
+  "https://datawhalechina.github.io/thorough-pytorch/%E7%AC%AC%E4%B9%9D%E7%AB%A0/figures/pipeline.jpg": {
+    "ok": true,
+    "path": "static/img/ext/pipeline-8f7843.jpg",
+    "bytes": 51164,
+    "local": "/img/ext/pipeline-8f7843.jpg"
+  },
+  "https://assets.st-note.com/production/uploads/images/179529232/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png?width=1200": {
+    "ok": true,
+    "path": "static/img/ext/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png",
+    "bytes": 50628,
+    "local": "/img/ext/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png"
+  },
+  "https://picx.zhimg.com/70/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.avis?source=172ae18b&biz_tag=Post": {
+    "ok": true,
+    "path": "static/img/ext/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.png",
+    "bytes": 169063,
+    "local": "/img/ext/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.png"
+  },
+  "https://i-blog.csdnimg.cn/blog_migrate/0eb585fa0d153ab69c9545a7e5801366.png#pic_center": {
+    "ok": true,
+    "path": "static/img/ext/0eb585fa0d153ab69c9545a7e5801366.png",
+    "bytes": 227727,
+    "local": "/img/ext/0eb585fa0d153ab69c9545a7e5801366.png"
+  },
+  "https://i-blog.csdnimg.cn/blog_migrate/9f1bc21a2927aeadd07973816bd1d3d6.png#pic_center": {
+    "ok": true,
+    "path": "static/img/ext/9f1bc21a2927aeadd07973816bd1d3d6.png",
+    "bytes": 178612,
+    "local": "/img/ext/9f1bc21a2927aeadd07973816bd1d3d6.png"
+  },
+  "https://img-blog.csdnimg.cn/direct/80dfd54ec491457faa956c46afad1163.png#pic_center": {
+    "ok": true,
+    "path": "static/img/ext/80dfd54ec491457faa956c46afad1163.png",
+    "bytes": 732394,
+    "local": "/img/ext/80dfd54ec491457faa956c46afad1163.png"
+  },
+  "https://miro.medium.com/v2/resize:fit:720/format:webp/1*-juTNld6YAb7s6gRafTouQ.png": {
+    "ok": true,
+    "path": "static/img/ext/1--juTNld6YAb7s6gRafTouQ.png",
+    "bytes": 25532,
+    "local": "/img/ext/1--juTNld6YAb7s6gRafTouQ.png"
+  },
+  "https://espresso.codeforces.com/8be993eafecdfb87ed795da91da8626cc7b54983.png": {
+    "ok": true,
+    "path": "static/img/ext/8be993eafecdfb87ed795da91da8626cc7b54983.png",
+    "bytes": 950,
+    "local": "/img/ext/8be993eafecdfb87ed795da91da8626cc7b54983.png"
+  },
+  "https://wikimedia.org/api/rest_v1/media/math/render/svg/8752c7023b4b3286800fe3238271bbca681219ed": {
+    "ok": true,
+    "path": "static/img/ext/8752c7023b4b3286800fe3238271bbca681219ed.svg",
+    "bytes": 1273,
+    "local": "/img/ext/8752c7023b4b3286800fe3238271bbca681219ed.svg"
+  },
+  "https://wikimedia.org/api/rest_v1/media/math/render/svg/c820425919af804281a4d42c9798951ba8f76140": {
+    "ok": true,
+    "path": "static/img/ext/c820425919af804281a4d42c9798951ba8f76140.svg",
+    "bytes": 3676,
+    "local": "/img/ext/c820425919af804281a4d42c9798951ba8f76140.svg"
+  },
+  "https://wikimedia.org/api/rest_v1/media/math/render/svg/eadf12294edccd7a29c99cfc1765e4a14bf47e58": {
+    "ok": true,
+    "path": "static/img/ext/eadf12294edccd7a29c99cfc1765e4a14bf47e58.svg",
+    "bytes": 2811,
+    "local": "/img/ext/eadf12294edccd7a29c99cfc1765e4a14bf47e58.svg"
+  }
+}

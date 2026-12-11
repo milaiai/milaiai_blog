@@ -6,7 +6,7 @@ author = "Yubao"
 title = "机器人开发环境介绍"
 date = "2025-07-10"
 description = "机器人开发环境介绍"
-image = "https://github.com/ryuichiueda/LNPR_SLIDES/blob/master/figs/world.png?raw=true"
+image = "/img/ext/world.png"
 tags = [
     "Robotics",
     "SLAM",

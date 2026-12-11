@@ -3,7 +3,7 @@ author = "Yubao"
 title = "NEON"
 date = "2025-06-10"
 description = "NEON"
-image = "https://zyddora.github.io/img/in-post/neon_reg.jpg"
+image = "/img/ext/neon_reg.jpg"
 tags = [
     "Hardware",
 ]

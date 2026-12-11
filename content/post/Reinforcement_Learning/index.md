@@ -6,7 +6,7 @@ author = "Yubao"
 title = "强化学习"
 date = "2026-03-01"
 description = "强化学习"
-image = "https://spinningup.openai.com/en/latest/_images/rl_diagram_transparent_bg.png"
+image = "/img/ext/rl_diagram_transparent_bg.png"
 tags = [
     "Reinforcement Learning",
 ]

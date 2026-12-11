@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif"><defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0891b2"/></marker>
+</defs><rect width="900" height="400" fill="#fff"/>
+<rect x="70" y="92" width="200" height="150" rx="4" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="170" y="82" font-size="13.5" font-weight="600" fill="#0891b2" text-anchor="middle">虚像（放大）</text>
+<line x1="600" y1="60" x2="560" y2="320" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+<text x="622" y="90" font-size="12" fill="#64748b">挡风玻璃</text>
+<line x1="452" y1="268" x2="486" y2="254" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+<text x="490" y="250" font-size="12" fill="#475569">自由曲面镜</text>
+<rect x="330" y="292" width="66" height="40" rx="4" fill="#1d4ed8"/>
+<text x="363" y="317" font-size="12" fill="#fff" text-anchor="middle">PGU</text>
+<text x="363" y="350" font-size="11" fill="#64748b" text-anchor="middle">实像（小）</text>
+<circle cx="700" cy="150" r="8" fill="#0f172a"/>
+<text x="700" y="132" font-size="12" fill="#64748b" text-anchor="middle">眼</text>
+<polyline points="700,150 578,182 466,262 396,300" fill="none" stroke="#d97706" stroke-width="1.8"/>
+<circle cx="578" cy="182" r="3.5" fill="#d97706"/>
+<line x1="578" y1="182" x2="268" y2="168" stroke="#0891b2" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="578" y1="182" x2="286" y2="228" stroke="#0891b2" stroke-width="1.3" stroke-dasharray="6 5"/>
+<line x1="578" y1="182" x2="330" y2="120" stroke="#0891b2" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="170" y="268" font-size="11.5" fill="#0891b2" text-anchor="middle">↑ 眼睛沿反射光反向延长看到的像</text>
+<rect x="70" y="300" width="230" height="80" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="86" y="322" font-size="11.5" fill="#475569">H = V·(tanθv_max − tanθv_min)</text>
+<text x="86" y="342" font-size="11.5" fill="#475569">W = 2V·tan(θH / 2)</text>
+<text x="86" y="366" font-size="11" fill="#94a3b8">V：VID　θ：半视场角</text>
+<text x="560" y="352" font-size="11.5" fill="#475569">远场 10°×5° / 7.5 m → 虚像 1.31 m × 0.52 m</text>
+<text x="560" y="374" font-size="11.5" fill="#475569">近场　5°×1° / 2.5 m → 虚像 0.22 m × 0.04 m</text>
+</svg>

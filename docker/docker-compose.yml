@@ -11,11 +11,13 @@ services:
     tty: true
     privileged: true
     # network_mode: host
-    ports:
-        - 1313:1313
+    # 注意：这里**不要**再发布 1313 端口。
+    # 历史上 `ports: - 1313:1313` 把 Hugo 开发服务器直接暴露到公网
+    # （158.101.146.180:1313 实测可被外网直连），是 2026-11 安全事故点。
+    # 现在容器只负责构建静态产物到 public/（由 .. 挂载回宿主机），
+    # 由宿主机 nginx 直接托管该目录，见 deploy/nginx/milaiai.conf。
     command:
         - lxterminal
-        # - hugo serve --bind=0.0.0.0
         # - xterm
     environment:
         - DISPLAY

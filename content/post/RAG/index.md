@@ -13,7 +13,7 @@ categories = [
 ]
 series = ["series_rag"]
 aliases = ["aliases_rag"]
-image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR08xYRpN-yo-MgTEYR_j-6-aZP1pC6dy4cww&s"
+image = "/img/ext/images.jpg"
 +++
 
 # Introduction

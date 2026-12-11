@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif"><rect width="900" height="580" fill="#fff"/>
+<text x="40" y="32" font-size="14.5" font-weight="700" fill="#0f172a">整体 HUD 份额（2025 年 1–12 月）</text>
+<text x="200" y="68" font-size="12.5" fill="#334155" text-anchor="end">华阳多媒体</text>
+  <rect x="210" y="52" width="563.2" height="22" rx="3" fill="#0b5cad"/>
+  <text x="783.2" y="68" font-size="12.5" font-weight="600" fill="#0f172a">25.6%</text>
+  <text x="835.2" y="68" font-size="11" fill="#94a3b8">>112 万套</text><text x="200" y="100" font-size="12.5" fill="#334155" text-anchor="end">泽景电子</text>
+  <rect x="210" y="84" width="250.8" height="22" rx="3" fill="#7ea6cd"/>
+  <text x="470.8" y="100" font-size="12.5" font-weight="600" fill="#0f172a">11.4%</text>
+  <text x="522.8" y="100" font-size="11" fill="#94a3b8"></text><text x="200" y="132" font-size="12.5" fill="#334155" text-anchor="end">怡利电子</text>
+  <rect x="210" y="116" width="239.8" height="22" rx="3" fill="#7ea6cd"/>
+  <text x="459.8" y="132" font-size="12.5" font-weight="600" fill="#0f172a">10.9%</text>
+  <text x="511.8" y="132" font-size="11" fill="#94a3b8"></text><text x="200" y="164" font-size="12.5" fill="#334155" text-anchor="end">电装 Denso</text>
+  <rect x="210" y="148" width="233.2" height="22" rx="3" fill="#7ea6cd"/>
+  <text x="453.2" y="164" font-size="12.5" font-weight="600" fill="#0f172a">10.6%</text>
+  <text x="505.2" y="164" font-size="11" fill="#94a3b8"></text>
+<text x="700" y="72" font-size="11.5" fill="#64748b">前四名合计 58.5%，集中度中等</text>
+<line x1="40" y1="200" x2="860" y2="200" stroke="#eef2f7"/>
+
+<text x="40" y="230" font-size="14.5" font-weight="700" fill="#0f172a">AR-HUD 份额（2025 年 1–12 月，按装机量）</text>
+<text x="200" y="263" font-size="12.5" fill="#334155" text-anchor="end">华阳多媒体</text>
+  <rect x="210" y="248" width="473" height="20" rx="3" fill="#0b5cad"/>
+  <text x="693" y="263" font-size="12.5" font-weight="600" fill="#0f172a">21.5%</text>
+  <text x="749" y="263" font-size="11" fill="#94a3b8">346,014</text><text x="200" y="293" font-size="12.5" fill="#334155" text-anchor="end">华为技术</text>
+  <rect x="210" y="278" width="466.4" height="20" rx="3" fill="#0b5cad"/>
+  <text x="686.4" y="293" font-size="12.5" font-weight="600" fill="#0f172a">21.2%</text>
+  <text x="742.4" y="293" font-size="11" fill="#94a3b8">341,077</text><text x="200" y="323" font-size="12.5" fill="#334155" text-anchor="end">怡利电子</text>
+  <rect x="210" y="308" width="462" height="20" rx="3" fill="#0b5cad"/>
+  <text x="682" y="323" font-size="12.5" font-weight="600" fill="#0f172a">21%</text>
+  <text x="738" y="323" font-size="11" fill="#94a3b8">337,568</text><text x="200" y="353" font-size="12.5" fill="#334155" text-anchor="end">水晶光电</text>
+  <rect x="210" y="338" width="275" height="20" rx="3" fill="#5b8ec4"/>
+  <text x="495" y="353" font-size="12.5" font-weight="600" fill="#0f172a">12.5%</text>
+  <text x="551" y="353" font-size="11" fill="#94a3b8">201,995</text><text x="200" y="383" font-size="12.5" fill="#334155" text-anchor="end">泽景电子</text>
+  <rect x="210" y="368" width="158.4" height="20" rx="3" fill="#5b8ec4"/>
+  <text x="378.4" y="383" font-size="12.5" font-weight="600" fill="#0f172a">7.2%</text>
+  <text x="434.4" y="383" font-size="11" fill="#94a3b8">115,989</text><text x="200" y="413" font-size="12.5" fill="#334155" text-anchor="end">弗迪精工</text>
+  <rect x="210" y="398" width="101.19999999999999" height="20" rx="3" fill="#9dc0e0"/>
+  <text x="321.2" y="413" font-size="12.5" font-weight="600" fill="#0f172a">4.6%</text>
+  <text x="377.2" y="413" font-size="11" fill="#94a3b8">73,831</text><text x="200" y="443" font-size="12.5" fill="#334155" text-anchor="end">未来黑科技</text>
+  <rect x="210" y="428" width="99" height="20" rx="3" fill="#9dc0e0"/>
+  <text x="319" y="443" font-size="12.5" font-weight="600" fill="#0f172a">4.5%</text>
+  <text x="375" y="443" font-size="11" fill="#94a3b8">72,778</text><text x="200" y="473" font-size="12.5" fill="#334155" text-anchor="end">经纬恒润</text>
+  <rect x="210" y="458" width="66" height="20" rx="3" fill="#9dc0e0"/>
+  <text x="286" y="473" font-size="12.5" font-weight="600" fill="#0f172a">3%</text>
+  <text x="342" y="473" font-size="11" fill="#94a3b8">48,828</text><text x="200" y="503" font-size="12.5" fill="#334155" text-anchor="end">疆程技术</text>
+  <rect x="210" y="488" width="30.799999999999997" height="20" rx="3" fill="#9dc0e0"/>
+  <text x="250.8" y="503" font-size="12.5" font-weight="600" fill="#0f172a">1.4%</text>
+  <text x="306.8" y="503" font-size="11" fill="#94a3b8">22,930</text><text x="200" y="533" font-size="12.5" fill="#334155" text-anchor="end">零跑汽车</text>
+  <rect x="210" y="518" width="28.6" height="20" rx="3" fill="#9dc0e0"/>
+  <text x="248.6" y="533" font-size="12.5" font-weight="600" fill="#0f172a">1.3%</text>
+  <text x="304.6" y="533" font-size="11" fill="#94a3b8">21,589</text>
+<line x1="720" y1="246" x2="720" y2="322" stroke="#d97706" stroke-width="1.2"/>
+<line x1="714" y1="246" x2="726" y2="246" stroke="#d97706" stroke-width="1.2"/>
+<line x1="714" y1="322" x2="726" y2="322" stroke="#d97706" stroke-width="1.2"/>
+<text x="736" y="282" font-size="12" font-weight="600" fill="#b45309">CR3 = 63.7%</text>
+<text x="736" y="302" font-size="12" font-weight="600" fill="#b45309">CR5 = 83.4%</text>
+<text x="40" y="566" font-size="11" fill="#94a3b8">数据来源：盖世汽车 / 佐思汽研等第三方装机量统计；口径差异见正文说明，仅用于判断格局</text>
+</svg>

@@ -6,7 +6,7 @@ author = "Yubao"
 title = "Network"
 date = "2024-03-10"
 description = "Network"
-image = "https://cdn.prod.website-files.com/65f7f0027cb1900111ab2e6f/682de2c0c0499dfde75dbf35_Blogartikel-Bilder-2025_IT-Network_1580x970px%20(1).webp"
+image = "/img/ext/682de2c0c0499dfde75dbf35_Blogartikel-Bilder-2025_IT-Network_1580x970px-20-1-.webp"
 tags = [
     "Network",
 ]

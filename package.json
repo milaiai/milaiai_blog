@@ -1,5 +1,15 @@
 {
+  "name": "milaiai-blog",
+  "private": true,
+  "description": "MILAI AI 博客（Hugo + Blonde）。npm 脚本只是转发壳，构建/发布一律走 make。",
   "dependencies": {
     "fuse.js": "^7.1.0"
+  },
+  "scripts": {
+    "start": "make preview",
+    "dev": "make preview",
+    "build": "make build",
+    "build:server": "make build_server",
+    "upload": "make upload"
   }
 }

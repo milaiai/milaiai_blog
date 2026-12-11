@@ -11,7 +11,7 @@ categories = [
     "Computer Vision",
 ]
 draft = false
-image = "https://datawhalechina.github.io/thorough-pytorch/%E7%AC%AC%E4%B9%9D%E7%AB%A0/figures/pipeline.jpg"
+image = "/img/ext/pipeline-8f7843.jpg"
 +++
 
 # onnx

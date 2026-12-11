@@ -6,7 +6,7 @@ author = "Yubao"
 title = "绘制Landmark"
 date = "2025-07-10"
 description = "绘制Landmark"
-image = "https://cdn.jsdelivr.net/gh/yubaoliu/assets@image/ch3_3_1_landmark.gif"
+image = "/img/ext/ch3_3_1_landmark.gif"
 tags = [
     "Robotics",
 ]

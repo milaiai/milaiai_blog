@@ -11,7 +11,7 @@ categories = [
     "Computer Vision",
 ]
 draft = false
-image = "https://github.com/bmild/nerf/raw/master/imgs/pipeline.jpg"
+image = "/img/ext/pipeline.jpg"
 +++
 
 # Nerf

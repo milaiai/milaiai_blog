@@ -15,7 +15,7 @@ tags = [
 categories = [
     "Hardware",
 ]
-image = "https://cdn.lantronix.com/wp-content/uploads/img/Open-Q-865-dev-kit-AI-logo.jpg"
+image = "/img/ext/Open-Q-865-dev-kit-AI-logo.jpg"
 archives = ["2025/07"]
 +++
 

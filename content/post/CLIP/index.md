@@ -10,7 +10,7 @@ tags = [
 categories = [
     "AI",
 ]
-image = "https://github.com/openai/CLIP/blob/main/CLIP.png"
+image = "/img/ext/CLIP.png"
 archives = ["2025/08"]
 draft = false
 +++

@@ -10,7 +10,7 @@ tags = [
 categories = [
     "SLAM",
 ]
-image = "https://github.com/Deephome/Awesome-LiDAR-Camera-Calibration/raw/main/projection.png"
+image = "/img/ext/projection.png"
 +++
 
 

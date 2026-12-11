@@ -12,7 +12,7 @@ tags = [
 categories = [
     "AI",
 ]
-image = "https://pica.zhimg.com/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg"
+image = "/img/ext/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg"
 archives = ["2026/01"]
 +++
 

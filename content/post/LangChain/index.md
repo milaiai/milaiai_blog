@@ -10,7 +10,7 @@ tags = [
 categories = [
     "AI",
 ]
-image = "https://miro.medium.com/v2/resize:fit:720/format:webp/1*1L5F1Vd-lEeUQItztlbkhw.png"
+image = "/img/ext/1-1L5F1Vd-lEeUQItztlbkhw.png"
 +++
 
 

@@ -3,7 +3,7 @@ author = "Yubao"
 title = "ORB_SLAM3"
 date = "2024-12-10"
 description = "ORB_SLAM3"
-image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBT5lg4ZWoAbqaMXCipGynTr9VnXGJdtxZjQ&s"
+image = "/img/ext/images.jpg"
 tags = [
     "SLAM",
     "ROS",

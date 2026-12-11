@@ -10,7 +10,7 @@ tags = [
 categories = [
     "SLAM",
 ]
-image = "http://doriangalvez.com/images/bowchart.png"
+image = "/img/ext/bowchart.png"
 draft = false
 +++
 

@@ -9,7 +9,7 @@ tags = [
 categories = [
     "Arm",
 ]
-image = "https://pic1.zhimg.com/v2-34824d7d3d54a2070d77d3e38a4d8138_1440w.jpg"
+image = "/img/ext/v2-34824d7d3d54a2070d77d3e38a4d8138_1440w.jpg"
 +++
 
 # Introduction

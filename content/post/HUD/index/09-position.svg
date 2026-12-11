@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif"><defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0891b2"/></marker>
+</defs><rect width="900" height="430" fill="#fff"/>
+<line x1="110" y1="360" x2="862" y2="360" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="110" y1="360" x2="110" y2="46" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="500" y="396" font-size="13" fill="#475569" text-anchor="middle">横向 FOV（°）</text>
+<text x="58" y="210" font-size="13" fill="#475569" text-anchor="middle" transform="rotate(-90 58 210)">VID（m）</text>
+<rect x="110" y="46" width="366" height="314" fill="#f8fafc" opacity="0.6"/>
+<text x="292" y="68" font-size="11.5" fill="#cbd5e1" text-anchor="middle">“贴路面”区：远 VID 才能与真实车道对齐</text>
+<text x="110" y="356" font-size="10.5" fill="#94a3b8" text-anchor="end">0</text><line x1="106" y1="356" x2="862" y2="356" stroke="#eef2f7"/><text x="110" y="256" font-size="10.5" fill="#94a3b8" text-anchor="end">5</text><line x1="106" y1="256" x2="862" y2="256" stroke="#eef2f7"/><text x="110" y="156" font-size="10.5" fill="#94a3b8" text-anchor="end">10</text><line x1="106" y1="156" x2="862" y2="156" stroke="#eef2f7"/><text x="110" y="56" font-size="10.5" fill="#94a3b8" text-anchor="end">15</text><line x1="106" y1="56" x2="862" y2="56" stroke="#eef2f7"/>
+<text x="110" y="378" font-size="10.5" fill="#94a3b8" text-anchor="middle">0</text><text x="260" y="378" font-size="10.5" fill="#94a3b8" text-anchor="middle">10</text><text x="410" y="378" font-size="10.5" fill="#94a3b8" text-anchor="middle">20</text><text x="560" y="378" font-size="10.5" fill="#94a3b8" text-anchor="middle">30</text><text x="710" y="378" font-size="10.5" fill="#94a3b8" text-anchor="middle">40</text><text x="860" y="378" font-size="10.5" fill="#94a3b8" text-anchor="middle">50</text>
+<circle cx="230" cy="310" r="17" fill="#0b5cad" opacity="0.14"/><circle cx="230" cy="310" r="6" fill="#0b5cad"/>
+<text x="248" y="306" font-size="15" font-weight="700" fill="#0b5cad">W-HUD</text>
+<text x="248" y="325" font-size="11.5" fill="#64748b">5–10° ｜ 2–3 m ｜ 信息容量低</text>
+<circle cx="282" cy="190" r="26" fill="#d97706" opacity="0.14"/><circle cx="282" cy="190" r="6" fill="#d97706"/>
+<text x="300" y="184" font-size="15" font-weight="700" fill="#b45309">AR-HUD</text>
+<text x="300" y="203" font-size="11.5" fill="#64748b">10–13° ｜ 7–10 m ｜ 需与道路对齐</text>
+<circle cx="710" cy="320" r="34" fill="#059669" opacity="0.13"/><circle cx="710" cy="320" r="6" fill="#059669"/>
+<text x="676" y="268" font-size="15" font-weight="700" fill="#047857" text-anchor="middle">P-HUD</text>
+<text x="676" y="288" font-size="11.5" fill="#64748b" text-anchor="middle">30–50° ｜ 1.5–2.5 m ｜ 信息容量高</text>
+<line x1="300" y1="120" x2="300" y2="300" stroke="#7c3aed" stroke-width="6" opacity="0.25" stroke-linecap="round"/>
+<line x1="300" y1="120" x2="300" y2="300" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="316" y="240" font-size="15" font-weight="700" fill="#7c3aed">3D HUD</text>
+<text x="316" y="259" font-size="11.5" fill="#64748b">4–15 m 可变景深 ｜ 依附 AR / P</text>
+<text x="40" y="420" font-size="11" fill="#94a3b8">气泡大小示意信息容量；P-HUD 的 FOV 按“贯通 A 柱之间”折算，非单一角度指标</text>
+</svg>

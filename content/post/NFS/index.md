@@ -7,7 +7,7 @@ title = "NFS共享服务配置"
 date = "2025-07-05"
 description = "NFS"
 draft = false
-image = "https://blog.tinned-software.net/wp-content/uploads/linux_penguin_NFS.png"
+image = "/img/ext/linux_penguin_NFS.png"
 tags = [
     "Network",
     "Linux",

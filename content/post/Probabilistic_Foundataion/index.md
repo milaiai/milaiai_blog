@@ -3,7 +3,7 @@ categories: ["Algorithm"]
 tags: ["Algorithm"]
 author: "Yubao"
 title: "Probabilistic Foundation"
-image: "https://pica.zhimg.com/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg"
+image: "/img/ext/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg"
 draft: false
 date: 2025-11-12
 description: "Probability, Covariance, PDF"

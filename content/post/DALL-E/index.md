@@ -11,7 +11,7 @@ categories = [
     "AI",
 ]
 draft = true
-image = "https://images.ctfassets.net/kftzwdyauwt9/ed21faee-ce44-4d91-f5cc39941d47/bdd3983530857e93d205304e219e2d95/dall-e.jpg?w=1920&q=90&fm=webp"
+image = "/img/ext/dall-e.jpg"
 +++
 
 

@@ -2,7 +2,7 @@
 categories: ["Computer Vision"]
 author: "Yubao"
 title: "Colmap"
-image: "https://demuc.de/colmap/sparse-reconstruction.png"
+image: "/img/ext/sparse-reconstruction.png"
 draft: false
 date: 2024-01-19
 description: "Colmap"

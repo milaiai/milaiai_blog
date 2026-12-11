@@ -6,7 +6,7 @@ author = "Yubao"
 title = "Alist"
 date = "2025-01-10"
 description = "Alist"
-image =  "https://alistgo.com/logo.svg"
+image =  "/img/ext/logo.svg"
 tags = [
     "Tools",
     "Database",

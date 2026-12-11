@@ -7,7 +7,7 @@ title = "Nvidia Nano"
 date = "2025-07-04"
 description = "Nvidia Nano"
 draft = false
-image = "https://d29g4g2dyqv443.cloudfront.net/sites/default/files/akamai/embedded/images/jetsonNano/nvidia-jetson-nano-module-standing-2c50-d.jpg"
+image = "/img/ext/nvidia-jetson-nano-module-standing-2c50-d.jpg"
 tags = [
     "Hardware",
     "GPU",

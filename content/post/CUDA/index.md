@@ -2,7 +2,7 @@
 categories: ["Hardware"]
 author: "yubao"
 title: "Nvidia-cuda"
-image: "https://miro.medium.com/v2/resize:fit:640/format:webp/1*Z_vXwV0SPudOAdlZnoAkWA.png"
+image: "/img/ext/1-Z_vXwV0SPudOAdlZnoAkWA.png"
 draft: false
 date: 2025-07-01
 description: "Nvidia-cuda"

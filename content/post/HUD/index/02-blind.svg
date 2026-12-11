@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="'Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif"><defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker>
+</defs><rect width="900" height="300" fill="#fff"/>
+<text x="60" y="36" font-size="14.5" font-weight="700" fill="#0f172a">低头 1 秒 = 盲驶多少米</text>
+<line x1="100" y1="250" x2="820" y2="250" stroke="#cbd5e1"/>
+<rect x="130" y="178.95999999999998" width="64" height="71.04" rx="3" fill="#93b8dc"/>
+  <text x="162" y="169.95999999999998" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">11.1 m</text>
+  <text x="162" y="270" font-size="12.5" fill="#475569" text-anchor="middle">40 km/h</text><rect x="260" y="143.12" width="64" height="106.88" rx="3" fill="#93b8dc"/>
+  <text x="292" y="134.12" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">16.7 m</text>
+  <text x="292" y="270" font-size="12.5" fill="#475569" text-anchor="middle">60 km/h</text><rect x="390" y="107.91999999999999" width="64" height="142.08" rx="3" fill="#0b5cad"/>
+  <text x="422" y="98.91999999999999" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">22.2 m</text>
+  <text x="422" y="270" font-size="12.5" fill="#475569" text-anchor="middle">80 km/h</text><rect x="520" y="72.07999999999998" width="64" height="177.92000000000002" rx="3" fill="#0b5cad"/>
+  <text x="552" y="63.079999999999984" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">27.8 m</text>
+  <text x="552" y="270" font-size="12.5" fill="#475569" text-anchor="middle">100 km/h</text><rect x="650" y="36.879999999999995" width="64" height="213.12" rx="3" fill="#0b5cad"/>
+  <text x="682" y="27.879999999999995" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">33.3 m</text>
+  <text x="682" y="270" font-size="12.5" fill="#475569" text-anchor="middle">120 km/h</text>
+<text x="100" y="288" font-size="11.5" fill="#94a3b8">按 1 s 视线离开路面计算（距离 = 车速 ÷ 3.6）</text>
+<rect x="620" y="60" width="250" height="66" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="636" y="82" font-size="12.5" fill="#1e40af" font-weight="600">HUD 可省 0.3–0.5 s</text>
+<text x="636" y="102" font-size="11.5" fill="#3b5b8c">80 km/h 下约等于 6.7–11.1 m 的</text>
+<text x="636" y="118" font-size="11.5" fill="#3b5b8c">决策余量——够不够刹住，就在这一截</text>
+</svg>

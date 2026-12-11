@@ -1,0 +1,246 @@
+# 由 scripts/localize-images.py 自动生成 —— 站内图片的真实像素尺寸
+# 供 layouts/_default/_markup/render-image.html 输出 width/height 属性
+
+"/img/ext/02-threadmapping.png":
+  w: 572
+  h: 677
+"/img/ext/0_Uw0RmvCbgHBkZfi1.png":
+  w: 1079
+  h: 384
+"/img/ext/0eb585fa0d153ab69c9545a7e5801366.png":
+  w: 1421
+  h: 601
+"/img/ext/1--juTNld6YAb7s6gRafTouQ.png":
+  w: 720
+  h: 514
+"/img/ext/1-1L5F1Vd-lEeUQItztlbkhw.png":
+  w: 720
+  h: 460
+"/img/ext/1-Z_vXwV0SPudOAdlZnoAkWA.png":
+  w: 394
+  h: 275
+"/img/ext/1-omcQAER9HC4j3okaAcuzEQ.png":
+  w: 640
+  h: 425
+"/img/ext/1138886-20170710084822134-1987733953.png":
+  w: 856
+  h: 641
+"/img/ext/1138886-20170710084910790-282363281.png":
+  w: 950
+  h: 349
+"/img/ext/2-1.png":
+  w: 700
+  h: 318
+"/img/ext/20180601093244844.png":
+  w: 628
+  h: 383
+"/img/ext/2_2_maze_random.gif":
+  w: 360
+  h: 360
+"/img/ext/408abfe7488f158440f991fb86cc7488.png":
+  w: 4016
+  h: 4394
+"/img/ext/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png":
+  w: 500
+  h: 500
+"/img/ext/682de2c0c0499dfde75dbf35_Blogartikel-Bilder-2025_IT-Network_1580x970px-20-1-.webp":
+  w: 1580
+  h: 970
+"/img/ext/80dfd54ec491457faa956c46afad1163.png":
+  w: 1502
+  h: 6622
+"/img/ext/8752c7023b4b3286800fe3238271bbca681219ed.svg":
+  w: 1
+  h: 2
+"/img/ext/8be993eafecdfb87ed795da91da8626cc7b54983.png":
+  w: 89
+  h: 19
+"/img/ext/9f1bc21a2927aeadd07973816bd1d3d6.png":
+  w: 1437
+  h: 491
+"/img/ext/Open-Q-865-dev-kit-AI-logo.jpg":
+  w: 800
+  h: 800
+"/img/ext/Vision-Language-Action.png":
+  w: 685
+  h: 367
+"/img/ext/accesswximg.png":
+  w: 860
+  h: 914
+"/img/ext/b730151c71f8adcb68b638bfd5f5f37e9878f798.png-1256w_952h_-web-article-pic.avif":
+  w: 1077
+  h: 815
+"/img/ext/bowchart.png":
+  w: 200
+  h: 150
+"/img/ext/c820425919af804281a4d42c9798951ba8f76140.svg":
+  w: 6
+  h: 2
+"/img/ext/cdf.png":
+  w: 375
+  h: 252
+"/img/ext/ch3_3_1_landmark.gif":
+  w: 454
+  h: 351
+"/img/ext/dall-e.jpg":
+  w: 1920
+  h: 1920
+"/img/ext/device_setup.png":
+  w: 1172
+  h: 408
+"/img/ext/eadf12294edccd7a29c99cfc1765e4a14bf47e58.svg":
+  w: 5
+  h: 2
+"/img/ext/figure-kalman-filter-algorithm-matrix.png":
+  w: 811
+  h: 445
+"/img/ext/frame.png":
+  w: 1912
+  h: 832
+"/img/ext/gauss_200.png":
+  w: 381
+  h: 252
+"/img/ext/gmapping_1.png":
+  w: 1105
+  h: 653
+"/img/ext/graph-data-visualization-query-tool.png":
+  w: 2048
+  h: 966
+"/img/ext/i1.jpg":
+  w: 2992
+  h: 1868
+"/img/ext/image-20200322174612016.png":
+  w: 564
+  h: 414
+"/img/ext/image-20200323231159016.png":
+  w: 550
+  h: 419
+"/img/ext/image-20200323231257374.png":
+  w: 558
+  h: 421
+"/img/ext/images.jpg":
+  w: 339
+  h: 149
+"/img/ext/incremental-sfm.png":
+  w: 1242
+  h: 235
+"/img/ext/into-to-nn-infograph2.jpg":
+  w: 576
+  h: 259
+"/img/ext/landmark_obs.jpg":
+  w: 1038
+  h: 731
+"/img/ext/linux_penguin_NFS.png":
+  w: 300
+  h: 253
+"/img/ext/localization-and-mapping.jpg":
+  w: 960
+  h: 480
+"/img/ext/logo.svg":
+  w: 1252
+  h: 1252
+"/img/ext/logo192.png":
+  w: 192
+  h: 192
+"/img/ext/neon_reg.jpg":
+  w: 507
+  h: 258
+"/img/ext/nvidia-check-version-application.png":
+  w: 670
+  h: 215
+"/img/ext/nvidia-jetson-nano-module-standing-2c50-d.jpg":
+  w: 630
+  h: 354
+"/img/ext/ollama-1024x550.png":
+  w: 1024
+  h: 550
+"/img/ext/overview.png":
+  w: 963
+  h: 374
+"/img/ext/pipeline-8f7843.jpg":
+  w: 1080
+  h: 607
+"/img/ext/pipeline.jpg":
+  w: 1604
+  h: 476
+"/img/ext/projection.png":
+  w: 1920
+  h: 1080
+"/img/ext/rectangle_large_type_2_d6ee1a0360e2edd3b6b68afe2056ded4.png":
+  w: 1200
+  h: 628
+"/img/ext/rl_algorithms_9_15.svg":
+  w: 987
+  h: 511
+"/img/ext/rl_diagram_transparent_bg.png":
+  w: 570
+  h: 200
+"/img/ext/robot-pose-draw.png":
+  w: 494
+  h: 489
+"/img/ext/robot_agent_demo.gif":
+  w: 454
+  h: 351
+"/img/ext/robot_motion1.png":
+  w: 325
+  h: 283
+"/img/ext/robot_motion2.png":
+  w: 322
+  h: 283
+"/img/ext/robot_moving_demo_ch_3_2_4.gif":
+  w: 454
+  h: 351
+"/img/ext/robot_vels.jpg":
+  w: 1914
+  h: 701
+"/img/ext/robot_world_animation.gif":
+  w: 454
+  h: 351
+"/img/ext/sensor_200_histgram.png":
+  w: 388
+  h: 252
+"/img/ext/sensor_experiment.jpg":
+  w: 3024
+  h: 4032
+"/img/ext/socket_model.jpg":
+  w: 747
+  h: 645
+"/img/ext/sparse-reconstruction.png":
+  w: 1881
+  h: 565
+"/img/ext/v2-34824d7d3d54a2070d77d3e38a4d8138_1440w.jpg":
+  w: 559
+  h: 720
+"/img/ext/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg":
+  w: 736
+  h: 381
+"/img/ext/v2-43de5710ed8810c7a40a212013c3231f_1440w.jpg":
+  w: 1424
+  h: 457
+"/img/ext/v2-54334a55337320b290ef84809acc0081_1440w.jpg":
+  w: 1440
+  h: 435
+"/img/ext/v2-65c3cde1b1c5ad687e7f3286e294a7cf_720w.jpg":
+  w: 720
+  h: 248
+"/img/ext/v2-76c6e06d688756944ccba4a85236dd7b_720w.webp":
+  w: 720
+  h: 352
+"/img/ext/v2-903f7cfa78990dfed0168d2881d02904_1440w.jpg":
+  w: 767
+  h: 432
+"/img/ext/v2-a00eededd72d4ff85e100d27a647a804_1440w.jpg":
+  w: 1437
+  h: 257
+"/img/ext/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.png":
+  w: 1440
+  h: 544
+"/img/ext/v2-c397a9f9a01b4a68eb99f48a1c1c00f9_1440w.jpg":
+  w: 921
+  h: 515
+"/img/ext/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg":
+  w: 883
+  h: 658
+"/img/ext/world.png":
+  w: 497
+  h: 492

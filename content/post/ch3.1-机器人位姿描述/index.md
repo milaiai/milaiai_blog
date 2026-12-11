@@ -6,7 +6,7 @@ author = "Yubao"
 title = "机器人位姿描述"
 date = "2025-07-10"
 description = "机器人位姿描述"
-image = "https://github.com/ryuichiueda/LNPR_SLIDES/raw/master/figs/robot_vels.jpg"
+image = "/img/ext/robot_vels.jpg"
 toc = true
 tags = [
     "Robotics",

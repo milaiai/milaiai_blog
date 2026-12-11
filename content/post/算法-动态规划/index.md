@@ -6,7 +6,7 @@ author = "Yubao"
 title = "算法-动态规划"
 date = "2024-03-10"
 description = "动态规划"
-image = "https://miro.medium.com/v2/resize:fit:720/format:webp/1*-juTNld6YAb7s6gRafTouQ.png"
+image = "/img/ext/1--juTNld6YAb7s6gRafTouQ.png"
 tags = [
     "Algorithm",
 ]

@@ -10,7 +10,7 @@ tags = [
 categories = [
     "Computer Vision",
 ]
-image = "https://pica.zhimg.com/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg"
+image = "/img/ext/v2-3fc3be35b111477e3cc3c0133d581250_1440w.jpg"
 draft = false
 archives = ["2026/01"]
 +++

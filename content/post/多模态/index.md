@@ -12,7 +12,7 @@ categories = [
 ]
 series = ["series_robotics"]
 aliases = ["aliases_robotics"]
-image = "https://picx.zhimg.com/70/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.avis?source=172ae18b&biz_tag=Post"
+image = "/img/ext/v2-c1c5b8f8b29bb89b15ce2c0d5c01dd8b_1440w.png"
 archives = ["2026/01"]
 +++
 

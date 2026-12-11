@@ -2,7 +2,7 @@
 categories: ["Tools"]
 author: "Qingbao"
 title: "Cloudreve博客搭建"
-image: "https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo192.png"
+image: "/img/ext/logo192.png"
 draft: false
 date: 2025-06-01
 description: "Cloudreve"

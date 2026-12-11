@@ -12,7 +12,7 @@ tags = [
 ]
 archives = ["2025/12"]
 draft = false
-image = "https://www.macnica.co.jp/business/maas/columns/localization-and-mapping.jpg"
+image = "/img/ext/localization-and-mapping.jpg"
 +++
 # Introduction
 

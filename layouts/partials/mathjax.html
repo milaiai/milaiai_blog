@@ -1,4 +1,16 @@
 
+{{/* MathJax 从 jsDelivr 加载，是一次**阻塞渲染的境外请求**（1.17 MB）。
+     2026-11 排查 milaiai.com 首屏极慢时确认：这类境外依赖是首屏被拖住的主因之一。
+
+     两点改造：
+     1) 只在**确实含公式**的页面加载（96 篇文章里约 20 篇含公式，其余 76 篇省掉 1.17 MB）；
+     2) 脚本加 defer，不再阻塞 HTML 解析与首屏绘制。
+     检测条件刻意保守（$ / \( / \[ 任一命中即加载）——宁可多加载，绝不漏掉公式。 */}}
+{{- $raw := "" -}}
+{{- with .RawContent }}{{ $raw = . }}{{ end -}}
+{{- $needsMath := and (ne $raw "") (or (in $raw "$") (in $raw "\\(") (in $raw "\\[")) -}}
+{{- if $needsMath -}}
+
 <script>
   MathJax = {
     tex: {
@@ -24,7 +36,7 @@
   };
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <!-- 额外的渲染触发脚本 -->
 <script>
@@ -42,6 +54,7 @@ document.addEventListener('pjax:success', function() {
   }
 });
 </script>
+{{- end -}}
 
 <!-- <script>
 window.MathJax = {
