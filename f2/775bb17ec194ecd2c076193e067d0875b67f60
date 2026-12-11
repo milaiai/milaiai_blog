@@ -1,0 +1,19 @@
+content/contact.md
+  s_89ebca2646f3f7::t_faeaeb321a40b9 5,9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "f2775bb17ec194ecd2c076193e067d0875b67f60",
+  "prompts": {},
+  "sessions": {
+    "s_89ebca2646f3f7": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "3a3fa5f4-088e-485e-831b-31dab6a45b78",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "milaiai <milaiai.bot@gmail.com>"
+    }
+  }
+}
