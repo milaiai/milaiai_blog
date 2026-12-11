@@ -2,10 +2,12 @@
 title: "Contact"
 description: "About me"
 aliases: ["contact"]
-author: "Yubao"
+author: "milaiai"
 ---
 
 <div class="content">
+    <p class="mb-2"> QQ Group: 1083835889 (For Robotics, SLAM, AI) </p>
+    <p class="mb-2"> Whats app: +1 702 6299 325 </p>
     <p class="mb-2"> Email: milaiai.bot@gmail.com</p>
     <p class="mb-2">To contact us, please fill out the form below.</p>
     <form name=contact action="https://getform.io/f/4bc32c7d-2c91-4c4d-bacf-a8c1bccf1de9" method=post>

@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "YOLO"
 date = "2025-02-25"
 description = "YOLO"

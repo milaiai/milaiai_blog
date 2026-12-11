@@ -2,7 +2,7 @@
 categories = [
     "SLAM",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "SLAM与GPS间坐标转换与对齐"
 date = "2026-01-01"
 description = "SLAM与GPS间坐标转换"

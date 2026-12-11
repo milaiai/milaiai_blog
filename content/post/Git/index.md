@@ -2,7 +2,7 @@
 categories = [
     "Tools",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "Github使用技巧"
 date = "2022-03-10"
 description = "Github使用技巧"

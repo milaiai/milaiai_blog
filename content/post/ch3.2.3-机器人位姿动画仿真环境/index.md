@@ -2,7 +2,7 @@
 categories = [
     "Robotics",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "用动画来绘制Robot仿真环境"
 date = "2025-07-10"
 description = "用动画来绘制Robot仿真环境"

@@ -70,7 +70,7 @@ The blog accepts **both TOML and YAML** frontmatter. Existing posts mix both. Wh
 
 ```toml
 +++
-author = "Yubao"
+author = "milaiai"
 title = "Post Title"
 date = "2026-08-15"
 description = "Short summary"
@@ -90,7 +90,7 @@ draft = true
 
 ```yaml
 ---
-author: "Yubao"
+author:"milaiai"
 title: "Post Title"
 date: 2026-08-15
 description: "Short summary"

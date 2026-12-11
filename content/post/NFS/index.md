@@ -2,7 +2,7 @@
 categories = [
     "Network",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "NFS共享服务配置"
 date = "2025-07-05"
 description = "NFS"

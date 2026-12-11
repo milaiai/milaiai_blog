@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = 'FunASR'
 date = 2026-12-08T17:24:24+08:00
 description = ""

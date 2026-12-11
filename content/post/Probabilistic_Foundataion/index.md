@@ -1,7 +1,7 @@
 ---
 categories: ["Algorithm"]
 tags: ["Algorithm"]
-author: "Yubao"
+author: "milaiai"
 title: "Probabilistic Foundation"
 image: "/img/ext/v2-ceed0c31ad0d550b53230d2a429420a0_1440w.jpg"
 draft: false

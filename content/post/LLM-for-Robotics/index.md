@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "LLM for Robotics"
 date = "2026-01-02"
 description = "LLM for Robotics"

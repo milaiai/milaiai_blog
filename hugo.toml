@@ -1,6 +1,6 @@
 baseURL = "https://www.milaiai.com/"
 title = "MILAI AI"
-author = "Yubao"
+author = "milaiai"
 languageCode = "en"
 DefaultContentLanguage = "en"
 enableInlineShortcodes = true

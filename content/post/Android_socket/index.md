@@ -5,7 +5,7 @@ categories = [
 title = "Android Socket"
 description = "Android Socket"
 date = "2023-12-16"
-author = "Yubao"
+author = "milaiai"
 image = "/img/ext/socket_model.jpg"
 tags = [
     "Hardware",

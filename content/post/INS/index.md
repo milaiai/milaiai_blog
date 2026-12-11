@@ -1,7 +1,7 @@
 ---
 categories: ["SLAM"]
 tags: ["SLAM", "Algorithm"]
-author: "Yubao"
+author: "milaiai"
 title: "INS"
 image: "/img/cover.jpg"
 draft: true

@@ -1,7 +1,7 @@
 ---
 categories: ["Algorithm"]
 tags: ["Algorithm"]
-author: "Yubao"
+author: "milaiai"
 title: "Data Fusion, 数据融合专题"
 image: "/img/cover.jpg"
 draft: false

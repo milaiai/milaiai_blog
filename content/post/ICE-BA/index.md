@@ -1,6 +1,6 @@
 ---
 categories: ["SLAM"]
-author: "Yubao"
+author: "milaiai"
 title: "ICE-BA"
 image: "/img/cover.jpg"
 draft: true

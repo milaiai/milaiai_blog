@@ -1,6 +1,6 @@
 ---
 categories: ["Computer Vision"]
-author: "Yubao"
+author: "milaiai"
 title: "Lane Detection"
 image: "/img/cover.jpg"
 draft: true

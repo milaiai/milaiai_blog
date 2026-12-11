@@ -2,7 +2,7 @@
 categories = [
     "Tools",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "Alist"
 date = "2025-01-10"
 description = "Alist"

@@ -1,6 +1,6 @@
 ---
 categories: ["AI"]
-author: "yubao"
+author: "milaiai"
 title: "Caffe"
 image: "/img/cover.jpg"
 draft: true

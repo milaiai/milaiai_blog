@@ -2,7 +2,7 @@
 categories = [
     "Robotics",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "ROS"
 date = "2024-12-10"
 description = "ROS Installation"

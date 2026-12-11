@@ -1,6 +1,6 @@
 ---
 categories: ["Hardware"]
-author: "Yubao"
+author: "milaiai"
 title: "Use Open CV in Android Studio"
 image: "/img/ext/5rcBojBMe31FxHAEjMDaLxpcli4UifBccRJTYm4l.png"
 draft: false

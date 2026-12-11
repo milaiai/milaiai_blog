@@ -1,6 +1,6 @@
 ---
 categories: ["Computer Vision"]
-author: "Yubao"
+author: "milaiai"
 title: "3D gaussian splatting"
 image: "/img/cover.jpg"
 draft: true

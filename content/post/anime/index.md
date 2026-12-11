@@ -1,6 +1,6 @@
 ---
 categories: ["Computer Vision"]
-author: "Yubao"
+author: "milaiai"
 title: "Anime"
 image: "/img/cover.jpg"
 date: 2023-12-28

@@ -1,5 +1,5 @@
 ---
-author: "Yubao"
+author: "milaiai"
 title: "Open-LLM-VTuber"
 image: "/img/ext/i1.jpg"
 draft: true

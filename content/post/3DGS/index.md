@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "3DGS: Gaussian Splatting"
 date = "2026-01-01"
 description = "3DGS,  Gaussian Splatting"

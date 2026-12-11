@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "HUD 抬头显示：光学原理、技术路线与 AR / P / 3D 之争"
 date = "2026-10-21"
 description = "从 PGU 与光路讲起，系统对比 AR-HUD、P-HUD、3D HUD 的工程取舍，并梳理 2025-2026 年市场格局、供应商份额与相关论文专利"

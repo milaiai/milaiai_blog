@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 description: "Privacy Policy"
 aliases: ["Privacy Policy"]
-author: "Yubao"
+author: "milaiai"
 ---
 
 <div>

@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "RAG"
 date = "2025-07-09"
 description = "RAG (Retrieval Augmented Generation)"

@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "多模态"
 date = "2026-01-01"
 description = "多模态"

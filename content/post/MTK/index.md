@@ -3,7 +3,7 @@
 
 ---
 categories: ["Hardware"]
-author: "Yubao"
+author: "milaiai"
 title: "MTK"
 image: "/img/cover.jpg"
 draft: true

@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "graphrag"
 date = "2025-07-10"
 description = "graphrag"

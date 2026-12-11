@@ -1,6 +1,6 @@
 ---
 categories: ["Tools"]
-author: "Yubao"
+author: "milaiai"
 title: "Blog博客配置"
 image: "/img/cover.jpg"
 draft: false

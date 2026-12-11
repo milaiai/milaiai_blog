@@ -1,6 +1,6 @@
 ---
 categories: ["SLAM"]
-author: "Yubao"
+author: "milaiai"
 title: "Road-SLAM"
 image: "/img/cover.jpg"
 draft: false

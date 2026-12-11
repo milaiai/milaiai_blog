@@ -1,6 +1,6 @@
 ---
 categories: ["Computer Vision"]
-author: "Yubao"
+author: "milaiai"
 title: "Colmap"
 image: "/img/ext/sparse-reconstruction.png"
 draft: false

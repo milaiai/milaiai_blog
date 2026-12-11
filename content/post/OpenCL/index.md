@@ -2,7 +2,7 @@
 
 ---
 categories: ["Hardware"]
-author: "Yubao"
+author: "milaiai"
 title: "OpenCL"
 image: "/img/cover.jpg"
 draft: true

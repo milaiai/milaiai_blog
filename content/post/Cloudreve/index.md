@@ -1,6 +1,6 @@
 ---
 categories: ["Tools"]
-author: "Qingbao"
+author: "milaiai"
 title: "Cloudreve博客搭建"
 image: "/img/ext/logo192.png"
 draft: false

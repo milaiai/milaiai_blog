@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "Docker Proxy Setting"
 date = "2024-01-10"
 description = "Docker Proxy Setting"

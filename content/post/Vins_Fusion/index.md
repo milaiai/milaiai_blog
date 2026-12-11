@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "VINS FUSION"
 date = "2025-07-01"
 description = "VINS Fusion"

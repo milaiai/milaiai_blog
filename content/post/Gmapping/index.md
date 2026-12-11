@@ -2,7 +2,7 @@
 categories = [
     "SLAM",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "GMAPPING"
 date = "2025-03-10"
 description = "GMAPPING"

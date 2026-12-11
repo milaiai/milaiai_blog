@@ -1,6 +1,6 @@
 ---
 categories: ["Computer Vision"]
-author: "yubao"
+author: "milaiai"
 title: "OpenCV Usage"
 image: "/img/cover.jpg"
 draft: true

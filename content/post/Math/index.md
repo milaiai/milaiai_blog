@@ -1,7 +1,7 @@
 ---
 categories: ["Algorithm"]
 tags: ["Algorithm"]
-author: "Yubao"
+author: "milaiai"
 title: "Math"
 image: "/img/cover.jpg"
 draft: true

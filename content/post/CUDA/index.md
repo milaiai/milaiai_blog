@@ -1,6 +1,6 @@
 ---
 categories: ["Hardware"]
-author: "yubao"
+author: "milaiai"
 title: "Nvidia-cuda"
 image: "/img/ext/1-Z_vXwV0SPudOAdlZnoAkWA.png"
 draft: false

@@ -2,7 +2,7 @@
 title: "Terms and Conditions"
 description: "Terms and Conditions"
 aliases: ["Terms and Conditions"]
-author: "Yubao"
+author: "milaiai"
 ---
 
 <div>

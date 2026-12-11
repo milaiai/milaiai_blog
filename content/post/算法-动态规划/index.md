@@ -2,7 +2,7 @@
 categories = [
     "Algorithm",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "算法-动态规划"
 date = "2024-03-10"
 description = "动态规划"

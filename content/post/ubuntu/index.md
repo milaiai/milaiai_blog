@@ -1,6 +1,6 @@
 ---
 categories: ["Tools"]
-author: "Yubao"
+author: "milaiai"
 title: "Ubuntu"
 image: "/img/cover.jpg"
 draft: true

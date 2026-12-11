@@ -2,7 +2,7 @@
 categories = [
     "AI",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "Dataset"
 date = "2024-05-06"
 description = "Dataset"

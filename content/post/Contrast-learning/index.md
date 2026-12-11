@@ -2,7 +2,7 @@
 categories = [
     "AI",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "对比学习"
 date = "2025-07-12"
 description = "对比学习"

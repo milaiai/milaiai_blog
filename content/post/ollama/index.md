@@ -1,5 +1,5 @@
 ---
-author: "Yubao"
+author: "milaiai"
 title: "Ollama"
 image: "/img/ext/ollama-1024x550.png"
 draft: false

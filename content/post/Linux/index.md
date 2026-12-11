@@ -3,7 +3,7 @@
 categories = [
     "Tools",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "Linux使用技巧"
 date = "2022-03-10"
 description = "Linux使用技巧"

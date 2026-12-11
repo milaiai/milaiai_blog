@@ -1,6 +1,6 @@
 ---
 categories: ["AI"]
-author: "Yubao"
+author: "milaiai"
 title: "Pytorch with CUDA"
 image: "/img/ext/02-threadmapping.png"
 draft: false

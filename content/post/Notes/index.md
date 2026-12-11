@@ -1,7 +1,7 @@
 ---
 categories: ["Study"]
 tags: ["Study"]
-author: "Yubao"
+author: "milaiai"
 title: "Notes"
 image: "/img/cover.jpg"
 draft: true

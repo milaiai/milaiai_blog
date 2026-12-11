@@ -2,7 +2,7 @@
 categories = [
     "Study",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "高效工作-高效办公"
 date = "2025-12-10"
 description = "高效工作"

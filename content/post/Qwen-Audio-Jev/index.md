@@ -1,5 +1,5 @@
 +++
-author = "Yubao"
+author = "milaiai"
 title = "Qwen-Audio-Jev：把音频模型改造成决策接口"
 date = "2026-12-07"
 description = "阿里 Qwen 团队的 Qwen-Audio-Jev 用 CHOICE、NOUL、SCORE 三种决策原语，把音频理解模型从「生成文字」改成「直接输出答案」，省掉自回归解码与文本解析。"

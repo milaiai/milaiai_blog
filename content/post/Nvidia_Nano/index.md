@@ -2,7 +2,7 @@
 categories = [
     "Hardware",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "Nvidia Nano"
 date = "2025-07-04"
 description = "Nvidia Nano"

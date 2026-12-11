@@ -1,6 +1,6 @@
 ---
 categories: ["Robotics"]
-author: "Yubao"
+author: "milaiai"
 title: "Frenet"
 image: "/img/cover.jpg"
 draft: true

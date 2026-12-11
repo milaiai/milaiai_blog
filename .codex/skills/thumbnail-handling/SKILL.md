@@ -105,7 +105,7 @@ If the post has no frontmatter at all (e.g. `Ackerman_Turning_Geomery` originall
 
 ```toml
 +++
-author = "Yubao"
+author = "milaiai"
 title = "Ackerman Turning Geometry"
 date = "2026-03-04"
 description = "Ackerman Turning Geometry"

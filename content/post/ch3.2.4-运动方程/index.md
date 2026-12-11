@@ -2,7 +2,7 @@
 categories = [
     "Robotics",
 ]
-author = "Yubao"
+author = "milaiai"
 title = "运动方程"
 date = "2025-07-10"
 description = "运动方程"

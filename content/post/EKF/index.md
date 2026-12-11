@@ -1,7 +1,7 @@
 ---
 categories: ["Algorithm"]
 tags: ["Algorithm"]
-author: "Yubao"
+author: "milaiai"
 title: "EKF算法解析"
 image: "/img/ext/figure-kalman-filter-algorithm-matrix.png"
 draft: false

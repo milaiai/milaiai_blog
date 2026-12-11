@@ -2,7 +2,7 @@
 ---
 categories: ["Computer Vision"]
 tags: ["Computer Vision"]
-author: "Yubao"
+author: "milaiai"
 title: "Event Camera"
 image: "/img/cover.jpg"
 draft: true

@@ -1,6 +1,6 @@
 ---
 categories: ["Tools"]
-author: "Yubao"
+author: "milaiai"
 title: "Dictionary"
 image: "/img/cover.jpg"
 draft: true
