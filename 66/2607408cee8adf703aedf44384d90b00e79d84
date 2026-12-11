@@ -1,0 +1,221 @@
+static/img/ext/cbc185e90569437c9216ea06df6e91244df1972b.svg
+  h_82c9a99474d4e0 1-70
+content/post/Python/index.md
+  h_82c9a99474d4e0 5
+content/post/ch3.1-机器人位姿描述/index.md
+  h_82c9a99474d4e0 9
+content/post/具身智能/index.md
+  h_82c9a99474d4e0 13
+content/post/EKF/index.md
+  h_82c9a99474d4e0 6
+static/img/ext/d5f6af878d6a1071f29a9dda286b52ef53ece0e3.svg
+  h_82c9a99474d4e0 1-31
+content/post/Nerf/index.md
+  h_82c9a99474d4e0 14
+content/post/Cloudreve/index.md
+  h_82c9a99474d4e0 5
+content/post/ch3.2.3-机器人位姿动画仿真环境/index.md
+  h_82c9a99474d4e0 9
+static/img/ext/8752c7023b4b3286800fe3238271bbca681219ed.svg
+  h_82c9a99474d4e0 1-9
+static/img/ext/ce5edddd490112350f4bd555d9390e0e845f754a.svg
+  h_82c9a99474d4e0 1-10
+content/post/Android/index.md
+  h_82c9a99474d4e0 5
+content/post/HUD/index/09-position.svg
+  h_82c9a99474d4e0 1-28
+static/img/ext/ca2d5053d03bd8fd9f399e5afbb834202e2d2f2d.svg
+  h_82c9a99474d4e0 1-10
+content/post/LLM-for-Robotics/index.md
+  h_82c9a99474d4e0 15
+content/post/kalibr/index.md
+  h_82c9a99474d4e0 14
+content/post/VLN/index.md
+  h_82c9a99474d4e0 14
+static/img/ext/2c8b420444accb2f54391017f28ab21b97bab0ee.svg
+  h_82c9a99474d4e0 1-92
+content/post/HUD/index/04-metrics.svg
+  h_82c9a99474d4e0 1-24
+content/post/ORB-SLAM/index.md
+  h_82c9a99474d4e0 6
+content/post/ClaudeCode/index.md
+  h_82c9a99474d4e0 1-23
+static/img/ext/c820425919af804281a4d42c9798951ba8f76140.svg
+  h_82c9a99474d4e0 1-19
+content/post/android_opencv/index.md
+  h_82c9a99474d4e0 5
+content/post/HUD/index/06-pgu.svg
+  h_82c9a99474d4e0 1-54
+content/post/Android_socket/index.md
+  h_82c9a99474d4e0 9
+content/post/LangChain/index.md
+  h_82c9a99474d4e0 13
+content/post/Probabilistic_Foundataion/index.md
+  h_82c9a99474d4e0 6
+content/post/SLAM/index.md
+  h_82c9a99474d4e0 15
+content/post/NEON/index.md
+  h_82c9a99474d4e0 6
+content/post/Qwen-Audio-Jev/index.md
+  s_68e8500a44d100::t_f7e46255ff6c7c 56,60,77
+  s_68e8500a44d100::t_907aadd532cc40 1-55,57-59,61-76,78-105
+  s_68e8500a44d100::t_8cf76738d5aaaa 106-108
+  h_00f96f8549e783 109-245
+static/img/ext/cd870494ffa26602c4ede5257356d572045ebb9e.svg
+  h_82c9a99474d4e0 1-19
+content/post/LidarCamCalib/index.md
+  h_82c9a99474d4e0 13
+docker/docker-compose.yml
+  h_82c9a99474d4e0 14-18
+content/post/RAG/index.md
+  h_82c9a99474d4e0 16
+content/post/ch3.2.5-6-Agent-引擎的实现/index.md
+  h_82c9a99474d4e0 9
+content/post/NFS/index.md
+  h_82c9a99474d4e0 10
+content/post/ch3.3.1-绘制Landmark/index.md
+  h_82c9a99474d4e0 9
+content/post/Tools/index.md
+  h_82c9a99474d4e0 6
+content/post/Nvidia_Nano/index.md
+  h_82c9a99474d4e0 10
+content/post/算法-动态规划/index.md
+  h_82c9a99474d4e0 9
+docker/entrypoint.sh
+  h_82c9a99474d4e0 2-14,18-22
+content/post/ch3.3-观测方程/index.md
+  h_82c9a99474d4e0 9
+content/post/CLIP/index.md
+  h_82c9a99474d4e0 13
+content/post/YOLO/index.md
+  h_82c9a99474d4e0 14
+.gitattributes
+  h_82c9a99474d4e0 1-30
+content/post/Gmapping/index.md
+  h_82c9a99474d4e0 9
+static/img/ext/96ac51b9afe79581e48f2f3f0ad3faa0f4402cc7.svg
+  h_82c9a99474d4e0 1-10
+content/post/VLA/index.md
+  h_82c9a99474d4e0 14
+content/post/3DGS/index.md
+  h_82c9a99474d4e0 13
+static/img/ext/rl_algorithms_9_15.svg
+  h_82c9a99474d4e0 1-2
+content/post/ch3.2.4-运动方程/index.md
+  h_82c9a99474d4e0 9
+content/post/CUDA/index.md
+  h_82c9a99474d4e0 5
+data/imgdims.yaml
+  h_82c9a99474d4e0 1-246
+layouts/partials/img-dims.html
+  h_82c9a99474d4e0 1-18
+layouts/_default/_markup/render-image.html
+  h_82c9a99474d4e0 1-23
+content/post/ch2-Probabilistics/index.md
+  h_82c9a99474d4e0 9
+content/post/HUD/index/07-optics.svg
+  h_82c9a99474d4e0 1-44
+static/img/ext/_manifest.json
+  h_82c9a99474d4e0 1-584
+content/post/HUD/index/03-arch.svg
+  h_82c9a99474d4e0 1-39
+static/img/ext/eadf12294edccd7a29c99cfc1765e4a14bf47e58.svg
+  h_82c9a99474d4e0 1-17
+content/post/HUD/index/02-blind.svg
+  h_82c9a99474d4e0 1-23
+content/post/ollama/index.md
+  h_82c9a99474d4e0 4
+content/post/HUD/index/01-timeline.svg
+  h_82c9a99474d4e0 1-37
+content/post/DeepStream/index.md
+  h_82c9a99474d4e0 9
+content/post/DBoW/index.md
+  h_82c9a99474d4e0 13
+content/post/MCL/index.md
+  h_82c9a99474d4e0 13
+layouts/_default/summary.html
+  h_82c9a99474d4e0 5-9,14-15
+package.json
+  h_82c9a99474d4e0 2-4,7-13
+content/post/多模态/index.md
+  h_82c9a99474d4e0 15
+layouts/partials/mathjax.html
+  h_82c9a99474d4e0 2-13,39,57
+content/post/DeepLearning/index.md
+  h_82c9a99474d4e0 9
+content/post/Docker/Docker.md
+  h_82c9a99474d4e0 6
+  h_00f96f8549e783 1-5,7-218
+static/img/ext/logo.svg
+  h_82c9a99474d4e0 1-10
+content/post/Reinforcement_Learning/index.md
+  h_82c9a99474d4e0 9
+static/img/ext/c2d6738c058406ade40dcf870311db157ed80e0f.svg
+  h_82c9a99474d4e0 1-16
+content/post/Alist/index.md
+  h_82c9a99474d4e0 9
+deploy/nginx/milaiai.conf
+  h_82c9a99474d4e0 1-163
+content/post/DALL-E/index.md
+  h_82c9a99474d4e0 14
+content/post/学习资料/index.md
+  h_82c9a99474d4e0 13
+static/img/ext/8025b1c01b73e7f373fa438c15743c5391e2f28f.svg
+  h_82c9a99474d4e0 1-48
+static/img/ext/b5e135d2ae389147267372abc1c5b20e644ec881.svg
+  h_82c9a99474d4e0 1-312
+content/post/Contrast-learning/index.md
+  h_82c9a99474d4e0 13
+content/post/HUD/index/05-imaging.svg
+  h_82c9a99474d4e0 1-29
+content/post/Hexagon/incex.md
+  h_82c9a99474d4e0 12
+content/post/ch1-Environment/index.md
+  h_82c9a99474d4e0 9
+content/post/Open-LLM-VTuber/index.md
+  h_82c9a99474d4e0 4
+content/post/graph-rag/index.md
+  h_82c9a99474d4e0 6
+content/post/colmap/index.md
+  h_82c9a99474d4e0 5
+static/img/ext/3ef66d94ee26cfa69015915dbd112ea78fb5e7ba.svg
+  h_82c9a99474d4e0 1-142
+content/post/Network/index.md
+  h_82c9a99474d4e0 9
+content/post/HUD/index/08-ghost.svg
+  h_82c9a99474d4e0 1-37
+content/post/DSP/index.md
+  h_82c9a99474d4e0 18
+deploy/README.md
+  h_82c9a99474d4e0 1-161
+content/post/HUD/index/10-share.svg
+  h_82c9a99474d4e0 1-57
+content/post/FunASR/index.md
+  h_00f96f8549e783 1-21
+content/post/visual-jev/index.md
+  h_00f96f8549e783 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "662607408cee8adf703aedf44384d90b00e79d84",
+  "prompts": {},
+  "humans": {
+    "h_00f96f8549e783": {
+      "author": "milaiai <milaiai.bot@gmail.com>"
+    },
+    "h_82c9a99474d4e0": {
+      "author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_68e8500a44d100": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "4cd23fe6-ecff-41f1-96ec-1ce5e2c0dee0",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "yubaoliu <yubao.liu.yl@gmail.com>"
+    }
+  }
+}
